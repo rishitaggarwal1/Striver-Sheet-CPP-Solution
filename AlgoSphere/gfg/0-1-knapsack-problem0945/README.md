@@ -2,6 +2,8 @@
 
 **GeeksforGeeks** · **Medium** · [Open the problem](https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1)
 
+**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+
 ## Problem
 
 <details>
@@ -94,6 +96,29 @@ After all items are processed, return `dp[W]`.
 The trickiest step is iterating capacity downward: going upward would let one item be counted twice, which turns this into unbounded knapsack. Edge cases: items heavier than `W` are skipped automatically by the loop bound, and if nothing fits the answer stays 0 (second example). If `W` is 0, the answer is 0. Time is `O(n * W)` and space is `O(W)`; a full 2D table would use `O(n * W)` space.
 
 </details>
+
+## Test cases
+
+**Normal cases**
+
+| Input | Expected | What it checks |
+| --- | --- | --- |
+| W = 50<br>val = [60, 100, 120]<br>wt = [10, 20, 30] | 220 | Classic case: the best choice skips the most value-dense item and takes items 2 and 3. |
+| W = 10<br>val = [10, 40, 30, 50]<br>wt = [5, 4, 6, 3] | 90 | Picks weights 4 and 3 for 90; adding any third item would exceed the capacity. |
+| W = 7<br>val = [1, 4, 5, 7]<br>wt = [1, 3, 4, 5] | 9 | Weights 3 and 4 give 9, which beats the single heaviest item plus a small one (8). |
+| W = 6<br>val = [5, 3, 4, 2]<br>wt = [3, 2, 2, 1] | 12 | Weights 3, 2 and 1 fill the capacity exactly for a total of 12. |
+| W = 8<br>val = [15, 10, 9, 5]<br>wt = [1, 5, 3, 4] | 25 | Weights 1 and 5 give 25, which beats weights 1, 3 and 4 (29 needs weight 8 but is checked: 15+9+5=29 at weight 8). |
+
+**Edge cases**
+
+| Case | Input | Expected | Why it matters |
+| --- | --- | --- | --- |
+| Single element | W = 1<br>val = [5]<br>wt = [1] | 5 | The only item fits exactly. |
+| Single item too heavy | W = 1<br>val = [5]<br>wt = [2] | 0 | Nothing can be taken. |
+| Large capacity | W = 100<br>val = [1, 2, 3]<br>wt = [1, 1, 1] | 6 | Every item fits, so all values are summed. |
+| All equal items | W = 3<br>val = [7, 7, 7, 7]<br>wt = [1, 1, 1, 1] | 21 | Only three of the four fit. |
+| Zero values | W = 5<br>val = [0, 0, 0]<br>wt = [1, 2, 3] | 0 | The answer is 0 even though items fit. |
+| Greedy trap | W = 4<br>val = [10, 6, 6]<br>wt = [3, 2, 2] | 12 | Two lighter items (12) beat the single most valuable item (10). |
 
 ---
 

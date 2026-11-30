@@ -459,5 +459,18 @@
       "path": "gfg/inversion-of-array-1587115620/my-solution.cpp"
     },
     "updatedAt": "2026-11-26T10:33:06.514Z"
+  },
+  "leetcode/apply-discount-every-n-orders": {
+    "title": "Apply Discount Every n Orders",
+    "site": "leetcode",
+    "slug": "apply-discount-every-n-orders",
+    "difficulty": "Medium",
+    "pattern": "",
+    "time": "",
+    "space": "",
+    "dir": "leetcode/apply-discount-every-n-orders",
+    "solution": "",
+    "mine": null,
+    "updatedAt": "2026-11-30T04:47:49.639Z"
   }
 }

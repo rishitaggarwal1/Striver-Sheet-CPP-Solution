@@ -2,13 +2,13 @@
 
 Problem-by-problem notes. Each folder walks through one problem: progressive hints, the intuition behind it, every approach from brute force to optimal with a complexity breakdown and a step-by-step dry run, a commented C++ solution, and test cases.
 
-**33 problems** · 15 solved · Easy 5 · Medium 19 · Hard 9 · 24 patterns
+**33 problems** · 16 solved · Easy 5 · Medium 19 · Hard 9 · 24 patterns
 
 **How to use these notes:** try the problem first, then open the hints one at a time. Read the intuition and the approaches only after you've made an attempt.
 
 | # | Problem | Platform | Difficulty | Pattern | Optimal | Solution | Solved |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [Apply Discount Every n Orders](leetcode/apply-discount-every-n-orders/) | LeetCode | Medium |   |   |   |   |
+| 1 | [Apply Discount Every n Orders](leetcode/apply-discount-every-n-orders/) | LeetCode | Medium |   |   |   | ✅ [C++](leetcode/apply-discount-every-n-orders/my-solution.cpp) |
 | 2 | [Best Time to Buy and Sell Stock](leetcode/best-time-to-buy-and-sell-stock/) | LeetCode | Easy | Running minimum (one-pass prefix DP) | `O(n)` time, `O(1)` space | [C++](leetcode/best-time-to-buy-and-sell-stock/best-time-to-buy-and-sell-stock.cpp) |   |
 | 3 | [Check if All A's Appears Before All B's](leetcode/check-if-all-as-appears-before-all-bs/) | LeetCode | Easy |   |   |   | ✅ [C++](leetcode/check-if-all-as-appears-before-all-bs/my-solution.cpp) |
 | 4 | [Cherry Pickup II](leetcode/cherry-pickup-ii/) | LeetCode | Hard | 3D DP on (row, j1, j2): two walkers moving in lockstep | `O(rows · cols^2 · 9)` time, `O(cols^2)` space | [C++](leetcode/cherry-pickup-ii/cherry-pickup-ii.cpp) |   |

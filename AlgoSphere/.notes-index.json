@@ -470,7 +470,10 @@
     "space": "",
     "dir": "leetcode/apply-discount-every-n-orders",
     "solution": "",
-    "mine": null,
-    "updatedAt": "2026-11-30T04:48:10.996Z"
+    "mine": {
+      "lang": "C++",
+      "path": "leetcode/apply-discount-every-n-orders/my-solution.cpp"
+    },
+    "updatedAt": "2026-11-30T04:49:07.491Z"
   }
 }

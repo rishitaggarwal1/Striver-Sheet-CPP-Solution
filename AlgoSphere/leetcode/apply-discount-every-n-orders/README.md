@@ -1,8 +1,8 @@
 # Apply Discount Every n Orders
 
-**LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/apply-discount-every-n-orders/)
+**LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/apply-discount-every-n-orders/) · ✅ Solved in C++
 
-**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+**Contents:** [Problem](#problem) · [Hints](#hints) · [My solution](#my-solution) · [Test cases](#test-cases)
 
 ## Problem
 
@@ -141,6 +141,53 @@ Return `total` as a double.
 The trickiest step is the discount: compute it in floating point, for example `total * (100 - discount) / 100.0`, so integer division does not truncate the result. Handle `n = 1`, where every customer gets the discount, and `discount = 0` or `100`, which should return the full bill or 0. The largest subtotal is 200 * 1000 * 1000 = 2*10^8, which fits in a 32-bit int. Each call takes `O(k)` time for `k` items, the constructor takes `O(P)`, and space is `O(P)`.
 
 </details>
+
+## My solution
+
+| Language | Runtime | Memory | Tests passed | Attempts | Hints used | Accepted on |
+| --- | --- | --- | --- | --- | --- | --- |
+| C++ |   |   |   | 1 | 0 of 8 | 2026-11-30 |
+
+```cpp
+class Cashier {
+public:
+    int n;
+    int temp;
+    int d;
+    unordered_map<int,int> m;
+    Cashier(int n, int discount, vector<int>& products, vector<int>& prices) {
+        this->n = n;
+        this->temp = n;
+        this->d = discount;
+        for(int i=0;i<products.size();i++)
+        {
+            m[products[i]] = prices[i];
+        }
+    }
+    
+    double getBill(vector<int> product, vector<int> amount) {
+        double ans=0.0;
+        for(int i=0;i<product.size(); i++)
+        {
+            ans += m[product[i]] * amount[i];
+        }
+        temp--;
+        if(temp==0)
+        {
+            temp = n;
+            double dis = (100.0-d)/100.0;
+            ans = ans*dis;
+        }
+        return ans;
+    }
+};
+
+/**
+ * Your Cashier object will be instantiated and called as such:
+ * Cashier* obj = new Cashier(n, discount, products, prices);
+ * double param_1 = obj->getBill(product,amount);
+ */
+```
 
 ## Test cases
 

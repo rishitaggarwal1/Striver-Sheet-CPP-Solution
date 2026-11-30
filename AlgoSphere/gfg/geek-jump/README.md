@@ -2,6 +2,8 @@
 
 **GeeksforGeeks** · **Medium** · [Open the problem](https://www.geeksforgeeks.org/problems/geek-jump/1) · ✅ Solved in C++
 
+**Contents:** [Problem](#problem) · [Hints](#hints) · [My solution](#my-solution)
+
 ## Problem
 
 <details>
@@ -34,6 +36,71 @@ Constraints:
 1 ≤ height.size() ≤ 10^5
 0 ≤ height[i] ≤ 10^4
 ```
+
+</details>
+
+## Hints
+
+Try the problem first. When you're stuck, open one hint at a time; each one gives away a little more.
+
+<details>
+<summary>Hint 1 · Restate</summary>
+
+The frog walks from the first stair to the last, moving forward one or two stairs at a time, and each move costs the height difference between where it lands and where it took off. Among all possible routes, you want the one whose total cost is smallest.
+
+</details>
+
+<details>
+<summary>Hint 2 · Observation</summary>
+
+Every stair (other than the first two) can only be reached from exactly one of two places: the stair just before it or the stair two before it. In the second example, stair 4 is reached either from stair 3 or from stair 2, and the cheaper total wins.
+
+</details>
+
+<details>
+<summary>Hint 3 · Constraints</summary>
+
+With up to `10^5` stairs, trying every route is hopeless: the number of routes grows like the Fibonacci numbers, which is exponential. You need roughly one pass over the array, so aim for `O(n)` time.
+
+</details>
+
+<details>
+<summary>Hint 4 · Pattern</summary>
+
+This is one-dimensional dynamic programming, the same shape as the climbing-stairs problem but minimizing cost instead of counting ways. It fits because the best cost to reach a stair depends only on the best costs to reach the stairs that lead into it.
+
+</details>
+
+<details>
+<summary>Hint 5 · Key insight</summary>
+
+The cheapest way to reach stair `i` is the smaller of two options: the best cost to reach `i-1` plus `|height[i] - height[i-1]|`, or the best cost to reach `i-2` plus `|height[i] - height[i-2]|`. How you got to those earlier stairs does not matter, only their best costs.
+
+</details>
+
+<details>
+<summary>Hint 6 · What to track</summary>
+
+Let `dp[i]` mean the minimum total cost to stand on stair `i`, with `dp[0] = 0`. Each value needs only the previous two, so you can keep just two numbers: the best cost one stair back and the best cost two stairs back.
+
+</details>
+
+<details>
+<summary>Hint 7 · Approach</summary>
+
+Set the cost for stair 0 to 0.
+If there is a second stair, its cost is `|height[1] - height[0]|`.
+For each stair `i` from 2 onward, compute the one-step option from `i-1` and the two-step option from `i-2`.
+Take the smaller of the two as the cost for stair `i`.
+Shift your two remembered values forward by one stair.
+Return the cost stored for the last stair.
+
+</details>
+
+<details>
+<summary>Hint 8 · Edge cases & complexity</summary>
+
+The tricky part is getting the base cases right: stair 1 can only be reached from stair 0, so do not look at index `-1`. If there is only one stair the answer is 0, and with two stairs it is just their height difference. Totals stay below about `10^9`, so ordinary integers are enough. The algorithm runs in `O(n)` time and uses `O(1)` extra space with two variables, or `O(n)` if you keep the full array.
 
 </details>
 

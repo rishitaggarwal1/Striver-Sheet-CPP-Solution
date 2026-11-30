@@ -2,7 +2,7 @@
 
 **GeeksforGeeks** · **Medium** · [Open the problem](https://www.geeksforgeeks.org/problems/geek-jump/1) · ✅ Solved in C++
 
-**Contents:** [Problem](#problem) · [Hints](#hints) · [My solution](#my-solution)
+**Contents:** [Problem](#problem) · [Hints](#hints) · [My solution](#my-solution) · [Test cases](#test-cases)
 
 ## Problem
 
@@ -139,6 +139,29 @@ class Solution {
     }
 };
 ```
+
+## Test cases
+
+**Normal cases**
+
+| Input | Expected | What it checks |
+| --- | --- | --- |
+| height = [10,20,30,10] | 20 | Mix of single and double jumps. |
+| height = [5,1,7,3,9,4] | 7 | Zigzag heights favor alternating jump types. |
+| height = [1,100,1,100,1] | 0 | Double jumps skip all peaks. |
+| height = [10,40,20] | 10 | Direct double jump beats two single jumps. |
+| height = [7,4,4,2,6,6,3,4] | 7 | Longer array with ties in choices. |
+
+**Edge cases**
+
+| Case | Input | Expected | Why it matters |
+| --- | --- | --- | --- |
+| Single element | height = [42] | 0 | Frog already at last stair. |
+| Two elements max difference | height = [0,10000] | 10000 | Only one jump possible. |
+| All equal | height = [5,5,5,5] | 0 | Every jump costs zero. |
+| Sorted ascending | height = [1,2,3,4,5] | 4 | Cost equals total rise. |
+| Extreme values | height = [0,10000,0,10000,0,10000] | 10000 | Alternating min and max heights. |
+| Reverse sorted | height = [9,7,5,3] | 6 | Cost equals total drop. |
 
 ---
 

@@ -4,7 +4,7 @@
   "slug": "geek-jump",
   "title": "Frog Jump",
   "url": "https://www.geeksforgeeks.org/problems/geek-jump/1",
-  "updatedAt": "2026-11-30T10:58:56.446Z",
+  "updatedAt": "2026-11-30T10:59:09.411Z",
   "problem": {
     "difficulty": "Medium",
     "description": "Given an integer array height[] where height[i] represents the height of the i-th stair, a frog starts from the first stair and wants to reach the last stair.\n\nFrom any stair i, the frog has two options: it can either jump to the (i+1)th stair or the (i+2)th stair. The cost of a jump is the absolute difference in height between the two stairs.\n\nDetermine the minimum total cost required for the frog to reach the last stair.\n\nExample:\n\nInput: heights[] = [20, 30, 40, 20]\nOutput: 20\nExplanation: Minimum cost is incurred when the frog jumps from stair 0 to 1 then 1 to 3:\njump from stair 0 to 1: cost = |30 - 20| = 10\njump from stair 1 to 3: cost = |20 - 30| = 10\nTotal Cost = 10 + 10 = 20\n\nInput: heights[] = [30, 20, 50, 10, 40]\nOutput: 30\nExplanation: Minimum cost will be incurred when frog jumps from stair 0 to 2 then 2 to 4:\njump from stair 0 to 2: cost = |50 - 30| = 20\njump from stair 2 to 4: cost = |40 - 50| = 10\nTotal Cost = 20 + 10 = 30\n\nConstraints:\n1 ≤ height.size() ≤ 10^5\n0 ≤ height[i] ≤ 10^4"
@@ -33,5 +33,121 @@
     "Let `dp[i]` mean the minimum total cost to stand on stair `i`, with `dp[0] = 0`. Each value needs only the previous two, so you can keep just two numbers: the best cost one stair back and the best cost two stairs back.",
     "Set the cost for stair 0 to 0.\nIf there is a second stair, its cost is `|height[1] - height[0]|`.\nFor each stair `i` from 2 onward, compute the one-step option from `i-1` and the two-step option from `i-2`.\nTake the smaller of the two as the cost for stair `i`.\nShift your two remembered values forward by one stair.\nReturn the cost stored for the last stair.",
     "The tricky part is getting the base cases right: stair 1 can only be reached from stair 0, so do not look at index `-1`. If there is only one stair the answer is 0, and with two stairs it is just their height difference. Totals stay below about `10^9`, so ordinary integers are enough. The algorithm runs in `O(n)` time and uses `O(1)` extra space with two variables, or `O(n)` if you keep the full array."
-  ]
+  ],
+  "tests": {
+    "normal": [
+      {
+        "args": [
+          {
+            "name": "height",
+            "value": "[10,20,30,10]"
+          }
+        ],
+        "output": "20",
+        "note": "Mix of single and double jumps."
+      },
+      {
+        "args": [
+          {
+            "name": "height",
+            "value": "[5,1,7,3,9,4]"
+          }
+        ],
+        "output": "7",
+        "note": "Zigzag heights favor alternating jump types."
+      },
+      {
+        "args": [
+          {
+            "name": "height",
+            "value": "[1,100,1,100,1]"
+          }
+        ],
+        "output": "0",
+        "note": "Double jumps skip all peaks."
+      },
+      {
+        "args": [
+          {
+            "name": "height",
+            "value": "[10,40,20]"
+          }
+        ],
+        "output": "10",
+        "note": "Direct double jump beats two single jumps."
+      },
+      {
+        "args": [
+          {
+            "name": "height",
+            "value": "[7,4,4,2,6,6,3,4]"
+          }
+        ],
+        "output": "7",
+        "note": "Longer array with ties in choices."
+      }
+    ],
+    "edge": [
+      {
+        "args": [
+          {
+            "name": "height",
+            "value": "[42]"
+          }
+        ],
+        "output": "0",
+        "note": "Single element: frog already at last stair."
+      },
+      {
+        "args": [
+          {
+            "name": "height",
+            "value": "[0,10000]"
+          }
+        ],
+        "output": "10000",
+        "note": "Two elements max difference: only one jump possible."
+      },
+      {
+        "args": [
+          {
+            "name": "height",
+            "value": "[5,5,5,5]"
+          }
+        ],
+        "output": "0",
+        "note": "All equal: every jump costs zero."
+      },
+      {
+        "args": [
+          {
+            "name": "height",
+            "value": "[1,2,3,4,5]"
+          }
+        ],
+        "output": "4",
+        "note": "Sorted ascending: cost equals total rise."
+      },
+      {
+        "args": [
+          {
+            "name": "height",
+            "value": "[0,10000,0,10000,0,10000]"
+          }
+        ],
+        "output": "10000",
+        "note": "Extreme values: alternating min and max heights."
+      },
+      {
+        "args": [
+          {
+            "name": "height",
+            "value": "[9,7,5,3]"
+          }
+        ],
+        "output": "6",
+        "note": "Reverse sorted: cost equals total drop."
+      }
+    ]
+  }
 }

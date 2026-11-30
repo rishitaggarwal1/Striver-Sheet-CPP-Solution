@@ -475,5 +475,18 @@
       "path": "leetcode/apply-discount-every-n-orders/my-solution.cpp"
     },
     "updatedAt": "2026-11-30T04:49:07.491Z"
+  },
+  "gfg/0-1-knapsack-problem0945": {
+    "title": "0 - 1 Knapsack Problem",
+    "site": "gfg",
+    "slug": "0-1-knapsack-problem0945",
+    "difficulty": "Medium",
+    "pattern": "",
+    "time": "",
+    "space": "",
+    "dir": "gfg/0-1-knapsack-problem0945",
+    "solution": "",
+    "mine": null,
+    "updatedAt": "2026-11-30T09:38:17.630Z"
   }
 }

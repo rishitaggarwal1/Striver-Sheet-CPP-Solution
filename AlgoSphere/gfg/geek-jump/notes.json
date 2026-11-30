@@ -1,0 +1,27 @@
+{
+  "format": 2,
+  "site": "gfg",
+  "slug": "geek-jump",
+  "title": "Frog Jump",
+  "url": "https://www.geeksforgeeks.org/problems/geek-jump/1",
+  "updatedAt": "2026-11-30T10:58:47.809Z",
+  "problem": {
+    "difficulty": "Medium",
+    "description": "Given an integer array height[] where height[i] represents the height of the i-th stair, a frog starts from the first stair and wants to reach the last stair.\n\nFrom any stair i, the frog has two options: it can either jump to the (i+1)th stair or the (i+2)th stair. The cost of a jump is the absolute difference in height between the two stairs.\n\nDetermine the minimum total cost required for the frog to reach the last stair.\n\nExample:\n\nInput: heights[] = [20, 30, 40, 20]\nOutput: 20\nExplanation: Minimum cost is incurred when the frog jumps from stair 0 to 1 then 1 to 3:\njump from stair 0 to 1: cost = |30 - 20| = 10\njump from stair 1 to 3: cost = |20 - 30| = 10\nTotal Cost = 10 + 10 = 20\n\nInput: heights[] = [30, 20, 50, 10, 40]\nOutput: 30\nExplanation: Minimum cost will be incurred when frog jumps from stair 0 to 2 then 2 to 4:\njump from stair 0 to 2: cost = |50 - 30| = 20\njump from stair 2 to 4: cost = |40 - 50| = 10\nTotal Cost = 20 + 10 = 30\n\nConstraints:\n1 ≤ height.size() ≤ 10^5\n0 ≤ height[i] ≤ 10^4"
+  },
+  "mySolutions": [
+    {
+      "code": "class Solution {\n  public:\n    int func(int i, vector<int>& height)\n    {\n        int n=height.size()-1;\n        if(i==n)\n        {\n            return 0;\n        }\n        int o = abs(height[i]-height[i+1]) + func(i+1,height);\n        int t = i<=n-2?abs(height[i]-height[i+2]) + func(i+2,height):INT_MAX;\n        return min(o,t);\n    }\n    int minCost(vector<int>& height) {\n        // Code here\n        int n = height.size();\n        vector<int> dp(n,0);\n        dp[1] = abs(height[0] - height[1]);\n        for(int i=2;i<n;i++)\n        {\n            int o = abs(height[i]-height[i-1]) + dp[i-1];\n            int t = abs(height[i]-height[i-2]) + dp[i-2];\n            dp[i] = min(o,t);\n        }\n        return dp[n-1];\n    }\n};",
+      "lang": "C++",
+      "runtime": "",
+      "memory": "",
+      "runtimePercentile": null,
+      "memoryPercentile": null,
+      "passed": "",
+      "attempts": 1,
+      "hintsUsed": 0,
+      "acceptedAt": "2026-11-30T10:58:44.131Z",
+      "platform": "GeeksforGeeks"
+    }
+  ]
+}

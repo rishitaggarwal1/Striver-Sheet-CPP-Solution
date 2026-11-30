@@ -1,8 +1,8 @@
 # 0 - 1 Knapsack Problem
 
-**GeeksforGeeks** · **Medium** · [Open the problem](https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1)
+**GeeksforGeeks** · **Medium** · [Open the problem](https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1) · ✅ Solved in C++ · 0.22 s
 
-**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+**Contents:** [Problem](#problem) · [Hints](#hints) · [My solution](#my-solution) · [Test cases](#test-cases)
 
 ## Problem
 
@@ -96,6 +96,33 @@ After all items are processed, return `dp[W]`.
 The trickiest step is iterating capacity downward: going upward would let one item be counted twice, which turns this into unbounded knapsack. Edge cases: items heavier than `W` are skipped automatically by the loop bound, and if nothing fits the answer stays 0 (second example). If `W` is 0, the answer is 0. Time is `O(n * W)` and space is `O(W)`; a full 2D table would use `O(n * W)` space.
 
 </details>
+
+## My solution
+
+| Language | Runtime | Memory | Tests passed | Attempts | Hints used | Accepted on |
+| --- | --- | --- | --- | --- | --- | --- |
+| C++ | 0.22 s |   | 1125 / 1125 | 1 | 0 of 8 | 2026-11-30 |
+
+```cpp
+class Solution {
+  public:
+    int knapsack(int W, vector<int> &val, vector<int> &wt) {
+        // code here
+        int n = wt.size();
+        vector<vector<int>> dp(n+1,vector<int>(W+1,0));
+        for(int i=1;i<=n;i++)
+        {
+            for(int j=0;j<=W;j++)
+            {
+                int nt = dp[i-1][j];
+                int t = wt[i-1]<=j ? val[i-1] + dp[i-1][j-wt[i-1]]:-1;
+                dp[i][j] = max(nt,t);
+            }
+        }
+        return dp[n][W];
+    }
+};
+```
 
 ## Test cases
 

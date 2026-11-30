@@ -4,7 +4,7 @@
   "slug": "0-1-knapsack-problem0945",
   "title": "0 - 1 Knapsack Problem",
   "url": "https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1",
-  "updatedAt": "2026-11-30T10:22:07.743Z",
+  "updatedAt": "2026-11-30T10:24:34.441Z",
   "problem": {
     "difficulty": "Medium",
     "description": "Given two arrays, val[] and wt[], where each element represents the value and weight of an item respectively, and an integer W representing the maximum capacity of the knapsack (the total weight it can hold).\n\nPut the items into the knapsack such that the total value obtained is maximum without exceeding the capacity W.\n\nNote: You can either include an item completely or exclude it entirely — fractional selection of items is not allowed. Each item is available only once.\n\nExamples :\n\nInput: W = 4, val[] = [1, 2, 3], wt[] = [4, 5, 1]\nOutput: 3\nExplanation: Choose the last item, which weighs 1 unit and has a value of 3.\n\nInput: W = 3, val[] = [1, 2, 3], wt[] = [4, 5, 6]\nOutput: 0\nExplanation: Every item has a weight exceeding the knapsack's capacity (3).\n\nInput: W = 5, val[] = [10, 40, 30, 50], wt[] = [5, 4, 2, 3]\nOutput: 80\nExplanation: Choose the third item (value 30, weight 2) and the last item (value 50, weight 3) for a total value of 80."
@@ -260,5 +260,20 @@
       "Reading from `dp[i-1]` correctly ensures each item is used at most once."
     ]
   },
-  "reviewFor": "class Solution {\n  public:\n    int knapsack(int W, vector<int> &val, vector<int> &wt) {\n        // code here\n        int n = wt.size();\n        vector<vector<int>> dp(n+1,vector<int>(W+1,0));\n        for(int i=1;i<=n;i++)\n        {\n            for(int j=0;j<=W;j++)\n            {\n                if(wt[i-1]<=W)\n                {\n                    dp[i][j] = max(val[i-1]+dp[i-1][j-wt[i-1]],dp[i-1][j]); \n                }\n                else\n                {\n                    dp[i][j] = dp[i-1][j];\n                }\n            }\n        }\n        return dp[n][W];\n    }\n};"
+  "reviewFor": "class Solution {\n  public:\n    int knapsack(int W, vector<int> &val, vector<int> &wt) {\n        // code here\n        int n = wt.size();\n        vector<vector<int>> dp(n+1,vector<int>(W+1,0));\n        for(int i=1;i<=n;i++)\n        {\n            for(int j=0;j<=W;j++)\n            {\n                if(wt[i-1]<=W)\n                {\n                    dp[i][j] = max(val[i-1]+dp[i-1][j-wt[i-1]],dp[i-1][j]); \n                }\n                else\n                {\n                    dp[i][j] = dp[i-1][j];\n                }\n            }\n        }\n        return dp[n][W];\n    }\n};",
+  "mySolutions": [
+    {
+      "code": "class Solution {\n  public:\n    int knapsack(int W, vector<int> &val, vector<int> &wt) {\n        // code here\n        int n = wt.size();\n        vector<vector<int>> dp(n+1,vector<int>(W+1,0));\n        for(int i=1;i<=n;i++)\n        {\n            for(int j=0;j<=W;j++)\n            {\n                int nt = dp[i-1][j];\n                int t = wt[i-1]<=j ? val[i-1] + dp[i-1][j-wt[i-1]]:-1;\n                dp[i][j] = max(nt,t);\n            }\n        }\n        return dp[n][W];\n    }\n};",
+      "lang": "C++",
+      "runtime": "0.22 s",
+      "memory": "",
+      "runtimePercentile": null,
+      "memoryPercentile": null,
+      "passed": "1125 / 1125",
+      "attempts": 1,
+      "hintsUsed": 0,
+      "acceptedAt": "2026-11-30T10:24:31.767Z",
+      "platform": "GeeksforGeeks"
+    }
+  ]
 }

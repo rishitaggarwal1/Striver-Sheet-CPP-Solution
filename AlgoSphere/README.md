@@ -2,13 +2,13 @@
 
 Problem-by-problem notes. Each folder walks through one problem: progressive hints, the intuition behind it, every approach from brute force to optimal with a complexity breakdown and a step-by-step dry run, a commented C++ solution, and test cases.
 
-**34 problems** · 16 solved · Easy 5 · Medium 20 · Hard 9 · 24 patterns
+**34 problems** · 17 solved · Easy 5 · Medium 20 · Hard 9 · 24 patterns
 
 **How to use these notes:** try the problem first, then open the hints one at a time. Read the intuition and the approaches only after you've made an attempt.
 
 | # | Problem | Platform | Difficulty | Pattern | Optimal | Solution | Solved |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [0 - 1 Knapsack Problem](gfg/0-1-knapsack-problem0945/) | GeeksforGeeks | Medium |   |   |   |   |
+| 1 | [0 - 1 Knapsack Problem](gfg/0-1-knapsack-problem0945/) | GeeksforGeeks | Medium |   |   |   | ✅ [C++](gfg/0-1-knapsack-problem0945/my-solution.cpp) |
 | 2 | [Apply Discount Every n Orders](leetcode/apply-discount-every-n-orders/) | LeetCode | Medium |   |   |   | ✅ [C++](leetcode/apply-discount-every-n-orders/my-solution.cpp) |
 | 3 | [Best Time to Buy and Sell Stock](leetcode/best-time-to-buy-and-sell-stock/) | LeetCode | Easy | Running minimum (one-pass prefix DP) | `O(n)` time, `O(1)` space | [C++](leetcode/best-time-to-buy-and-sell-stock/best-time-to-buy-and-sell-stock.cpp) |   |
 | 4 | [Check if All A's Appears Before All B's](leetcode/check-if-all-as-appears-before-all-bs/) | LeetCode | Easy |   |   |   | ✅ [C++](leetcode/check-if-all-as-appears-before-all-bs/my-solution.cpp) |

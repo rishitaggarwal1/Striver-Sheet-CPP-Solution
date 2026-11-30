@@ -2,6 +2,8 @@
 
 **LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/apply-discount-every-n-orders/)
 
+**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+
 ## Problem
 
 <details>
@@ -139,6 +141,29 @@ Return `total` as a double.
 The trickiest step is the discount: compute it in floating point, for example `total * (100 - discount) / 100.0`, so integer division does not truncate the result. Handle `n = 1`, where every customer gets the discount, and `discount = 0` or `100`, which should return the full bill or 0. The largest subtotal is 200 * 1000 * 1000 = 2*10^8, which fits in a 32-bit int. Each call takes `O(k)` time for `k` items, the constructor takes `O(P)`, and space is `O(P)`.
 
 </details>
+
+## Test cases
+
+**Normal cases**
+
+| Input | Expected | What it checks |
+| --- | --- | --- |
+| operations = ["Cashier","getBill","getBill","getBill"]<br>values = [[2,10,[1,2],[50,30]],[[1],[2]],[[1,2],[1,1]],[[2],[3]]] | [null,100.0,72.0,90.0] | Every 2nd customer gets 10% off. |
+| operations = ["Cashier","getBill","getBill","getBill","getBill"]<br>values = [[4,25,[5,9,3],[10,20,40]],[[5],[1]],[[9],[1]],[[3],[1]],[[5,9,3],[1,1,1]]] | [null,10.0,20.0,40.0,52.5] | Discount applies only on the 4th call. |
+| operations = ["Cashier","getBill","getBill","getBill"]<br>values = [[1,20,[7],[15]],[[7],[3]],[[7],[1]],[[7],[10]]] | [null,36.0,12.0,120.0] | Every customer discounted when n is 1. |
+| operations = ["Cashier","getBill","getBill","getBill","getBill","getBill","getBill"]<br>values = [[3,33,[1,2],[100,7]],[[1],[1]],[[2],[1]],[[1,2],[1,1]],[[2],[2]],[[1],[2]],[[2,1],[3,1]]] | [null,100.0,7.0,71.69,14.0,200.0,81.07] | Non-integer discounted results across two discount cycles. |
+| operations = ["Cashier","getBill","getBill"]<br>values = [[2,75,[10,20,30],[8,12,4]],[[30,10],[5,2]],[[20,30,10],[1,2,3]]] | [null,36.0,11.0] | Unordered product IDs mapped to prices, 75% off on second call. |
+
+**Edge cases**
+
+| Case | Input | Expected | Why it matters |
+| --- | --- | --- | --- |
+| Full discount | operations = ["Cashier","getBill","getBill"]<br>values = [[1,100,[1],[1000]],[[1],[1000]],[[1],[5]]] | [null,0.0,0.0] | 100% off yields zero. |
+| Zero discount | operations = ["Cashier","getBill","getBill"]<br>values = [[1,0,[1],[1]],[[1],[1]],[[1],[1]]] | [null,1.0,1.0] | Discounted customers pay full price. |
+| Max n | operations = ["Cashier","getBill","getBill"]<br>values = [[10000,50,[1,2],[3,4]],[[1],[1]],[[2],[1]]] | [null,3.0,4.0] | Discount never reached. |
+| Max values | operations = ["Cashier","getBill"]<br>values = [[1,1,[200],[1000]],[[200],[1000]]] | [null,990000.0] | Price and amount at 1000 with max product ID. |
+| Repeating cycle | operations = ["Cashier","getBill","getBill","getBill","getBill"]<br>values = [[2,50,[1],[1]],[[1],[1]],[[1],[1]],[[1],[1]],[[1],[1]]] | [null,1.0,0.5,1.0,0.5] | Discount alternates every 2 calls. |
+| Tiny result | operations = ["Cashier","getBill"]<br>values = [[1,99,[1],[1]],[[1],[1]]] | [null,0.01] | Precision with 99% off a bill of 1. |
 
 ---
 

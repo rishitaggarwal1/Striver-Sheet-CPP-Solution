@@ -637,3 +637,7 @@ int main() {
 - When a recursion keeps solving the same arguments, memoise it: the cost drops from the size of the call tree to the number of distinct states.
 - If each DP state depends only on a fixed window of earlier states, keep just that window in variables to cut space to `O(1)`.
 - Always check whether order matters: ordered sequences (this problem) and unordered combinations (Coin Change II) need different DPs.
+
+---
+
+<sub>Notes made with **AlgoSphere**, designed and built by **Rishit Aggarwal** · [LinkedIn](https://www.linkedin.com/in/rishit-aggarwal/) · [GitHub](https://github.com/rishitaggarwal1) · [Medium](https://medium.com/@rishitaggarwal1)</sub>

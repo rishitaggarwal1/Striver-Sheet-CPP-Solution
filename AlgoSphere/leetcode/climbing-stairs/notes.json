@@ -4,7 +4,7 @@
   "slug": "climbing-stairs",
   "title": "Climbing Stairs",
   "url": "https://leetcode.com/problems/climbing-stairs/",
-  "updatedAt": "2026-11-20T14:58:07.458Z",
+  "updatedAt": "2026-11-30T10:31:00.773Z",
   "problem": {
     "difficulty": "Easy",
     "description": "You are climbing a staircase. It takes n steps to reach the top.\n\nEach time you can either climb 1 or 2 steps. In how many distinct ways can you climb to the top?\n\nExample 1:\n\nInput: n = 2\nOutput: 2\nExplanation: There are two ways to climb to the top.\n1. 1 step + 1 step\n2. 2 steps\n\nExample 2:\n\nInput: n = 3\nOutput: 3\nExplanation: There are three ways to climb to the top.\n1. 1 step + 1 step + 1 step\n2. 1 step + 2 steps\n3. 2 steps + 1 step\n\nConstraints:\n\n- 1 <= n <= 45"
@@ -1324,5 +1324,37 @@
       "If each DP state depends only on a fixed window of earlier states, keep just that window in variables to cut space to `O(1)`.",
       "Always check whether order matters: ordered sequences (this problem) and unordered combinations (Coin Change II) need different DPs."
     ]
-  }
+  },
+  "review": {
+    "verdict": "too_slow",
+    "summary": "Your recursion counts the ways correctly, but it walks every path one at a time, so it is exponential and will time out near n = 45. It also cannot be memoized as written, because it returns nothing to store.",
+    "yourIdea": "You are exploring every sequence of 1-steps and 2-steps from step 0. Each time a path lands exactly on step n you add 1 to a global counter `ans`, and you abandon any path that overshoots.",
+    "gaps": [
+      {
+        "title": "The result lives in a global side effect, so there is nothing to memoize",
+        "explanation": "Memoization means remembering the answer to a subproblem the first time you compute it, then reusing it. Your `func` returns `void` and only does `ans++` at the leaves, so `func(i, n)` never produces a value for 'the answer from step i' that you could save. To memoize, change what the function means: let it return the number of ways to reach n starting from step i. Then the two recursive calls give you two numbers to combine, and that combined number is what you store in a table indexed by i.",
+        "lines": "3, 4, 9, 12-13, 16-17"
+      },
+      {
+        "title": "Same subproblems are solved over and over",
+        "explanation": "The number of ways from step i depends only on i, not on how you got there. Your recursion reaches the same i through many different paths and redoes the whole subtree every time. For example, the subtree from step 2 is fully explored after 0->1->2 and again after 0->2. That repetition is why the call count grows like Fibonacci numbers. A memo table cuts it down to n+1 distinct states.",
+        "lines": "12-13"
+      }
+    ],
+    "bugs": [],
+    "counterexample": null,
+    "complexity": {
+      "time": "O(phi^n), about O(1.618^n)",
+      "space": "O(n) recursion depth",
+      "verdict": "For n = 45 the answer is 1,836,311,903. Because you add 1 per path, you need at least that many leaf calls and roughly 3.7 billion calls in total, which is far too slow."
+    },
+    "nudge": "Suppose `func(i)` returned the number of ways to get from step i to the top, instead of bumping a counter. What would it return when i == n, what would it return when i > n, and how would you combine `func(i+1)` and `func(i+2)`? Once it returns a value, where could you save that value so the next call with the same i skips the work?",
+    "correctIdea": "The number of ways from step i is ways(i) = ways(i+1) + ways(i+2). The base cases are ways(n) = 1 and ways(i > n) = 0. Make the recursive function return this count, and keep a vector `memo` of size n+1 initialized to -1. Before computing state i, return `memo[i]` if it is already filled; otherwise compute it, store it, and return it. Each state is then solved once, which gives O(n) time, and you can later turn this into a bottom-up loop with just two variables.",
+    "strengths": [
+      "Your base cases are right: landing exactly on n counts as one way, and overshooting counts as zero.",
+      "You correctly saw the two choices per step and recursed on both.",
+      "`int` is enough here, since the largest answer (n = 45) is 1,836,311,903, which fits."
+    ]
+  },
+  "reviewFor": "class Solution {\npublic:\n    int ans = 0;\n    void func(int i, int n)\n    {\n        if(i>n) return;\n        if(i==n)\n        {\n            ans++;\n            return;\n        }\n        func(i+1,n);\n        func(i+2,n);\n    }\n    int climbStairs(int n) {\n        func(0,n);\n        return ans;\n    }\n};"
 }

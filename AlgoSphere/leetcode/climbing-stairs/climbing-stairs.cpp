@@ -12,6 +12,8 @@
  * 2)" holds at the start and is restored by the slide, so after i = n the
  * value curr is ways(n). For n = 1 the loop would not run and curr would
  * still be 0, which is why prev1 = 1 is returned early.
+ *
+ * Notes made with AlgoSphere by Rishit Aggarwal (https://github.com/rishitaggarwal1)
  */
 
 #include <bits/stdc++.h>

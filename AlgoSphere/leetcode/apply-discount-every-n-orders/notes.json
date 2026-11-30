@@ -4,7 +4,7 @@
   "slug": "apply-discount-every-n-orders",
   "title": "Apply Discount Every n Orders",
   "url": "https://leetcode.com/problems/apply-discount-every-n-orders/",
-  "updatedAt": "2026-11-30T04:48:04.457Z",
+  "updatedAt": "2026-11-30T04:48:10.996Z",
   "problem": {
     "difficulty": "Medium",
     "description": "There is a supermarket that is frequented by many customers. The products sold at the supermarket are represented as two parallel integer arrays products and prices, where the i^th product has an ID of products[i] and a price of prices[i].\n\nWhen a customer is paying, their bill is represented as two parallel integer arrays product and amount, where the j^th product they purchased has an ID of product[j], and amount[j] is how much of the product they bought. Their subtotal is calculated as the sum of each amount[j] * (price of the j^th product).\n\nThe supermarket decided to have a sale. Every n^th customer paying for their groceries will be given a percentage discount. The discount amount is given by discount, where they will be given discount percent off their subtotal. More formally, if their subtotal is bill, then they would actually pay bill * ((100 - discount) / 100).\n\nImplement the Cashier class:\n\n- Cashier(int n, int discount, int[] products, int[] prices) Initializes the object with n, the discount, and the products and their prices.\n\n- double getBill(int[] product, int[] amount) Returns the final total of the bill with the discount applied (if any). Answers within 10^-5 of the actual value will be accepted.\n\nExample 1:\n\nInput\n[\"Cashier\",\"getBill\",\"getBill\",\"getBill\",\"getBill\",\"getBill\",\"getBill\",\"getBill\"]\n[[3,50,[1,2,3,4,5,6,7],[100,200,300,400,300,200,100]],[[1,2],[1,2]],[[3,7],[10,10]],[[1,2,3,4,5,6,7],[1,1,1,1,1,1,1]],[[4],[10]],[[7,3],[10,10]],[[7,5,3,1,6,4,2],[10,10,10,9,9,9,7]],[[2,3,5],[5,3,2]]]\nOutput\n[null,500.0,4000.0,800.0,4000.0,4000.0,7350.0,2500.0]\nExplanation\nCashier cashier = new Cashier(3,50,[1,2,3,4,5,6,7],[100,200,300,400,300,200,100]);\ncashier.getBill([1,2],[1,2]);                        // return 500.0. 1^st customer, no discount.\n                                                     // bill = 1 * 100 + 2 * 200 = 500.\ncashier.getBill([3,7],[10,10]);                      // return 4000.0. 2^nd customer, no discount.\n                                                     // bill = 10 * 300 + 10 * 100 = 4000.\ncashier.getBill([1,2,3,4,5,6,7],[1,1,1,1,1,1,1]);    // return 800.0. 3^rd customer, 50% discount.\n                                                     // Original bill = 1600\n                                                     // Actual bill = 1600 * ((100 - 50) / 100) = 800.\ncashier.getBill([4],[10]);                           // return 4000.0. 4^th customer, no discount.\ncashier.getBill([7,3],[10,10]);                      // return 4000.0. 5^th customer, no discount.\ncashier.getBill([7,5,3,1,6,4,2],[10,10,10,9,9,9,7]); // return 7350.0. 6^th customer, 50% discount.\n                                                     // Original bill = 14700, but with\n                                                     // Actual bill = 14700 * ((100 - 50) / 100) = 7350.\ncashier.getBill([2,3,5],[5,3,2]);                    // return 2500.0.  7^th customer, no discount.\n\nConstraints:\n\n- 1 <= n <= 10^4\n\n- 0 <= discount <= 100\n\n- 1 <= products.length <= 200\n\n- prices.length == products.length\n\n- 1 <= products[i] <= 200\n\n- 1 <= prices[i] <= 1000\n\n- The elements in products are unique.\n\n- 1 <= product.length <= products.length\n\n- amount.length == product.length\n\n- product[j] exists in products.\n\n- 1 <= amount[j] <= 1000\n\n- The elements of product are unique.\n\n- At most 1000 calls will be made to getBill.\n\n- Answers within 10^-5 of the actual value will be accepted."
@@ -178,5 +178,42 @@
         "note": "Tiny result: precision with 99% off a bill of 1."
       }
     ]
-  }
+  },
+  "review": {
+    "verdict": "wrong_answer",
+    "summary": "Your countdown for the nth customer is correct. The wrong answers come from two uninitialized values: the discount is never stored, and `ans` starts as garbage.",
+    "yourIdea": "You store each product's price in a hash map so a bill is a quick sum of price times amount. You keep a countdown `temp` that starts at n and drops by one per customer; when it hits 0 you apply the discount and reset it to n.",
+    "gaps": [],
+    "bugs": [
+      {
+        "lines": "10",
+        "issue": "`this->d = d;` copies the member `d` into itself. The constructor parameter is named `discount`, not `d`, so the real discount is never saved and `d` holds an indeterminate value. This is why the nth customer looks wrong even though your counter fires at the right time.",
+        "fix": "Assign from the parameter instead: `this->d = discount;`."
+      },
+      {
+        "lines": "18",
+        "issue": "`double ans;` is a local variable with no initial value. `ans += ...` adds onto whatever garbage was in that memory, so any bill, not just discounted ones, can come out wrong.",
+        "fix": "Initialize it: `double ans = 0;`."
+      }
+    ],
+    "counterexample": {
+      "input": "Cashier(3, 50, [1,2,3,4,5,6,7], [100,200,300,400,300,200,100]); then getBill x3 as in Example 1",
+      "expected": "[null, 500.0, 4000.0, 800.0]",
+      "yours": "Undefined. For example, the third call gives 1600.0 if `d` happens to be 0, or some other number. Earlier calls can also be off because `ans` starts as garbage.",
+      "why": "The discount factor is computed from the uninitialized member `d` (line 10) rather than 50, and the sum starts from an uninitialized `ans` (line 18)."
+    },
+    "complexity": {
+      "time": "O(P) for the constructor and O(k) per getBill, where k = product.length",
+      "space": "O(P) for the price map",
+      "verdict": "At most about 1000 calls times 200 items, roughly 2*10^5 operations, which is far within the limits."
+    },
+    "nudge": "On line 10, which `d` is on the right side of the assignment? Is there a parameter called `d` at all? And what value does `ans` hold the first time line 21 runs?",
+    "correctIdea": "Map product ID to price once. For each bill, sum price times amount starting from 0. Count customers with a counter, and when the count reaches a multiple of n, multiply the subtotal by (100 - discount) / 100. Your countdown with reset is an equally valid way to detect every nth customer.",
+    "strengths": [
+      "Your countdown logic (decrement, check for 0, reset to n) correctly identifies every nth customer.",
+      "Using a hash map for price lookup gives an O(1) lookup per item.",
+      "You compute the discount factor in floating point (`100.0`), which avoids integer-division truncation."
+    ]
+  },
+  "reviewFor": "class Cashier {\npublic:\n    int n;\n    int temp;\n    int d;\n    unordered_map<int,int> m;\n    Cashier(int n, int discount, vector<int>& products, vector<int>& prices) {\n        this->n = n;\n        this->temp = n;\n        this->d = d;\n        for(int i=0;i<products.size();i++)\n        {\n            m[products[i]] = prices[i];\n        }\n    }\n    \n    double getBill(vector<int> product, vector<int> amount) {\n        double ans;\n        for(int i=0;i<product.size(); i++)\n        {\n            ans += m[product[i]] * amount[i];\n        }\n        temp--;\n        if(temp==0)\n        {\n            temp = n;\n            double dis = (100.0-d)/100.0;\n            ans = ans*dis;\n        }\n        return ans;\n    }\n};\n\n/**\n * Your Cashier object will be instantiated and called as such:\n * Cashier* obj = new Cashier(n, discount, products, prices);\n * double param_1 = obj->getBill(product,amount);\n */"
 }

@@ -4,7 +4,7 @@
   "slug": "subset-sum-problem-1611555638",
   "title": "Subset Sum Problem",
   "url": "https://www.geeksforgeeks.org/problems/subset-sum-problem-1611555638/1",
-  "updatedAt": "2026-12-01T08:40:37.798Z",
+  "updatedAt": "2026-12-01T08:41:21.155Z",
   "problem": {
     "difficulty": "Medium",
     "description": "Given an array of positive integers arr[] and a value sum, find if there is a subset of arr[] with sum equal to given sum.\n\nExamples:\n\nInput: arr[] = [3, 34, 4, 12, 5, 2], sum = 9\nOutput: true\nExplanation: Here there exists a subset with target sum = 9, 4+3+2 = 9.\n\nInput: arr[] = [3, 34, 4, 12, 5, 2], sum = 30\nOutput: false\nExplanation: There is no subset with target sum 30.\n\nInput: arr[] = [1, 2, 3], sum = 6\nOutput: true\nExplanation: The entire array can be taken as a subset, giving 1 + 2 + 3 = 6."
@@ -18,5 +18,165 @@
     "Keep a boolean array `dp` of size `sum + 1`, where `dp[t]` means some subset of the items processed so far adds up to exactly `t`. Start with `dp[0] = true`, because the empty subset makes 0, and every other entry false.",
     "Create `dp` of length `sum + 1` with only `dp[0]` set to true.\nFor each number `x` in the array:\n  Loop `t` from `sum` down to `x`.\n  If `dp[t - x]` is true, set `dp[t]` to true.\nAfter all items are processed, return `dp[sum]`.\nOptionally stop early as soon as `dp[sum]` becomes true.",
     "The trickiest step is iterating `t` downward. Going upward would let the same item be reused within one pass, which turns this into the unbounded version. Elements larger than `sum` are skipped naturally by the loop bounds, and `sum = 0` is true via the empty subset. Time is `O(n * sum)` and space is `O(sum)`, or `O(n * sum)` if you keep the full 2D table."
-  ]
+  ],
+  "tests": {
+    "normal": [
+      {
+        "args": [
+          {
+            "name": "arr",
+            "value": "[2, 3, 7, 8, 10]"
+          },
+          {
+            "name": "sum",
+            "value": "11"
+          }
+        ],
+        "output": "true",
+        "note": "3+8=11 exists."
+      },
+      {
+        "args": [
+          {
+            "name": "arr",
+            "value": "[1, 5, 11, 5]"
+          },
+          {
+            "name": "sum",
+            "value": "22"
+          }
+        ],
+        "output": "true",
+        "note": "Whole array sums to the target."
+      },
+      {
+        "args": [
+          {
+            "name": "arr",
+            "value": "[4, 8, 12, 16]"
+          },
+          {
+            "name": "sum",
+            "value": "10"
+          }
+        ],
+        "output": "false",
+        "note": "All elements are multiples of 4, so 10 cannot be formed."
+      },
+      {
+        "args": [
+          {
+            "name": "arr",
+            "value": "[6, 2, 9, 14, 3]"
+          },
+          {
+            "name": "sum",
+            "value": "20"
+          }
+        ],
+        "output": "true",
+        "note": "6+14=20 exists."
+      },
+      {
+        "args": [
+          {
+            "name": "arr",
+            "value": "[5, 10, 15, 20]"
+          },
+          {
+            "name": "sum",
+            "value": "35"
+          }
+        ],
+        "output": "true",
+        "note": "15+20=35 exists."
+      }
+    ],
+    "edge": [
+      {
+        "args": [
+          {
+            "name": "arr",
+            "value": "[7]"
+          },
+          {
+            "name": "sum",
+            "value": "7"
+          }
+        ],
+        "output": "true",
+        "note": "Single element: equals the target."
+      },
+      {
+        "args": [
+          {
+            "name": "arr",
+            "value": "[7]"
+          },
+          {
+            "name": "sum",
+            "value": "3"
+          }
+        ],
+        "output": "false",
+        "note": "Single element: cannot form a smaller target."
+      },
+      {
+        "args": [
+          {
+            "name": "arr",
+            "value": "[1, 2, 3]"
+          },
+          {
+            "name": "sum",
+            "value": "7"
+          }
+        ],
+        "output": "false",
+        "note": "Exceeds total: the target is larger than the sum of all elements."
+      },
+      {
+        "args": [
+          {
+            "name": "arr",
+            "value": "[3, 3, 3, 3]"
+          },
+          {
+            "name": "sum",
+            "value": "9"
+          }
+        ],
+        "output": "true",
+        "note": "All-equal duplicates: three copies of 3 are used."
+      },
+      {
+        "args": [
+          {
+            "name": "arr",
+            "value": "[1, 1, 1, 1]"
+          },
+          {
+            "name": "sum",
+            "value": "1"
+          }
+        ],
+        "output": "true",
+        "note": "Minimum target: sum 1 is formed by one element."
+      },
+      {
+        "args": [
+          {
+            "name": "arr",
+            "value": "[50, 60, 70]"
+          },
+          {
+            "name": "sum",
+            "value": "20"
+          }
+        ],
+        "output": "false",
+        "note": "All too large: every element exceeds the target."
+      }
+    ]
+  }
 }

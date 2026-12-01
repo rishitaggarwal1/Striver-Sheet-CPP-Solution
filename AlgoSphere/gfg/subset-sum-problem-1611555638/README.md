@@ -2,6 +2,8 @@
 
 **GeeksforGeeks** · **Medium** · [Open the problem](https://www.geeksforgeeks.org/problems/subset-sum-problem-1611555638/1)
 
+**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+
 ## Problem
 
 <details>
@@ -91,6 +93,29 @@ Optionally stop early as soon as `dp[sum]` becomes true.
 The trickiest step is iterating `t` downward. Going upward would let the same item be reused within one pass, which turns this into the unbounded version. Elements larger than `sum` are skipped naturally by the loop bounds, and `sum = 0` is true via the empty subset. Time is `O(n * sum)` and space is `O(sum)`, or `O(n * sum)` if you keep the full 2D table.
 
 </details>
+
+## Test cases
+
+**Normal cases**
+
+| Input | Expected | What it checks |
+| --- | --- | --- |
+| arr = [2, 3, 7, 8, 10]<br>sum = 11 | true | 3+8=11 exists. |
+| arr = [1, 5, 11, 5]<br>sum = 22 | true | Whole array sums to the target. |
+| arr = [4, 8, 12, 16]<br>sum = 10 | false | All elements are multiples of 4, so 10 cannot be formed. |
+| arr = [6, 2, 9, 14, 3]<br>sum = 20 | true | 6+14=20 exists. |
+| arr = [5, 10, 15, 20]<br>sum = 35 | true | 15+20=35 exists. |
+
+**Edge cases**
+
+| Case | Input | Expected | Why it matters |
+| --- | --- | --- | --- |
+| Single element | arr = [7]<br>sum = 7 | true | Equals the target. |
+| Single element | arr = [7]<br>sum = 3 | false | Cannot form a smaller target. |
+| Exceeds total | arr = [1, 2, 3]<br>sum = 7 | false | The target is larger than the sum of all elements. |
+| All-equal duplicates | arr = [3, 3, 3, 3]<br>sum = 9 | true | Three copies of 3 are used. |
+| Minimum target | arr = [1, 1, 1, 1]<br>sum = 1 | true | Sum 1 is formed by one element. |
+| All too large | arr = [50, 60, 70]<br>sum = 20 | false | Every element exceeds the target. |
 
 ---
 

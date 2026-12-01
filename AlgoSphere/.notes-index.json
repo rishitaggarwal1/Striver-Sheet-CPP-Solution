@@ -518,7 +518,10 @@
     "space": "",
     "dir": "leetcode/ugly-number-iii",
     "solution": "",
-    "mine": null,
-    "updatedAt": "2026-12-01T03:34:32.491Z"
+    "mine": {
+      "lang": "C++",
+      "path": "leetcode/ugly-number-iii/my-solution.cpp"
+    },
+    "updatedAt": "2026-12-01T03:36:50.895Z"
   }
 }

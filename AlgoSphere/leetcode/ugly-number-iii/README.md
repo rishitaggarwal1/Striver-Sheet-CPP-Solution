@@ -1,8 +1,8 @@
 # Ugly Number III
 
-**LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/ugly-number-iii/)
+**LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/ugly-number-iii/) · ✅ Solved in C++
 
-**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+**Contents:** [Problem](#problem) · [Hints](#hints) · [My solution](#my-solution) · [Test cases](#test-cases)
 
 ## Problem
 
@@ -107,6 +107,53 @@ Return `lo`.
 The trickiest part is overflow. Use 64-bit integers everywhere, and divide by the gcd before multiplying when computing an lcm. The triple lcm can exceed `2 * 10^9` by a lot, but that is harmless because the division term just becomes 0; you may also cap it. Searching for the smallest `x` with `count >= n` guarantees the result is itself ugly. Equal values like `a == b` or a value of 1 are handled automatically by inclusion-exclusion. Time is `O(log(2*10^9))` steps, about 31, plus the gcd work. Space is `O(1)`.
 
 </details>
+
+## My solution
+
+| Language | Runtime | Memory | Tests passed | Attempts | Hints used | Accepted on |
+| --- | --- | --- | --- | --- | --- | --- |
+| C++ |   |   |   | 1 | 0 of 8 | 2026-12-01 |
+
+```cpp
+#define ll long long
+class Solution {
+public:
+    long long gcd(long long a, long long b) {
+        while (b != 0) {
+            long long temp = b;
+            b = a % b;
+            a = temp;
+        }
+        return a;
+    }
+    ll lcm(ll a, ll b)
+    {
+        if(a==0 || b==0)
+            return 0;
+        return abs(a/gcd(a,b) * b);
+    }
+    int checkugly(ll n, ll a, ll b, ll c)
+    {
+        ll x = n/a + n/b + n/c - n/lcm(a,b) - n/lcm(a,c) -n/lcm(b,c) + n/lcm(c,lcm(a,b));
+        return (int)x;
+    }
+    int nthUglyNumber(int n, int a, int b, int c) {
+        int l=1, r=2*1e9;
+        while(l<=r)
+        {
+            int m = l + (r-l)/2;
+            int x = checkugly(m,a,b,c);
+            if(x>=n)
+            {
+                r=m-1;
+            }
+            else
+                l=m+1;
+        }
+        return l;
+    }
+};
+```
 
 ## Test cases
 

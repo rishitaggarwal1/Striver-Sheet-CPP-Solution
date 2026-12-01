@@ -4,7 +4,7 @@
   "slug": "ugly-number-iii",
   "title": "Ugly Number III",
   "url": "https://leetcode.com/problems/ugly-number-iii/",
-  "updatedAt": "2026-12-01T03:34:32.491Z",
+  "updatedAt": "2026-12-01T03:36:50.895Z",
   "problem": {
     "difficulty": "Medium",
     "description": "An ugly number is a positive integer that is divisible by a, b, or c.\n\nGiven four integers n, a, b, and c, return the n^th ugly number.\n\nExample 1:\n\nInput: n = 3, a = 2, b = 3, c = 5\nOutput: 4\nExplanation: The ugly numbers are 2, 3, 4, 5, 6, 8, 9, 10... The 3^rd is 4.\n\nExample 2:\n\nInput: n = 4, a = 2, b = 3, c = 4\nOutput: 6\nExplanation: The ugly numbers are 2, 3, 4, 6, 8, 9, 10, 12... The 4^th is 6.\n\nExample 3:\n\nInput: n = 5, a = 2, b = 11, c = 13\nOutput: 10\nExplanation: The ugly numbers are 2, 4, 6, 8, 10, 11, 12, 13... The 5^th is 10.\n\nConstraints:\n\n- 1 <= n, a, b, c <= 10^9\n\n- 1 <= a * b * c <= 10^18\n\n- It is guaranteed that the result will be in range [1, 2 * 10^9]."
@@ -326,5 +326,20 @@
       "Lower-bound style search (r = m-1 when count >= n, return l) correctly lands on an ugly number"
     ]
   },
-  "reviewFor": "#define ll long long\nclass Solution {\npublic:\n    long long gcd(long long a, long long b) {\n        while (b != 0) {\n            long long temp = b;\n            b = a % b;\n            a = temp;\n        }\n        return a;\n    }\n    ll lcm(ll a, ll b)\n    {\n        if(a==0 || b==0)\n            return 0;\n        return abs(a/gcd(a,b) * b);\n    }\n    int checkugly(ll n, ll a, ll b, ll c)\n    {\n        ll x = n/a + n/b + n/c - n/lcm(a,b) - n/lcm(a,c) -n/lcm(b,c);\n        ll z = n/lcm(a,b);\n        z = z/lcm(b,c);\n        x+=z;\n        return (int)x;\n    }\n    int nthUglyNumber(int n, int a, int b, int c) {\n        int l=1, r=2*1e9;\n        while(l<=r)\n        {\n            int m = l + (r-l)/2;\n            int x = checkugly(m,a,b,c);\n            if(x>=n)\n            {\n                r=m-1;\n            }\n            else\n                l=m+1;\n        }\n        return l;\n    }\n};"
+  "reviewFor": "#define ll long long\nclass Solution {\npublic:\n    long long gcd(long long a, long long b) {\n        while (b != 0) {\n            long long temp = b;\n            b = a % b;\n            a = temp;\n        }\n        return a;\n    }\n    ll lcm(ll a, ll b)\n    {\n        if(a==0 || b==0)\n            return 0;\n        return abs(a/gcd(a,b) * b);\n    }\n    int checkugly(ll n, ll a, ll b, ll c)\n    {\n        ll x = n/a + n/b + n/c - n/lcm(a,b) - n/lcm(a,c) -n/lcm(b,c);\n        ll z = n/lcm(a,b);\n        z = z/lcm(b,c);\n        x+=z;\n        return (int)x;\n    }\n    int nthUglyNumber(int n, int a, int b, int c) {\n        int l=1, r=2*1e9;\n        while(l<=r)\n        {\n            int m = l + (r-l)/2;\n            int x = checkugly(m,a,b,c);\n            if(x>=n)\n            {\n                r=m-1;\n            }\n            else\n                l=m+1;\n        }\n        return l;\n    }\n};",
+  "mySolutions": [
+    {
+      "code": "#define ll long long\nclass Solution {\npublic:\n    long long gcd(long long a, long long b) {\n        while (b != 0) {\n            long long temp = b;\n            b = a % b;\n            a = temp;\n        }\n        return a;\n    }\n    ll lcm(ll a, ll b)\n    {\n        if(a==0 || b==0)\n            return 0;\n        return abs(a/gcd(a,b) * b);\n    }\n    int checkugly(ll n, ll a, ll b, ll c)\n    {\n        ll x = n/a + n/b + n/c - n/lcm(a,b) - n/lcm(a,c) -n/lcm(b,c) + n/lcm(c,lcm(a,b));\n        return (int)x;\n    }\n    int nthUglyNumber(int n, int a, int b, int c) {\n        int l=1, r=2*1e9;\n        while(l<=r)\n        {\n            int m = l + (r-l)/2;\n            int x = checkugly(m,a,b,c);\n            if(x>=n)\n            {\n                r=m-1;\n            }\n            else\n                l=m+1;\n        }\n        return l;\n    }\n};",
+      "lang": "C++",
+      "runtime": "",
+      "memory": "",
+      "runtimePercentile": null,
+      "memoryPercentile": null,
+      "passed": "",
+      "attempts": 1,
+      "hintsUsed": 0,
+      "acceptedAt": "2026-12-01T03:36:48.690Z",
+      "platform": "LeetCode"
+    }
+  ]
 }

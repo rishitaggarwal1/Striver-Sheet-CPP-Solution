@@ -4,7 +4,7 @@
   "slug": "subset-sum-problem-1611555638",
   "title": "Subset Sum Problem",
   "url": "https://www.geeksforgeeks.org/problems/subset-sum-problem-1611555638/1",
-  "updatedAt": "2026-12-01T08:55:18.407Z",
+  "updatedAt": "2026-12-01T08:55:44.663Z",
   "problem": {
     "difficulty": "Medium",
     "description": "Given an array of positive integers arr[] and a value sum, find if there is a subset of arr[] with sum equal to given sum.\n\nExamples:\n\nInput: arr[] = [3, 34, 4, 12, 5, 2], sum = 9\nOutput: true\nExplanation: Here there exists a subset with target sum = 9, 4+3+2 = 9.\n\nInput: arr[] = [3, 34, 4, 12, 5, 2], sum = 30\nOutput: false\nExplanation: There is no subset with target sum 30.\n\nInput: arr[] = [1, 2, 3], sum = 6\nOutput: true\nExplanation: The entire array can be taken as a subset, giving 1 + 2 + 3 = 6."
@@ -180,41 +180,24 @@
     ]
   },
   "review": {
-    "verdict": "wrong_answer",
-    "summary": "Your memoized take/skip recursion is the right idea, but the base cases are checked in the wrong order, so any subset that is completed by picking `arr[0]` is never detected.",
-    "yourIdea": "You walk the array from the last index down to 0, carrying the running total `t`. At each element you either take it or skip it, and you memoize on `(index, t)` so each state is solved only once.",
-    "gaps": [
-      {
-        "title": "Running out of elements does not mean failure",
-        "explanation": "Your recursion only checks `t == sum` when it enters a call, after the element that completed the sum was already added in the parent. If that element was `arr[0]`, the child call has `n = -1`, and line 5 returns false before line 7 ever sees that `t == sum`. Reaching the target is a success no matter how many elements are left, including none. So 'did I hit the target?' must be checked before 'are there elements left?'. This also breaks Example 3, where the whole array is the answer.",
-        "lines": "5-8"
-      }
-    ],
-    "bugs": [
-      {
-        "lines": "5-8",
-        "issue": "The `n<0` check returns false even when `t == sum`, so it hides valid subsets whose last pick is `arr[0]`.",
-        "fix": "Move the `if(t==sum) return true;` check above the `n<0 || t>sum` check."
-      }
-    ],
-    "counterexample": {
-      "input": "arr = [5], sum = 5",
-      "expected": "true",
-      "yours": "false",
-      "why": "func(0,0) calls func(-1,5), which returns false at line 5 because n<0, even though t==5==sum. Skipping gives func(-1,0), which is also false, so the answer is false."
-    },
+    "verdict": "correct",
+    "summary": "Your bottom-up DP in `isSubsetSum` is correct and fast enough. The memoized `func` above it compiles but is never called.",
+    "yourIdea": "You build a table where `v[i][j]` says whether some subset of the first `i` elements adds up to exactly `j`. For each element you either skip it (`v[i-1][j]`) or take it if it fits (`v[i-1][j-arr[i-1]]`), with every `v[i][0]` set to true because the empty subset gives sum 0.",
+    "gaps": [],
+    "bugs": [],
+    "counterexample": null,
     "complexity": {
       "time": "O(n * sum)",
-      "space": "O(n * sum) for the memo table plus O(n) recursion stack",
-      "verdict": "Fine. For about 200 * 1e4 = 2e6 states this runs well within limits."
+      "space": "O(n * sum) bits (vector<bool>)",
+      "verdict": "With GfG's limits (n up to about 200, sum up to about 1e4) this is about 2e6 cell updates, which fits comfortably."
     },
-    "nudge": "Trace `[1,2,3]` with sum 6 by hand. When you take all three elements, what are `n` and `t` in the final call, and which `if` fires first?",
-    "correctIdea": "Define a state as (current index, sum built so far) and branch on take or skip for the current element, memoizing the result. Hitting the target is success no matter how many elements remain. Running out of elements, or overshooting the target, is failure only when the target has not been reached. This gives O(n * sum) states, each solved once.",
+    "nudge": "Your solution passes. As a next step: row `i` only reads from row `i-1`. Can you make it work with a single 1D array of size `sum+1`? Which direction must `j` run so that one element is not reused within the same row?",
+    "correctIdea": "This is the 0/1 knapsack pattern applied to reachability. dp[i][j] is true if j can be formed from the first i items, and it equals dp[i-1][j] OR (arr[i-1] <= j AND dp[i-1][j-arr[i-1]]). The base case is dp[*][0] = true. Running in O(n*sum), this can be compressed to one 1D array by iterating j from sum down to arr[i].",
     "strengths": [
-      "You picked the right take/skip pattern and memoized on (index, partial sum)",
-      "Pruning on `t > sum` keeps memo indices in bounds",
-      "Your table dimensions match the reachable states"
+      "Correct base case: `v[i][0] = true` for every prefix, including the empty one.",
+      "The bounds check `arr[i-1] <= j` on line 26 prevents negative indexing before the 'take' transition.",
+      "The top-down `func` (lines 3-13) has the same correct recurrence, so you understand both the memoized and tabulated views. Delete it or call it, since dead code adds noise."
     ]
   },
-  "reviewFor": "class Solution {\n  public:\n    bool func(vector<int>& arr, int sum, int n, int t, vector<vector<int>>& v)\n    {\n        if(n<0 || t>sum)\n            return false;\n        if(t==sum)\n            return true;\n        if(v[n][t]!=-1) return v[n][t];\n        bool x = func(arr,sum,n-1,t+arr[n],v) || func(arr,sum,n-1,t,v);\n        \n        return v[n][t]=x;\n    }\n    bool isSubsetSum(vector<int>& arr, int sum) {\n        // code here\n        int n = arr.size();\n        vector<vector<int>> v(n+1,vector<int>(sum+1,-1));\n        return func(arr,sum,arr.size()-1,0,v);\n    }\n};"
+  "reviewFor": "class Solution {\n  public:\n    bool func(vector<int>& arr, int sum, int n, int t, vector<vector<int>>& v)\n    {\n        if(t==sum)\n            return true;\n        if(n<0 || t>sum)\n            return false;\n        if(v[n][t]!=-1) return v[n][t];\n        bool x = func(arr,sum,n-1,t+arr[n],v) || func(arr,sum,n-1,t,v);\n        \n        return v[n][t]=x;\n    }\n    bool isSubsetSum(vector<int>& arr, int sum) {\n        // code here\n        int n = arr.size();\n        vector<vector<bool>> v(n+1,vector<bool>(sum+1,false));\n        for(int i=0;i<=n;i++)\n        {\n            v[i][0]=true;\n        }\n        for(int i=1;i<=n;i++)\n        {\n            for(int j=1;j<=sum;j++)\n            {\n                if(arr[i-1]<=j)\n                {\n                    v[i][j]=(v[i-1][j] || v[i-1][j-arr[i-1]]);\n                }\n                else\n                {\n                    v[i][j]=v[i-1][j];\n                }\n            }\n        }\n        return v[n][sum];\n    }\n};"
 }

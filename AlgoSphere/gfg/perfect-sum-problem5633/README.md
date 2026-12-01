@@ -1,8 +1,8 @@
 # Count Subsets with Sum
 
-**GeeksforGeeks** · **Medium** · [Open the problem](https://www.geeksforgeeks.org/problems/perfect-sum-problem5633/1)
+**GeeksforGeeks** · **Medium** · [Open the problem](https://www.geeksforgeeks.org/problems/perfect-sum-problem5633/1) · ✅ Solved in C++ · 0.02 s
 
-**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+**Contents:** [Problem](#problem) · [Hints](#hints) · [My solution](#my-solution) · [Test cases](#test-cases)
 
 ## Problem
 
@@ -96,6 +96,53 @@ When every element is processed, return `ways[target]`.
 Iterate `s` downward so each element is used at most once. Going upward would reuse `x` within the same pass and count invalid subsets. Zeros are handled correctly: for `x = 0`, the update doubles each entry, which is right because each zero can be taken or left. Elements larger than `target` change nothing. Take results modulo a given value if the problem asks for one. Time is `O(n * target)` and space is `O(target)`.
 
 </details>
+
+## My solution
+
+| Language | Runtime | Memory | Tests passed | Attempts | Hints used | Accepted on |
+| --- | --- | --- | --- | --- | --- | --- |
+| C++ | 0.02 s |   | 1116 / 1116 | 1 | 0 of 8 | 2026-12-01 |
+
+```cpp
+class Solution {
+  public:
+    int ans = 0;
+    void func(vector<int>& arr, int sum, int n, int t)
+    {
+        if(t==sum)
+        {
+            ans++;
+            return;
+        }
+        if(n<0 || t>sum)
+            return;
+        func(arr,sum,n-1,t+arr[n]);
+        func(arr,sum,n-1,t);
+        return;
+    }
+    int perfectSum(vector<int>& arr, int sum) {
+        // code here
+        int n = arr.size();
+        vector<vector<int>> v(n+1,vector<int>(sum+1,0));
+        v[0][0]=1;
+        for(int i=1;i<=n;i++)
+        {
+            for(int j=0;j<=sum;j++)
+            {
+                if(arr[i-1]<=j)
+                {
+                    v[i][j]=v[i-1][j] + v[i-1][j-arr[i-1]];
+                }
+                else
+                {
+                    v[i][j]=v[i-1][j];
+                }
+            }
+        }
+        return v[n][sum];
+    }
+};
+```
 
 ## Test cases
 

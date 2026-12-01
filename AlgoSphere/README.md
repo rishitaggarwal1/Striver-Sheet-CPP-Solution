@@ -2,7 +2,7 @@
 
 Problem-by-problem notes. Each folder walks through one problem: progressive hints, the intuition behind it, every approach from brute force to optimal with a complexity breakdown and a step-by-step dry run, a commented C++ solution, and test cases.
 
-**40 problems** · 20 solved · Easy 5 · Medium 25 · Hard 10 · 24 patterns
+**40 problems** · 21 solved · Easy 5 · Medium 25 · Hard 10 · 24 patterns
 
 **How to use these notes:** try the problem first, then open the hints one at a time. Read the intuition and the approaches only after you've made an attempt.
 
@@ -16,7 +16,7 @@ Problem-by-problem notes. Each folder walks through one problem: progressive hin
 | 6 | [Climbing Stairs](leetcode/climbing-stairs/) | LeetCode | Easy | 1D DP (Fibonacci recurrence) | `O(n)` time, `O(1)` space | [C++](leetcode/climbing-stairs/climbing-stairs.cpp) |   |
 | 7 | [Count Inversions](gfg/inversion-of-array-1587115620/) | GeeksforGeeks | Medium |   |   |   | ✅ [C++](gfg/inversion-of-array-1587115620/my-solution.cpp) |
 | 8 | [Count Square Submatrices with All Ones](leetcode/count-square-submatrices-with-all-ones/) | LeetCode | Medium | 2D DP: largest square ending at each cell | `O(m·n)` time, `O(n)` space | [C++](leetcode/count-square-submatrices-with-all-ones/count-square-submatrices-with-all-ones.cpp) |   |
-| 9 | [Count Subsets with Sum](gfg/perfect-sum-problem5633/) | GeeksforGeeks | Medium |   |   |   |   |
+| 9 | [Count Subsets with Sum](gfg/perfect-sum-problem5633/) | GeeksforGeeks | Medium |   |   |   | ✅ [C++](gfg/perfect-sum-problem5633/my-solution.cpp) |
 | 10 | [Expression Add Operators](leetcode/expression-add-operators/) | LeetCode | Hard |   |   |   |   |
 | 11 | [Find Subtree Sizes After Changes](leetcode/find-subtree-sizes-after-changes/) | LeetCode | Medium | DFS with per-character ancestor state (backtracking), then subtree-size accumulation | `O(n)` time, `O(n)` space | [C++](leetcode/find-subtree-sizes-after-changes/find-subtree-sizes-after-changes.cpp) |   |
 | 12 | [Frog Jump](gfg/geek-jump/) | GeeksforGeeks | Medium |   |   |   | ✅ [C++](gfg/geek-jump/my-solution.cpp) |

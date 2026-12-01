@@ -4,7 +4,7 @@
   "slug": "perfect-sum-problem5633",
   "title": "Count Subsets with Sum",
   "url": "https://www.geeksforgeeks.org/problems/perfect-sum-problem5633/1",
-  "updatedAt": "2026-12-01T09:43:21.745Z",
+  "updatedAt": "2026-12-01T09:45:24.214Z",
   "problem": {
     "difficulty": "Medium",
     "description": "Given an array arr[] of non-negative integers and an integer target, count all subsets of the array whose sum is equal to the given target.\n\nExamples:\n\nInput: arr[] = [5, 2, 3, 10, 6, 8], target = 10\nOutput: 3\nExplanation: The subsets {5, 2, 3}, {2, 8}, and {10} sum up to the target 10.\n\nInput: arr[] = [2, 5, 1, 4, 3], target = 10\nOutput: 3\nExplanation: The subsets {2, 1, 4, 3}, {5, 1, 4}, and {2, 5, 3} sum up to the target 10.\n\nInput: arr[] = [5, 7, 8], target = 3\nOutput: 0\nExplanation: There are no subsets of the array that sum up to the target 3.\n\nInput: arr[] = [35, 2, 8, 22], target = 0\nOutput: 1\nExplanation: The empty subset is the only subset with a sum of 0."
@@ -235,5 +235,20 @@
         "note": "Target exceeds total: the target is larger than the sum of all elements."
       }
     ]
-  }
+  },
+  "mySolutions": [
+    {
+      "code": "class Solution {\n  public:\n    int ans = 0;\n    void func(vector<int>& arr, int sum, int n, int t)\n    {\n        if(t==sum)\n        {\n            ans++;\n            return;\n        }\n        if(n<0 || t>sum)\n            return;\n        func(arr,sum,n-1,t+arr[n]);\n        func(arr,sum,n-1,t);\n        return;\n    }\n    int perfectSum(vector<int>& arr, int sum) {\n        // code here\n        int n = arr.size();\n        vector<vector<int>> v(n+1,vector<int>(sum+1,0));\n        v[0][0]=1;\n        for(int i=1;i<=n;i++)\n        {\n            for(int j=0;j<=sum;j++)\n            {\n                if(arr[i-1]<=j)\n                {\n                    v[i][j]=v[i-1][j] + v[i-1][j-arr[i-1]];\n                }\n                else\n                {\n                    v[i][j]=v[i-1][j];\n                }\n            }\n        }\n        return v[n][sum];\n    }\n};",
+      "lang": "C++",
+      "runtime": "0.02 s",
+      "memory": "",
+      "runtimePercentile": null,
+      "memoryPercentile": null,
+      "passed": "1116 / 1116",
+      "attempts": 1,
+      "hintsUsed": 0,
+      "acceptedAt": "2026-12-01T09:45:21.346Z",
+      "platform": "GeeksforGeeks"
+    }
+  ]
 }

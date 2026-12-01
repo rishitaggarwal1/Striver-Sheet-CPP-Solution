@@ -576,7 +576,10 @@
     "space": "",
     "dir": "gfg/perfect-sum-problem5633",
     "solution": "",
-    "mine": null,
-    "updatedAt": "2026-12-01T09:43:21.745Z"
+    "mine": {
+      "lang": "C++",
+      "path": "gfg/perfect-sum-problem5633/my-solution.cpp"
+    },
+    "updatedAt": "2026-12-01T09:45:24.214Z"
   }
 }

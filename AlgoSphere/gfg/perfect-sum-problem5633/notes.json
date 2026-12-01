@@ -4,7 +4,7 @@
   "slug": "perfect-sum-problem5633",
   "title": "Count Subsets with Sum",
   "url": "https://www.geeksforgeeks.org/problems/perfect-sum-problem5633/1",
-  "updatedAt": "2026-12-01T09:43:00.264Z",
+  "updatedAt": "2026-12-01T09:43:13.547Z",
   "problem": {
     "difficulty": "Medium",
     "description": "Given an array arr[] of non-negative integers and an integer target, count all subsets of the array whose sum is equal to the given target.\n\nExamples:\n\nInput: arr[] = [5, 2, 3, 10, 6, 8], target = 10\nOutput: 3\nExplanation: The subsets {5, 2, 3}, {2, 8}, and {10} sum up to the target 10.\n\nInput: arr[] = [2, 5, 1, 4, 3], target = 10\nOutput: 3\nExplanation: The subsets {2, 1, 4, 3}, {5, 1, 4}, and {2, 5, 3} sum up to the target 10.\n\nInput: arr[] = [5, 7, 8], target = 3\nOutput: 0\nExplanation: There are no subsets of the array that sum up to the target 3.\n\nInput: arr[] = [35, 2, 8, 22], target = 0\nOutput: 1\nExplanation: The empty subset is the only subset with a sum of 0."
@@ -18,5 +18,48 @@
     "Keep a 1D array `ways` of size `target + 1`, where `ways[s]` is the number of subsets of the elements processed so far that sum to exactly `s`. Initialize `ways[0] = 1` for the empty subset and every other entry to 0.",
     "Create `ways` with `target + 1` entries, all 0, then set `ways[0] = 1`.\nFor each element `x` in the array:\n  Go through `s` from `target` down to `x`, including `x`.\n  Add `ways[s - x]` to `ways[s]`.\nWhen every element is processed, return `ways[target]`.",
     "Iterate `s` downward so each element is used at most once. Going upward would reuse `x` within the same pass and count invalid subsets. Zeros are handled correctly: for `x = 0`, the update doubles each entry, which is right because each zero can be taken or left. Elements larger than `target` change nothing. Take results modulo a given value if the problem asks for one. Time is `O(n * target)` and space is `O(target)`."
-  ]
+  ],
+  "review": {
+    "verdict": "wrong_answer",
+    "summary": "The include/exclude DP is the right idea, but you hard-code `dp[i][0] = 1`, which miscounts as soon as the array contains zeros.",
+    "yourIdea": "You use the classic 0/1 knapsack counting table: `v[i][j]` is the number of subsets of the first `i` elements that sum to `j`. Each cell adds the ways that skip `arr[i-1]` and the ways that include it.",
+    "gaps": [
+      {
+        "title": "Assuming only the empty subset sums to 0",
+        "explanation": "You set every `v[i][0]` to 1 and never recompute column 0, because the loop starts at `j = 1`. That is only true if all elements are positive. The problem allows zeros, and each 0 can be included or left out without changing the sum, so every zero doubles the number of ways to reach any sum, including 0. With `[0]` and target 0, both `{}` and `{0}` count. The wrong count in column 0 then flows into every later cell that reads `v[i-1][j-0]` or `v[i-1][j-arr[i-1]]` with `j == arr[i-1]`. Instead, treat sum 0 like any other sum: only the base `v[0][0] = 1` is truly given, and the recurrence should fill the rest of column 0.",
+        "lines": "21-24, 27"
+      },
+      {
+        "title": "Leftover recursive attempt",
+        "explanation": "`func` and `ans` are never called. They also have the same zero blind spot: the recursion returns as soon as `t == sum`, so it never explores adding later zeros. Delete this dead code so it doesn't hide the real logic.",
+        "lines": "3-16"
+      }
+    ],
+    "bugs": [
+      {
+        "lines": "27",
+        "issue": "The inner loop skips `j = 0`, so column 0 is never updated when `arr[i-1] == 0`.",
+        "fix": "Start the loop at `j = 0` and initialize only `v[0][0] = 1` instead of the whole column."
+      }
+    ],
+    "counterexample": {
+      "input": "arr = [0, 1], target = 1",
+      "expected": "2",
+      "yours": "1",
+      "why": "The valid subsets are {1} and {0,1}. Your table keeps `v[1][0] = 1` instead of 2, so `v[2][1] = v[1][1] + v[1][0] = 0 + 1 = 1`."
+    },
+    "complexity": {
+      "time": "O(n * target)",
+      "space": "O(n * target)",
+      "verdict": "With n and target up to about 10^3, this is roughly 10^6 operations, which is well within limits. Space could be reduced to a 1D array iterated backwards."
+    },
+    "nudge": "How many subsets of `[0, 0]` sum to 0? Now check what your table says for `v[2][0]`, and ask why column 0 should be any different from the other columns.",
+    "correctIdea": "Count with the 0/1 knapsack recurrence `dp[i][j] = dp[i-1][j] + (arr[i-1] <= j ? dp[i-1][j-arr[i-1]] : 0)`. The only true base case is `dp[0][0] = 1`. Run `j` from 0, so that zeros correctly double the counts. The answer is `dp[n][target]`.",
+    "strengths": [
+      "You correctly framed the problem as include/exclude counting DP.",
+      "The transition for positive elements and the bounds check `arr[i-1] <= j` are right.",
+      "The time complexity fits the constraints comfortably."
+    ]
+  },
+  "reviewFor": "class Solution {\n  public:\n    int ans = 0;\n    void func(vector<int>& arr, int sum, int n, int t)\n    {\n        if(t==sum)\n        {\n            ans++;\n            return;\n        }\n        if(n<0 || t>sum)\n            return;\n        func(arr,sum,n-1,t+arr[n]);\n        func(arr,sum,n-1,t);\n        return;\n    }\n    int perfectSum(vector<int>& arr, int sum) {\n        // code here\n        int n = arr.size();\n        vector<vector<int>> v(n+1,vector<int>(sum+1,0));\n        for(int i=0;i<=n;i++)\n        {\n            v[i][0]=1;\n        }\n        for(int i=1;i<=n;i++)\n        {\n            for(int j=1;j<=sum;j++)\n            {\n                if(arr[i-1]<=j)\n                {\n                    v[i][j]=v[i-1][j] + v[i-1][j-arr[i-1]];\n                }\n                else\n                {\n                    v[i][j]=v[i-1][j];\n                }\n            }\n        }\n        return v[n][sum];\n    }\n};"
 }

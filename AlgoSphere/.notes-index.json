@@ -549,5 +549,21 @@
     "solution": "",
     "mine": null,
     "updatedAt": "2026-12-01T09:01:13.073Z"
+  },
+  "gfg/minimum-sum-partition3317": {
+    "title": "Partition Into 2 Subsets with Min Sum Diff",
+    "site": "gfg",
+    "slug": "minimum-sum-partition3317",
+    "difficulty": "Hard",
+    "pattern": "",
+    "time": "",
+    "space": "",
+    "dir": "gfg/minimum-sum-partition3317",
+    "solution": "",
+    "mine": {
+      "lang": "C++",
+      "path": "gfg/minimum-sum-partition3317/my-solution.cpp"
+    },
+    "updatedAt": "2026-12-01T09:07:58.529Z"
   }
 }

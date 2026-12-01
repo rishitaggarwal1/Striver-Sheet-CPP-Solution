@@ -1,0 +1,27 @@
+{
+  "format": 2,
+  "site": "gfg",
+  "slug": "minimum-sum-partition3317",
+  "title": "Partition Into 2 Subsets with Min Sum Diff",
+  "url": "https://www.geeksforgeeks.org/problems/minimum-sum-partition3317/1",
+  "updatedAt": "2026-12-01T09:07:58.529Z",
+  "problem": {
+    "difficulty": "Hard",
+    "description": "Given an array arr[]  containing non-negative integers, divide it into two sets set1 and set2 such that the absolute difference between their sums is minimum and find the minimum difference.\n\nExamples:\n\nInput: arr[] = [1, 6, 11, 5]\nOutput: 1\nExplanation:\nSubset1 = [1, 5, 6], sum of Subset1 = 12\nSubset2 = [11], sum of Subset2 = 11\nHence, minimum difference is 1.\n\nInput: arr[] = [1, 4]\nOutput: 3\nExplanation:\nSubset1 = [1], sum of Subset1 = 1\nSubset2 = [4], sum of Subset2 = 4\nHence, minimum difference is 3.\n\nInput: arr[] = [1]\nOutput: 1\nExplanation:\nSubset1 = [1], sum of Subset1 = 1\nSubset2 = [], sum of Subset2 = 0\nHence, minimum difference is 1.\n\nConstraints:\n1 ≤ arr.size()*|sum of array elements| ≤ 10^5\n1 ≤ arr[i] ≤ 10^5"
+  },
+  "mySolutions": [
+    {
+      "code": "class Solution {\n  public:\n    int minDifference(vector<int>& arr) {\n        // code here\n        int n = arr.size();\n        int sum = 0;\n        for(int i=0;i<n;i++)\n        {\n            sum+=arr[i];\n        }\n        vector<vector<bool>> v(n+1,vector<bool>(sum+1,false));\n        for(int i=0;i<=n;i++)\n        {\n            v[i][0]=true;\n        }\n        for(int i=1;i<=n;i++)\n        {\n            for(int j=1;j<=sum;j++)\n            {\n                if(arr[i-1]<=j)\n                {\n                    v[i][j]=(v[i-1][j] || v[i-1][j-arr[i-1]]);\n                }\n                else\n                {\n                    v[i][j]=v[i-1][j];\n                }\n            }\n        }\n        for(int i=sum/2;i>=0;i--)\n        {\n            if(v[n][i]==true)\n            {\n                return (sum-2*i);\n            }\n        }\n    }\n};\n",
+      "lang": "C++",
+      "runtime": "1.83 s",
+      "memory": "",
+      "runtimePercentile": null,
+      "memoryPercentile": null,
+      "passed": "1111 / 1111",
+      "attempts": 1,
+      "hintsUsed": 0,
+      "acceptedAt": "2026-12-01T09:07:51.333Z",
+      "platform": "GeeksforGeeks"
+    }
+  ]
+}

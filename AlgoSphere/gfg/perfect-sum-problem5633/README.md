@@ -2,6 +2,8 @@
 
 **GeeksforGeeks** · **Medium** · [Open the problem](https://www.geeksforgeeks.org/problems/perfect-sum-problem5633/1)
 
+**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+
 ## Problem
 
 <details>
@@ -94,6 +96,30 @@ When every element is processed, return `ways[target]`.
 Iterate `s` downward so each element is used at most once. Going upward would reuse `x` within the same pass and count invalid subsets. Zeros are handled correctly: for `x = 0`, the update doubles each entry, which is right because each zero can be taken or left. Elements larger than `target` change nothing. Take results modulo a given value if the problem asks for one. Time is `O(n * target)` and space is `O(target)`.
 
 </details>
+
+## Test cases
+
+**Normal cases**
+
+| Input | Expected | What it checks |
+| --- | --- | --- |
+| arr = [1, 2, 3]<br>target = 3 | 2 | Subsets {3} and {1,2}. |
+| arr = [1, 2, 3, 4, 5]<br>target = 5 | 3 | Subsets {5}, {1,4} and {2,3}. |
+| arr = [3, 34, 4, 12, 5, 2]<br>target = 9 | 2 | Subsets {4,5} and {3,4,2}. |
+| arr = [1, 1, 2, 3]<br>target = 4 | 3 | Duplicate values count as distinct subsets: {1a,3}, {1b,3} and {1,1,2}. |
+| arr = [2, 4, 6, 10]<br>target = 16 | 2 | Subsets {6,10} and {2,4,10}. |
+
+**Edge cases**
+
+| Case | Input | Expected | Why it matters |
+| --- | --- | --- | --- |
+| Single element | arr = [5]<br>target = 5 | 1 | The element itself equals the target. |
+| No valid answer | arr = [5]<br>target = 3 | 0 | The only element does not match the target. |
+| Zeros | arr = [0, 0, 1]<br>target = 1 | 4 | Each zero doubles the count, giving 2^2 * 1. |
+| All zeros | arr = [0, 0, 0]<br>target = 0 | 8 | Every one of the 2^3 subsets has sum 0. |
+| All equal | arr = [2, 2, 2, 2]<br>target = 4 | 6 | Choose any 2 of the 4 elements, C(4,2) = 6. |
+| Full set | arr = [1, 2, 3]<br>target = 6 | 1 | Only the whole array reaches the target. |
+| Target exceeds total | arr = [1, 2]<br>target = 10 | 0 | The target is larger than the sum of all elements. |
 
 ---
 

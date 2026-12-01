@@ -4,7 +4,7 @@
   "slug": "perfect-sum-problem5633",
   "title": "Count Subsets with Sum",
   "url": "https://www.geeksforgeeks.org/problems/perfect-sum-problem5633/1",
-  "updatedAt": "2026-12-01T09:43:13.547Z",
+  "updatedAt": "2026-12-01T09:43:21.745Z",
   "problem": {
     "difficulty": "Medium",
     "description": "Given an array arr[] of non-negative integers and an integer target, count all subsets of the array whose sum is equal to the given target.\n\nExamples:\n\nInput: arr[] = [5, 2, 3, 10, 6, 8], target = 10\nOutput: 3\nExplanation: The subsets {5, 2, 3}, {2, 8}, and {10} sum up to the target 10.\n\nInput: arr[] = [2, 5, 1, 4, 3], target = 10\nOutput: 3\nExplanation: The subsets {2, 1, 4, 3}, {5, 1, 4}, and {2, 5, 3} sum up to the target 10.\n\nInput: arr[] = [5, 7, 8], target = 3\nOutput: 0\nExplanation: There are no subsets of the array that sum up to the target 3.\n\nInput: arr[] = [35, 2, 8, 22], target = 0\nOutput: 1\nExplanation: The empty subset is the only subset with a sum of 0."
@@ -61,5 +61,179 @@
       "The time complexity fits the constraints comfortably."
     ]
   },
-  "reviewFor": "class Solution {\n  public:\n    int ans = 0;\n    void func(vector<int>& arr, int sum, int n, int t)\n    {\n        if(t==sum)\n        {\n            ans++;\n            return;\n        }\n        if(n<0 || t>sum)\n            return;\n        func(arr,sum,n-1,t+arr[n]);\n        func(arr,sum,n-1,t);\n        return;\n    }\n    int perfectSum(vector<int>& arr, int sum) {\n        // code here\n        int n = arr.size();\n        vector<vector<int>> v(n+1,vector<int>(sum+1,0));\n        for(int i=0;i<=n;i++)\n        {\n            v[i][0]=1;\n        }\n        for(int i=1;i<=n;i++)\n        {\n            for(int j=1;j<=sum;j++)\n            {\n                if(arr[i-1]<=j)\n                {\n                    v[i][j]=v[i-1][j] + v[i-1][j-arr[i-1]];\n                }\n                else\n                {\n                    v[i][j]=v[i-1][j];\n                }\n            }\n        }\n        return v[n][sum];\n    }\n};"
+  "reviewFor": "class Solution {\n  public:\n    int ans = 0;\n    void func(vector<int>& arr, int sum, int n, int t)\n    {\n        if(t==sum)\n        {\n            ans++;\n            return;\n        }\n        if(n<0 || t>sum)\n            return;\n        func(arr,sum,n-1,t+arr[n]);\n        func(arr,sum,n-1,t);\n        return;\n    }\n    int perfectSum(vector<int>& arr, int sum) {\n        // code here\n        int n = arr.size();\n        vector<vector<int>> v(n+1,vector<int>(sum+1,0));\n        for(int i=0;i<=n;i++)\n        {\n            v[i][0]=1;\n        }\n        for(int i=1;i<=n;i++)\n        {\n            for(int j=1;j<=sum;j++)\n            {\n                if(arr[i-1]<=j)\n                {\n                    v[i][j]=v[i-1][j] + v[i-1][j-arr[i-1]];\n                }\n                else\n                {\n                    v[i][j]=v[i-1][j];\n                }\n            }\n        }\n        return v[n][sum];\n    }\n};",
+  "tests": {
+    "normal": [
+      {
+        "args": [
+          {
+            "name": "arr",
+            "value": "[1, 2, 3]"
+          },
+          {
+            "name": "target",
+            "value": "3"
+          }
+        ],
+        "output": "2",
+        "note": "Subsets {3} and {1,2}."
+      },
+      {
+        "args": [
+          {
+            "name": "arr",
+            "value": "[1, 2, 3, 4, 5]"
+          },
+          {
+            "name": "target",
+            "value": "5"
+          }
+        ],
+        "output": "3",
+        "note": "Subsets {5}, {1,4} and {2,3}."
+      },
+      {
+        "args": [
+          {
+            "name": "arr",
+            "value": "[3, 34, 4, 12, 5, 2]"
+          },
+          {
+            "name": "target",
+            "value": "9"
+          }
+        ],
+        "output": "2",
+        "note": "Subsets {4,5} and {3,4,2}."
+      },
+      {
+        "args": [
+          {
+            "name": "arr",
+            "value": "[1, 1, 2, 3]"
+          },
+          {
+            "name": "target",
+            "value": "4"
+          }
+        ],
+        "output": "3",
+        "note": "Duplicate values count as distinct subsets: {1a,3}, {1b,3} and {1,1,2}."
+      },
+      {
+        "args": [
+          {
+            "name": "arr",
+            "value": "[2, 4, 6, 10]"
+          },
+          {
+            "name": "target",
+            "value": "16"
+          }
+        ],
+        "output": "2",
+        "note": "Subsets {6,10} and {2,4,10}."
+      }
+    ],
+    "edge": [
+      {
+        "args": [
+          {
+            "name": "arr",
+            "value": "[5]"
+          },
+          {
+            "name": "target",
+            "value": "5"
+          }
+        ],
+        "output": "1",
+        "note": "Single element: the element itself equals the target."
+      },
+      {
+        "args": [
+          {
+            "name": "arr",
+            "value": "[5]"
+          },
+          {
+            "name": "target",
+            "value": "3"
+          }
+        ],
+        "output": "0",
+        "note": "No valid answer: the only element does not match the target."
+      },
+      {
+        "args": [
+          {
+            "name": "arr",
+            "value": "[0, 0, 1]"
+          },
+          {
+            "name": "target",
+            "value": "1"
+          }
+        ],
+        "output": "4",
+        "note": "Zeros: each zero doubles the count, giving 2^2 * 1."
+      },
+      {
+        "args": [
+          {
+            "name": "arr",
+            "value": "[0, 0, 0]"
+          },
+          {
+            "name": "target",
+            "value": "0"
+          }
+        ],
+        "output": "8",
+        "note": "All zeros: every one of the 2^3 subsets has sum 0."
+      },
+      {
+        "args": [
+          {
+            "name": "arr",
+            "value": "[2, 2, 2, 2]"
+          },
+          {
+            "name": "target",
+            "value": "4"
+          }
+        ],
+        "output": "6",
+        "note": "All equal: choose any 2 of the 4 elements, C(4,2) = 6."
+      },
+      {
+        "args": [
+          {
+            "name": "arr",
+            "value": "[1, 2, 3]"
+          },
+          {
+            "name": "target",
+            "value": "6"
+          }
+        ],
+        "output": "1",
+        "note": "Full set: only the whole array reaches the target."
+      },
+      {
+        "args": [
+          {
+            "name": "arr",
+            "value": "[1, 2]"
+          },
+          {
+            "name": "target",
+            "value": "10"
+          }
+        ],
+        "output": "0",
+        "note": "Target exceeds total: the target is larger than the sum of all elements."
+      }
+    ]
+  }
 }

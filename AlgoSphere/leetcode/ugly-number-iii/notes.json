@@ -4,7 +4,7 @@
   "slug": "ugly-number-iii",
   "title": "Ugly Number III",
   "url": "https://leetcode.com/problems/ugly-number-iii/",
-  "updatedAt": "2026-12-01T02:59:17.940Z",
+  "updatedAt": "2026-12-01T02:59:31.458Z",
   "problem": {
     "difficulty": "Medium",
     "description": "An ugly number is a positive integer that is divisible by a, b, or c.\n\nGiven four integers n, a, b, and c, return the n^th ugly number.\n\nExample 1:\n\nInput: n = 3, a = 2, b = 3, c = 5\nOutput: 4\nExplanation: The ugly numbers are 2, 3, 4, 5, 6, 8, 9, 10... The 3^rd is 4.\n\nExample 2:\n\nInput: n = 4, a = 2, b = 3, c = 4\nOutput: 6\nExplanation: The ugly numbers are 2, 3, 4, 6, 8, 9, 10, 12... The 4^th is 6.\n\nExample 3:\n\nInput: n = 5, a = 2, b = 11, c = 13\nOutput: 10\nExplanation: The ugly numbers are 2, 4, 6, 8, 10, 11, 12, 13... The 5^th is 10.\n\nConstraints:\n\n- 1 <= n, a, b, c <= 10^9\n\n- 1 <= a * b * c <= 10^18\n\n- It is guaranteed that the result will be in range [1, 2 * 10^9]."
@@ -18,5 +18,275 @@
     "Precompute the three pairwise lcms and the triple lcm once. During the search, keep only the bounds `lo` and `hi`, where the answer is known to lie in `[lo, hi]`. Every count is a fresh O(1) evaluation of the formula.",
     "Compute `ab = lcm(a,b)`, `ac = lcm(a,c)`, `bc = lcm(b,c)`, and `abc = lcm(ab, c)`.\nSet `lo = 1` and `hi = 2 * 10^9`.\nWhile `lo < hi`, take `mid` halfway between them.\nIf `count(mid) >= n`, set `hi = mid`.\nOtherwise set `lo = mid + 1`.\nReturn `lo`.",
     "The trickiest part is overflow. Use 64-bit integers everywhere, and divide by the gcd before multiplying when computing an lcm. The triple lcm can exceed `2 * 10^9` by a lot, but that is harmless because the division term just becomes 0; you may also cap it. Searching for the smallest `x` with `count >= n` guarantees the result is itself ugly. Equal values like `a == b` or a value of 1 are handled automatically by inclusion-exclusion. Time is `O(log(2*10^9))` steps, about 31, plus the gcd work. Space is `O(1)`."
-  ]
+  ],
+  "tests": {
+    "normal": [
+      {
+        "args": [
+          {
+            "name": "n",
+            "value": "7"
+          },
+          {
+            "name": "a",
+            "value": "2"
+          },
+          {
+            "name": "b",
+            "value": "3"
+          },
+          {
+            "name": "c",
+            "value": "5"
+          }
+        ],
+        "output": "9",
+        "note": "Basic mixed divisors."
+      },
+      {
+        "args": [
+          {
+            "name": "n",
+            "value": "6"
+          },
+          {
+            "name": "a",
+            "value": "3"
+          },
+          {
+            "name": "b",
+            "value": "5"
+          },
+          {
+            "name": "c",
+            "value": "7"
+          }
+        ],
+        "output": "10",
+        "note": "Odd coprime divisors."
+      },
+      {
+        "args": [
+          {
+            "name": "n",
+            "value": "5"
+          },
+          {
+            "name": "a",
+            "value": "4"
+          },
+          {
+            "name": "b",
+            "value": "6"
+          },
+          {
+            "name": "c",
+            "value": "10"
+          }
+        ],
+        "output": "12",
+        "note": "Non-coprime divisors needing lcm."
+      },
+      {
+        "args": [
+          {
+            "name": "n",
+            "value": "10"
+          },
+          {
+            "name": "a",
+            "value": "2"
+          },
+          {
+            "name": "b",
+            "value": "4"
+          },
+          {
+            "name": "c",
+            "value": "8"
+          }
+        ],
+        "output": "20",
+        "note": "Divisors that are multiples of each other."
+      },
+      {
+        "args": [
+          {
+            "name": "n",
+            "value": "8"
+          },
+          {
+            "name": "a",
+            "value": "5"
+          },
+          {
+            "name": "b",
+            "value": "7"
+          },
+          {
+            "name": "c",
+            "value": "11"
+          }
+        ],
+        "output": "21",
+        "note": "Larger primes."
+      }
+    ],
+    "edge": [
+      {
+        "args": [
+          {
+            "name": "n",
+            "value": "1"
+          },
+          {
+            "name": "a",
+            "value": "1"
+          },
+          {
+            "name": "b",
+            "value": "1"
+          },
+          {
+            "name": "c",
+            "value": "1"
+          }
+        ],
+        "output": "1",
+        "note": "Minimum values: all ones."
+      },
+      {
+        "args": [
+          {
+            "name": "n",
+            "value": "1000000000"
+          },
+          {
+            "name": "a",
+            "value": "2"
+          },
+          {
+            "name": "b",
+            "value": "2"
+          },
+          {
+            "name": "c",
+            "value": "2"
+          }
+        ],
+        "output": "2000000000",
+        "note": "All equal, max result bound."
+      },
+      {
+        "args": [
+          {
+            "name": "n",
+            "value": "1"
+          },
+          {
+            "name": "a",
+            "value": "1000000000"
+          },
+          {
+            "name": "b",
+            "value": "1000000000"
+          },
+          {
+            "name": "c",
+            "value": "1000000000"
+          }
+        ],
+        "output": "1000000000",
+        "note": "Max divisors: product reaches overflow range."
+      },
+      {
+        "args": [
+          {
+            "name": "n",
+            "value": "1000000000"
+          },
+          {
+            "name": "a",
+            "value": "1"
+          },
+          {
+            "name": "b",
+            "value": "1000000000"
+          },
+          {
+            "name": "c",
+            "value": "1000000000"
+          }
+        ],
+        "output": "1000000000",
+        "note": "Divisor one: every integer counts."
+      },
+      {
+        "args": [
+          {
+            "name": "n",
+            "value": "1"
+          },
+          {
+            "name": "a",
+            "value": "7"
+          },
+          {
+            "name": "b",
+            "value": "3"
+          },
+          {
+            "name": "c",
+            "value": "5"
+          }
+        ],
+        "output": "3",
+        "note": "First element: smallest divisor, unsorted input."
+      },
+      {
+        "args": [
+          {
+            "name": "n",
+            "value": "5"
+          },
+          {
+            "name": "a",
+            "value": "6"
+          },
+          {
+            "name": "b",
+            "value": "10"
+          },
+          {
+            "name": "c",
+            "value": "15"
+          }
+        ],
+        "output": "18",
+        "note": "Pairwise shared factors: inclusion-exclusion with lcm."
+      },
+      {
+        "args": [
+          {
+            "name": "n",
+            "value": "1000000000"
+          },
+          {
+            "name": "a",
+            "value": "2"
+          },
+          {
+            "name": "b",
+            "value": "217983653"
+          },
+          {
+            "name": "c",
+            "value": "336916467"
+          }
+        ],
+        "output": "1999999984",
+        "note": "Large lcm overflow: lcm of b and c exceeds 32-bit."
+      }
+    ]
+  }
 }

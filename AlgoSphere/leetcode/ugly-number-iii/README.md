@@ -2,6 +2,8 @@
 
 **LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/ugly-number-iii/)
 
+**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+
 ## Problem
 
 <details>
@@ -105,6 +107,30 @@ Return `lo`.
 The trickiest part is overflow. Use 64-bit integers everywhere, and divide by the gcd before multiplying when computing an lcm. The triple lcm can exceed `2 * 10^9` by a lot, but that is harmless because the division term just becomes 0; you may also cap it. Searching for the smallest `x` with `count >= n` guarantees the result is itself ugly. Equal values like `a == b` or a value of 1 are handled automatically by inclusion-exclusion. Time is `O(log(2*10^9))` steps, about 31, plus the gcd work. Space is `O(1)`.
 
 </details>
+
+## Test cases
+
+**Normal cases**
+
+| Input | Expected | What it checks |
+| --- | --- | --- |
+| n = 7<br>a = 2<br>b = 3<br>c = 5 | 9 | Basic mixed divisors. |
+| n = 6<br>a = 3<br>b = 5<br>c = 7 | 10 | Odd coprime divisors. |
+| n = 5<br>a = 4<br>b = 6<br>c = 10 | 12 | Non-coprime divisors needing lcm. |
+| n = 10<br>a = 2<br>b = 4<br>c = 8 | 20 | Divisors that are multiples of each other. |
+| n = 8<br>a = 5<br>b = 7<br>c = 11 | 21 | Larger primes. |
+
+**Edge cases**
+
+| Case | Input | Expected | Why it matters |
+| --- | --- | --- | --- |
+| Minimum values | n = 1<br>a = 1<br>b = 1<br>c = 1 | 1 | All ones. |
+|   | n = 1000000000<br>a = 2<br>b = 2<br>c = 2 | 2000000000 | All equal, max result bound. |
+| Max divisors | n = 1<br>a = 1000000000<br>b = 1000000000<br>c = 1000000000 | 1000000000 | Product reaches overflow range. |
+| Divisor one | n = 1000000000<br>a = 1<br>b = 1000000000<br>c = 1000000000 | 1000000000 | Every integer counts. |
+| First element | n = 1<br>a = 7<br>b = 3<br>c = 5 | 3 | Smallest divisor, unsorted input. |
+| Pairwise shared factors | n = 5<br>a = 6<br>b = 10<br>c = 15 | 18 | Inclusion-exclusion with lcm. |
+| Large lcm overflow | n = 1000000000<br>a = 2<br>b = 217983653<br>c = 336916467 | 1999999984 | Lcm of b and c exceeds 32-bit. |
 
 ---
 

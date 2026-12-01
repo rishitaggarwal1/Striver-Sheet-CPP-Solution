@@ -2,7 +2,7 @@
 
 **GeeksforGeeks** · **Hard** · [Open the problem](https://www.geeksforgeeks.org/problems/minimum-sum-partition3317/1) · ✅ Solved in C++ · 1.83 s
 
-**Contents:** [Problem](#problem) · [Hints](#hints) · [My solution](#my-solution)
+**Contents:** [Problem](#problem) · [Hints](#hints) · [My solution](#my-solution) · [Test cases](#test-cases)
 
 ## Problem
 
@@ -152,6 +152,29 @@ class Solution {
     }
 };
 ```
+
+## Test cases
+
+**Normal cases**
+
+| Input | Expected | What it checks |
+| --- | --- | --- |
+| arr = [3,1,4,2,2] | 0 | Total 12 splits evenly into 6 and 6. |
+| arr = [1,2,7] | 4 | Best split is [7] vs [1,2], giving 7-3=4. |
+| arr = [5,10,15,20,25] | 5 | Total 75, best subset sum is 35, so 40-35=5. |
+| arr = [8,6,5] | 3 | Best split is [8] vs [6,5], giving 11-8=3. |
+| arr = [2,3,7,8,10] | 0 | Total 30, and [7,8] equals [2,3,10] at 15 each. |
+
+**Edge cases**
+
+| Case | Input | Expected | Why it matters |
+| --- | --- | --- | --- |
+| Single max element | arr = [100000] | 100000 | One set is empty, so the difference is the element itself. |
+| Two equal elements | arr = [5,5] | 0 | They split perfectly. |
+| All equal, odd count | arr = [7,7,7] | 7 | One set has an extra 7. |
+| All ones, even count | arr = [1,1,1,1,1,1,1,1,1,1] | 0 | Five ones on each side. |
+| One dominant element | arr = [1,2,3,100] | 94 | 100 vs 6. |
+| Powers of two | arr = [1,2,4,8,16] | 1 | Total 31 is odd, so 16 vs 15 is the best. |
 
 ---
 

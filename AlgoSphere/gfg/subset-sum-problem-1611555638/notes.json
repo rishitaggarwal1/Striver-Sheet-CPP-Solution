@@ -1,0 +1,22 @@
+{
+  "format": 2,
+  "site": "gfg",
+  "slug": "subset-sum-problem-1611555638",
+  "title": "Subset Sum Problem",
+  "url": "https://www.geeksforgeeks.org/problems/subset-sum-problem-1611555638/1",
+  "updatedAt": "2026-12-01T08:40:37.798Z",
+  "problem": {
+    "difficulty": "Medium",
+    "description": "Given an array of positive integers arr[] and a value sum, find if there is a subset of arr[] with sum equal to given sum.\n\nExamples:\n\nInput: arr[] = [3, 34, 4, 12, 5, 2], sum = 9\nOutput: true\nExplanation: Here there exists a subset with target sum = 9, 4+3+2 = 9.\n\nInput: arr[] = [3, 34, 4, 12, 5, 2], sum = 30\nOutput: false\nExplanation: There is no subset with target sum 30.\n\nInput: arr[] = [1, 2, 3], sum = 6\nOutput: true\nExplanation: The entire array can be taken as a subset, giving 1 + 2 + 3 = 6."
+  },
+  "hints": [
+    "You may pick any collection of the numbers, each used at most once and in any order. Is there some choice whose total is exactly `sum`? You only need a yes or no answer, not the subset itself.",
+    "Each element is either taken or not taken, and since all values are positive, any element larger than the remaining target can never be used. In the first example 34 and 12 are useless for target 9, and many different choices can lead to the same partial total.",
+    "Typical constraints are about `n <= 200` and `sum <= 10^4`, so trying all `2^n` subsets is hopelessly slow. A bound like `O(n * sum)` (about 2 million operations) is the target, which means the target value itself should be part of the state.",
+    "This is the classic 0/1 knapsack pattern, dynamic programming over a prefix of the items and a reachable total. It fits because the take-or-skip choices create overlapping subproblems: different subsets of a prefix can reach the same total.",
+    "Whether total `t` is reachable using the first `i` items depends only on two cases. Either `t` was already reachable with the first `i-1` items (skip item `i`), or `t - arr[i]` was reachable with them (take item `i`).",
+    "Keep a boolean array `dp` of size `sum + 1`, where `dp[t]` means some subset of the items processed so far adds up to exactly `t`. Start with `dp[0] = true`, because the empty subset makes 0, and every other entry false.",
+    "Create `dp` of length `sum + 1` with only `dp[0]` set to true.\nFor each number `x` in the array:\n  Loop `t` from `sum` down to `x`.\n  If `dp[t - x]` is true, set `dp[t]` to true.\nAfter all items are processed, return `dp[sum]`.\nOptionally stop early as soon as `dp[sum]` becomes true.",
+    "The trickiest step is iterating `t` downward. Going upward would let the same item be reused within one pass, which turns this into the unbounded version. Elements larger than `sum` are skipped naturally by the loop bounds, and `sum = 0` is true via the empty subset. Time is `O(n * sum)` and space is `O(sum)`, or `O(n * sum)` if you keep the full 2D table."
+  ]
+}

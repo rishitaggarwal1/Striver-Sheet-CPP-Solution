@@ -523,5 +523,18 @@
       "path": "leetcode/ugly-number-iii/my-solution.cpp"
     },
     "updatedAt": "2026-12-01T03:36:50.895Z"
+  },
+  "gfg/subset-sum-problem-1611555638": {
+    "title": "Subset Sum Problem",
+    "site": "gfg",
+    "slug": "subset-sum-problem-1611555638",
+    "difficulty": "Medium",
+    "pattern": "",
+    "time": "",
+    "space": "",
+    "dir": "gfg/subset-sum-problem-1611555638",
+    "solution": "",
+    "mine": null,
+    "updatedAt": "2026-12-01T08:40:37.798Z"
   }
 }

@@ -1,0 +1,22 @@
+{
+  "format": 2,
+  "site": "gfg",
+  "slug": "perfect-sum-problem5633",
+  "title": "Count Subsets with Sum",
+  "url": "https://www.geeksforgeeks.org/problems/perfect-sum-problem5633/1",
+  "updatedAt": "2026-12-01T09:43:00.264Z",
+  "problem": {
+    "difficulty": "Medium",
+    "description": "Given an array arr[] of non-negative integers and an integer target, count all subsets of the array whose sum is equal to the given target.\n\nExamples:\n\nInput: arr[] = [5, 2, 3, 10, 6, 8], target = 10\nOutput: 3\nExplanation: The subsets {5, 2, 3}, {2, 8}, and {10} sum up to the target 10.\n\nInput: arr[] = [2, 5, 1, 4, 3], target = 10\nOutput: 3\nExplanation: The subsets {2, 1, 4, 3}, {5, 1, 4}, and {2, 5, 3} sum up to the target 10.\n\nInput: arr[] = [5, 7, 8], target = 3\nOutput: 0\nExplanation: There are no subsets of the array that sum up to the target 3.\n\nInput: arr[] = [35, 2, 8, 22], target = 0\nOutput: 1\nExplanation: The empty subset is the only subset with a sum of 0."
+  },
+  "hints": [
+    "You need to count how many different ways you can pick some elements (each element at most once, possibly none) so that the picked elements add up exactly to `target`. Subsets are told apart by which positions you pick, not by their values.",
+    "Look at the last example: the empty subset counts, so a target of 0 always has at least one way. Also, if the array contains zeros, each zero can be taken or left without changing the sum, which multiplies the number of ways.",
+    "Trying every subset means `2^n` choices, which blows up past roughly 25 elements. Since the sums you care about only range from 0 to `target`, aim for something like `O(n * target)`.",
+    "This is the counting version of 0/1 knapsack, also known as DP on subsets or subsequences. It fits because each element is a binary choice, take it or skip it, and the only thing that matters afterwards is the running sum.",
+    "The number of ways to reach sum `s` using the first `i` elements equals the ways to reach `s` without element `i`, plus the ways to reach `s - arr[i]` with the earlier elements, when `s >= arr[i]`. Overlapping states collapse into one count per (prefix, sum) pair.",
+    "Keep a 1D array `ways` of size `target + 1`, where `ways[s]` is the number of subsets of the elements processed so far that sum to exactly `s`. Initialize `ways[0] = 1` for the empty subset and every other entry to 0.",
+    "Create `ways` with `target + 1` entries, all 0, then set `ways[0] = 1`.\nFor each element `x` in the array:\n  Go through `s` from `target` down to `x`, including `x`.\n  Add `ways[s - x]` to `ways[s]`.\nWhen every element is processed, return `ways[target]`.",
+    "Iterate `s` downward so each element is used at most once. Going upward would reuse `x` within the same pass and count invalid subsets. Zeros are handled correctly: for `x = 0`, the update doubles each entry, which is right because each zero can be taken or left. Elements larger than `target` change nothing. Take results modulo a given value if the problem asks for one. Time is `O(n * target)` and space is `O(target)`."
+  ]
+}

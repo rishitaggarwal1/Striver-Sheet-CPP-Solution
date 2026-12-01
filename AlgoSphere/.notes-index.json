@@ -565,5 +565,18 @@
       "path": "gfg/minimum-sum-partition3317/my-solution.cpp"
     },
     "updatedAt": "2026-12-01T09:09:17.821Z"
+  },
+  "gfg/perfect-sum-problem5633": {
+    "title": "Count Subsets with Sum",
+    "site": "gfg",
+    "slug": "perfect-sum-problem5633",
+    "difficulty": "Medium",
+    "pattern": "",
+    "time": "",
+    "space": "",
+    "dir": "gfg/perfect-sum-problem5633",
+    "solution": "",
+    "mine": null,
+    "updatedAt": "2026-12-01T09:43:00.264Z"
   }
 }

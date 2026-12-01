@@ -1,0 +1,22 @@
+{
+  "format": 2,
+  "site": "leetcode",
+  "slug": "ugly-number-iii",
+  "title": "Ugly Number III",
+  "url": "https://leetcode.com/problems/ugly-number-iii/",
+  "updatedAt": "2026-12-01T02:59:17.940Z",
+  "problem": {
+    "difficulty": "Medium",
+    "description": "An ugly number is a positive integer that is divisible by a, b, or c.\n\nGiven four integers n, a, b, and c, return the n^th ugly number.\n\nExample 1:\n\nInput: n = 3, a = 2, b = 3, c = 5\nOutput: 4\nExplanation: The ugly numbers are 2, 3, 4, 5, 6, 8, 9, 10... The 3^rd is 4.\n\nExample 2:\n\nInput: n = 4, a = 2, b = 3, c = 4\nOutput: 6\nExplanation: The ugly numbers are 2, 3, 4, 6, 8, 9, 10, 12... The 4^th is 6.\n\nExample 3:\n\nInput: n = 5, a = 2, b = 11, c = 13\nOutput: 10\nExplanation: The ugly numbers are 2, 4, 6, 8, 10, 11, 12, 13... The 5^th is 10.\n\nConstraints:\n\n- 1 <= n, a, b, c <= 10^9\n\n- 1 <= a * b * c <= 10^18\n\n- It is guaranteed that the result will be in range [1, 2 * 10^9]."
+  },
+  "hints": [
+    "Picture all positive integers that are multiples of at least one of `a`, `b`, or `c`, sorted in increasing order. You need the value at position `n` in that list, counting from 1.",
+    "Look at Example 2: 4 is a multiple of both 2 and 4, yet it appears only once in the list. Numbers divisible by several of `a`, `b`, `c` must be counted once, so overlaps between the three sequences matter.",
+    "`n` and the answer can reach about `2 * 10^9`, so stepping through candidates one by one, or merging the three multiple sequences with pointers, is far too slow. You need something roughly logarithmic in the answer's range, with constant work per step.",
+    "This is binary search on the answer. The function \"how many ugly numbers are `<= x`\" never decreases as `x` grows, so you can search for the smallest `x` where that count reaches `n`.",
+    "The number of ugly numbers `<= x` has a closed form by inclusion-exclusion: `x/a + x/b + x/c - x/lcm(a,b) - x/lcm(a,c) - x/lcm(b,c) + x/lcm(a,b,c)`, using integer division. Compute each lcm as `p / gcd(p,q) * q`.",
+    "Precompute the three pairwise lcms and the triple lcm once. During the search, keep only the bounds `lo` and `hi`, where the answer is known to lie in `[lo, hi]`. Every count is a fresh O(1) evaluation of the formula.",
+    "Compute `ab = lcm(a,b)`, `ac = lcm(a,c)`, `bc = lcm(b,c)`, and `abc = lcm(ab, c)`.\nSet `lo = 1` and `hi = 2 * 10^9`.\nWhile `lo < hi`, take `mid` halfway between them.\nIf `count(mid) >= n`, set `hi = mid`.\nOtherwise set `lo = mid + 1`.\nReturn `lo`.",
+    "The trickiest part is overflow. Use 64-bit integers everywhere, and divide by the gcd before multiplying when computing an lcm. The triple lcm can exceed `2 * 10^9` by a lot, but that is harmless because the division term just becomes 0; you may also cap it. Searching for the smallest `x` with `count >= n` guarantees the result is itself ugly. Equal values like `a == b` or a value of 1 are handled automatically by inclusion-exclusion. Time is `O(log(2*10^9))` steps, about 31, plus the gcd work. Space is `O(1)`."
+  ]
+}

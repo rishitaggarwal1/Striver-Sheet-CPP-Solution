@@ -1,6 +1,6 @@
 // Partition Into 2 Subsets with Min Sum Diff (GeeksforGeeks, Hard)
 // https://www.geeksforgeeks.org/problems/minimum-sum-partition3317/1
-// My accepted solution · 2026-12-01 · runtime 1.83 s
+// My accepted solution · 2026-12-01 · runtime 0.8 s
 
 class Solution {
   public:
@@ -12,6 +12,8 @@ class Solution {
         {
             sum+=arr[i];
         }
+        int su=sum;
+        sum=(sum/2);
         vector<vector<bool>> v(n+1,vector<bool>(sum+1,false));
         for(int i=0;i<=n;i++)
         {
@@ -31,11 +33,11 @@ class Solution {
                 }
             }
         }
-        for(int i=sum/2;i>=0;i--)
+        for(int i=sum;i>=0;i--)
         {
             if(v[n][i]==true)
             {
-                return (sum-2*i);
+                return (su-2*i);
             }
         }
     }

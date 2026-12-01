@@ -1,6 +1,6 @@
 # Partition Into 2 Subsets with Min Sum Diff
 
-**GeeksforGeeks** · **Hard** · [Open the problem](https://www.geeksforgeeks.org/problems/minimum-sum-partition3317/1) · ✅ Solved in C++ · 1.83 s
+**GeeksforGeeks** · **Hard** · [Open the problem](https://www.geeksforgeeks.org/problems/minimum-sum-partition3317/1) · ✅ Solved in C++ · 0.8 s
 
 **Contents:** [Problem](#problem) · [Hints](#hints) · [My solution](#my-solution) · [Test cases](#test-cases)
 
@@ -110,7 +110,55 @@ The trickiest step is iterating `s` downward, because going upward would let one
 
 | Language | Runtime | Memory | Tests passed | Attempts | Hints used | Accepted on |
 | --- | --- | --- | --- | --- | --- | --- |
-| C++ | 1.83 s |   | 1111 / 1111 | 1 | 0 of 8 | 2026-12-01 |
+| C++ | 0.8 s |   | 1111 / 1111 | 2 | 0 of 8 | 2026-12-01 |
+
+```cpp
+class Solution {
+  public:
+    int minDifference(vector<int>& arr) {
+        // code here
+        int n = arr.size();
+        int sum = 0;
+        for(int i=0;i<n;i++)
+        {
+            sum+=arr[i];
+        }
+        int su=sum;
+        sum=(sum/2);
+        vector<vector<bool>> v(n+1,vector<bool>(sum+1,false));
+        for(int i=0;i<=n;i++)
+        {
+            v[i][0]=true;
+        }
+        for(int i=1;i<=n;i++)
+        {
+            for(int j=1;j<=sum;j++)
+            {
+                if(arr[i-1]<=j)
+                {
+                    v[i][j]=(v[i-1][j] || v[i-1][j-arr[i-1]]);
+                }
+                else
+                {
+                    v[i][j]=v[i-1][j];
+                }
+            }
+        }
+        for(int i=sum;i>=0;i--)
+        {
+            if(v[n][i]==true)
+            {
+                return (su-2*i);
+            }
+        }
+    }
+};
+```
+
+<details>
+<summary>Earlier accepted versions (1)</summary>
+
+**C++ · 2026-12-01 · 1.83 s**
 
 ```cpp
 class Solution {
@@ -152,6 +200,8 @@ class Solution {
     }
 };
 ```
+
+</details>
 
 ## Test cases
 

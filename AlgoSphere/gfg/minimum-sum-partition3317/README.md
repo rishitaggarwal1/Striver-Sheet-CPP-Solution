@@ -2,6 +2,8 @@
 
 **GeeksforGeeks** · **Hard** · [Open the problem](https://www.geeksforgeeks.org/problems/minimum-sum-partition3317/1) · ✅ Solved in C++ · 1.83 s
 
+**Contents:** [Problem](#problem) · [Hints](#hints) · [My solution](#my-solution)
+
 ## Problem
 
 <details>
@@ -37,6 +39,70 @@ Constraints:
 1 ≤ arr.size()*|sum of array elements| ≤ 10^5
 1 ≤ arr[i] ≤ 10^5
 ```
+
+</details>
+
+## Hints
+
+Try the problem first. When you're stuck, open one hint at a time; each one gives away a little more.
+
+<details>
+<summary>Hint 1 · Restate</summary>
+
+You must give every element to one of two groups so that the two group totals are as close to each other as possible, and report how far apart they end up.
+
+</details>
+
+<details>
+<summary>Hint 2 · Observation</summary>
+
+Once you fix the sum `s` of one group, the other group's sum is forced to be `total - s`, so the difference is `|total - 2s|`. The whole question becomes which sums `s` are actually achievable by some subset.
+
+</details>
+
+<details>
+<summary>Hint 3 · Constraints</summary>
+
+Trying all `2^n` assignments is hopeless for large `n`, but the constraint bounds `n * total` by `10^5`. That strongly hints at an `O(n * total)` method whose work scales with the number of possible sums rather than the number of subsets.
+
+</details>
+
+<details>
+<summary>Hint 4 · Pattern</summary>
+
+This is a 0/1 knapsack style DP on subsets, the same family as Subset Sum. Each element is either taken or not, and the state is the sum reached so far.
+
+</details>
+
+<details>
+<summary>Hint 5 · Key insight</summary>
+
+You only need to know, for each value `s` from 0 to `total/2`, whether some subset sums to exactly `s`. The best answer is `total - 2s` for the largest reachable `s` that does not exceed `total/2`.
+
+</details>
+
+<details>
+<summary>Hint 6 · What to track</summary>
+
+Keep a boolean array `reach` of size `total/2 + 1`, where `reach[s]` is true if some subset of the elements processed so far sums to `s`. Start with only `reach[0]` true, since the empty subset gives sum 0.
+
+</details>
+
+<details>
+<summary>Hint 7 · Approach</summary>
+
+Compute `total`, the sum of all elements, and let `half = total / 2` using integer division.
+Set `reach[0]` to true and every other entry to false.
+For each element `x`, loop `s` downward from `half` to `x` and set `reach[s]` to true if `reach[s - x]` is true.
+After all elements are processed, scan `s` downward from `half` and stop at the first true `reach[s]`.
+Return `total - 2s`.
+
+</details>
+
+<details>
+<summary>Hint 8 · Edge cases & complexity</summary>
+
+The trickiest step is iterating `s` downward, because going upward would let one element be counted twice in the same round. Edge cases: with a single element the answer is that element itself, and since one group may be empty, `reach[0]` is always a valid fallback. Time is `O(n * total)` and space is `O(total)` thanks to the 1D array.
 
 </details>
 

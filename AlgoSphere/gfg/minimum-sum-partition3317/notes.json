@@ -4,7 +4,7 @@
   "slug": "minimum-sum-partition3317",
   "title": "Partition Into 2 Subsets with Min Sum Diff",
   "url": "https://www.geeksforgeeks.org/problems/minimum-sum-partition3317/1",
-  "updatedAt": "2026-12-01T09:07:58.529Z",
+  "updatedAt": "2026-12-01T09:08:06.341Z",
   "problem": {
     "difficulty": "Hard",
     "description": "Given an array arr[]  containing non-negative integers, divide it into two sets set1 and set2 such that the absolute difference between their sums is minimum and find the minimum difference.\n\nExamples:\n\nInput: arr[] = [1, 6, 11, 5]\nOutput: 1\nExplanation:\nSubset1 = [1, 5, 6], sum of Subset1 = 12\nSubset2 = [11], sum of Subset2 = 11\nHence, minimum difference is 1.\n\nInput: arr[] = [1, 4]\nOutput: 3\nExplanation:\nSubset1 = [1], sum of Subset1 = 1\nSubset2 = [4], sum of Subset2 = 4\nHence, minimum difference is 3.\n\nInput: arr[] = [1]\nOutput: 1\nExplanation:\nSubset1 = [1], sum of Subset1 = 1\nSubset2 = [], sum of Subset2 = 0\nHence, minimum difference is 1.\n\nConstraints:\n1 ≤ arr.size()*|sum of array elements| ≤ 10^5\n1 ≤ arr[i] ≤ 10^5"
@@ -23,5 +23,15 @@
       "acceptedAt": "2026-12-01T09:07:51.333Z",
       "platform": "GeeksforGeeks"
     }
+  ],
+  "hints": [
+    "You must give every element to one of two groups so that the two group totals are as close to each other as possible, and report how far apart they end up.",
+    "Once you fix the sum `s` of one group, the other group's sum is forced to be `total - s`, so the difference is `|total - 2s|`. The whole question becomes which sums `s` are actually achievable by some subset.",
+    "Trying all `2^n` assignments is hopeless for large `n`, but the constraint bounds `n * total` by `10^5`. That strongly hints at an `O(n * total)` method whose work scales with the number of possible sums rather than the number of subsets.",
+    "This is a 0/1 knapsack style DP on subsets, the same family as Subset Sum. Each element is either taken or not, and the state is the sum reached so far.",
+    "You only need to know, for each value `s` from 0 to `total/2`, whether some subset sums to exactly `s`. The best answer is `total - 2s` for the largest reachable `s` that does not exceed `total/2`.",
+    "Keep a boolean array `reach` of size `total/2 + 1`, where `reach[s]` is true if some subset of the elements processed so far sums to `s`. Start with only `reach[0]` true, since the empty subset gives sum 0.",
+    "Compute `total`, the sum of all elements, and let `half = total / 2` using integer division.\nSet `reach[0]` to true and every other entry to false.\nFor each element `x`, loop `s` downward from `half` to `x` and set `reach[s]` to true if `reach[s - x]` is true.\nAfter all elements are processed, scan `s` downward from `half` and stop at the first true `reach[s]`.\nReturn `total - 2s`.",
+    "The trickiest step is iterating `s` downward, because going upward would let one element be counted twice in the same round. Edge cases: with a single element the answer is that element itself, and since one group may be empty, `reach[0]` is always a valid fallback. Time is `O(n * total)` and space is `O(total)` thanks to the 1D array."
   ]
 }

@@ -4,7 +4,7 @@
   "slug": "ugly-number-iii",
   "title": "Ugly Number III",
   "url": "https://leetcode.com/problems/ugly-number-iii/",
-  "updatedAt": "2026-12-01T03:02:42.708Z",
+  "updatedAt": "2026-12-01T03:24:24.074Z",
   "problem": {
     "difficulty": "Medium",
     "description": "An ugly number is a positive integer that is divisible by a, b, or c.\n\nGiven four integers n, a, b, and c, return the n^th ugly number.\n\nExample 1:\n\nInput: n = 3, a = 2, b = 3, c = 5\nOutput: 4\nExplanation: The ugly numbers are 2, 3, 4, 5, 6, 8, 9, 10... The 3^rd is 4.\n\nExample 2:\n\nInput: n = 4, a = 2, b = 3, c = 4\nOutput: 6\nExplanation: The ugly numbers are 2, 3, 4, 6, 8, 9, 10, 12... The 4^th is 6.\n\nExample 3:\n\nInput: n = 5, a = 2, b = 11, c = 13\nOutput: 10\nExplanation: The ugly numbers are 2, 4, 6, 8, 10, 11, 12, 13... The 5^th is 10.\n\nConstraints:\n\n- 1 <= n, a, b, c <= 10^9\n\n- 1 <= a * b * c <= 10^18\n\n- It is guaranteed that the result will be in range [1, 2 * 10^9]."
@@ -290,35 +290,56 @@
     ]
   },
   "review": {
-    "verdict": "too_slow",
-    "summary": "Your logic gives the right answer, but walking through every integer one at a time takes up to 2 billion iterations, which will hit Time Limit Exceeded.",
-    "yourIdea": "You count upward from 1, test each number for divisibility by a, b or c, and decrement n each time you find an ugly number. When n reaches 0, the current number is the n-th ugly number.",
+    "verdict": "wrong_answer",
+    "summary": "Binary search on the answer with inclusion-exclusion is the right plan, but you subtract overlaps with plain products instead of LCMs, and you stop at the first `m` whose count equals `n`, which may not be an ugly number.",
+    "yourIdea": "You are binary searching over the value range [1, 2e9]. For each candidate `m` you count how many numbers up to `m` are divisible by a, b, or c using inclusion-exclusion, then move toward the `m` whose count is exactly `n`.",
     "gaps": [
       {
-        "title": "Scanning the answer space linearly",
-        "explanation": "The answer can be as large as 2 * 10^9. For example, with n = 10^9 and a = b = c = 2 the answer is 2 * 10^9, so your loop runs 2 billion times with three modulo operations each. That is far too much work. You are generating ugly numbers one by one, but you never need to list them. You only need to know how many ugly numbers there are up to some value x. If you can get that count quickly, you can search for the right x instead of walking to it.",
-        "lines": "4-13"
+        "title": "Overlaps are multiples of the LCM, not the product",
+        "explanation": "A number divisible by both a and b is a multiple of lcm(a,b). It equals a*b only when a and b are coprime. With a=2 and c=4, every multiple of 4 is a multiple of both, but you subtract `m/8`, so you undercount the overlap and overcount ugly numbers. The same applies to the pair terms and to the triple term `a*b*c`. Ask yourself what the smallest number divisible by both a and b is.",
+        "lines": "6"
       },
       {
-        "title": "Not using the monotonic counting structure",
-        "explanation": "Let f(x) be the number of integers in [1, x] divisible by a, b or c. f(x) never decreases as x grows, and the answer is the smallest x with f(x) >= n. Any time the target is 'the smallest value where a monotonic count reaches n', binary search on the value itself is the tool to reach for. You can compute f(x) in O(1) using floor division plus inclusion-exclusion, so you never need to inspect each number.",
-        "lines": "5-14"
+        "title": "Count == n does not mean m is the answer",
+        "explanation": "The count function is a step function. It stays flat between consecutive ugly numbers. If the n-th ugly number is X, every m from X up to the next ugly number minus 1 also has count n. Returning as soon as `x==n` can give a non-ugly m, for example 7 when the answer is 6. What you actually want is the smallest m with count >= n, which is a lower-bound style binary search. You do not want an exact-match search.",
+        "lines": "16-17"
       }
     ],
-    "bugs": [],
-    "counterexample": null,
-    "complexity": {
-      "time": "O(answer), up to about 2 * 10^9 iterations",
-      "space": "O(1)",
-      "verdict": "About 2 * 10^9 loop iterations, each with 3 modulo operations, is roughly 6 * 10^9 operations, far beyond the roughly 10^8 that fit in a typical time limit."
+    "bugs": [
+      {
+        "lines": "7",
+        "issue": "A debug print is left inside the hot function. It pollutes output and slows things down.",
+        "fix": "Remove the `cout` line."
+      },
+      {
+        "lines": "4, 8",
+        "issue": "The count is cast to `int`. With the current wrong formula the value can exceed the true count, and returning `ll` is safer in general.",
+        "fix": "Make `checkugly` return `ll` and compare it as `ll` in the caller."
+      },
+      {
+        "lines": "6",
+        "issue": "`floor` on integer division does nothing useful. It also round-trips the value through `double`.",
+        "fix": "Just use the integer divisions `n/a` etc. directly, since `ll` division already truncates."
+      }
+    ],
+    "counterexample": {
+      "input": "n = 4, a = 2, b = 3, c = 4",
+      "expected": "6",
+      "yours": "5",
+      "why": "Your formula gives f(5) = 2+1+1-0-0-0+0 = 4, because it subtracts m/8 instead of m/4 for the (2,4) overlap. The search narrows to l=4, r=6, probes m=5, sees count 4 == n and returns 5. That is wrong, and 5 is not even divisible by 2, 3, or 4."
     },
-    "nudge": "Given some number x, can you compute how many ugly numbers are <= x without looping? Think about what `x / a` counts, and what gets double-counted when a number is divisible by both a and b. Once you have that count, how would you find the smallest x where it reaches n?",
-    "correctIdea": "Binary search on the answer over the range [1, 2 * 10^9]. For a candidate x, count the ugly numbers up to x with inclusion-exclusion: x/a + x/b + x/c - x/lcm(a,b) - x/lcm(a,c) - x/lcm(b,c) + x/lcm(a,b,c). Compute lcm as `a / gcd(a,b) * b` and use long long to avoid overflow. The smallest x whose count is >= n is the answer, which takes about 31 iterations of O(1) work each.",
+    "complexity": {
+      "time": "O(log(2e9)), about 31 iterations of O(1) work",
+      "space": "O(1)",
+      "verdict": "Easily fits: about 31 counting calls. Computing the LCMs with gcd adds only a few log-time operations, done once."
+    },
+    "nudge": "List the multiples of 2 and of 4 up to 12. How many are counted twice, and what single number generates exactly those? Then ask: if counts at 6 and 7 are both 4, which one should the search keep, and how should it keep shrinking instead of stopping?",
+    "correctIdea": "Binary search on the answer value for the smallest m such that count(m) >= n. Compute count(m) = m/a + m/b + m/c - m/lcm(a,b) - m/lcm(a,c) - m/lcm(b,c) + m/lcm(a,b,c), with lcm(x,y) = x / gcd(x,y) * y in 64-bit. Since lcm(a,b,c) <= a*b*c <= 1e18, it fits in long long. The smallest m with count >= n is automatically ugly, because the count only increases at ugly numbers.",
     "strengths": [
-      "Your divisibility check and counting logic are correct, so the brute force returns the right answer on small inputs.",
-      "You return as soon as n hits 0, so the result is the exact n-th ugly number with no off-by-one error.",
-      "Your loop is simple and easy to read, which makes it a good reference to check a faster solution against."
+      "You recognized that this is binary search on the answer with a monotone counting function.",
+      "Inclusion-exclusion is the right tool for counting multiples of any of three numbers.",
+      "You used `long long` and the overflow-safe midpoint `l + (r-l)/2`."
     ]
   },
-  "reviewFor": "class Solution {\npublic:\n    int nthUglyNumber(int n, int a, int b, int c) {\n        int i=1;\n        while(1)\n        {\n            if(i%a == 0 || i%b==0 || i%c == 0)\n            {\n                n--;\n            }\n            if(n==0)\n                return i;\n            i++;\n        }\n        return -1;\n    }\n};"
+  "reviewFor": "#define ll long long\nclass Solution {\npublic:\n    int checkugly(ll n, ll a, ll b, ll c)\n    {\n        ll x = floor(n/a) + floor(n/b) + floor(n/c) - floor(n/(a*b)) - floor(n/(a*c)) - floor(n/(c*b)) + floor(n/(a*b*c));\n        cout<<\"Test    \"<<n<<\"   \"<<x<<endl;\n        return (int)x;\n    }\n    int nthUglyNumber(int n, int a, int b, int c) {\n        int l=1, r=2*1e9;\n        while(l<=r)\n        {\n            int m = l + (r-l)/2;\n            int x = checkugly(m,a,b,c);\n            if(x==n)\n                return m;\n            if(x>n)\n            {\n                r=m-1;\n            }\n            else\n                l=m+1;\n        }\n        return -1;\n    }\n};"
 }

@@ -536,5 +536,18 @@
     "solution": "",
     "mine": null,
     "updatedAt": "2026-12-01T08:55:44.663Z"
+  },
+  "leetcode/partition-equal-subset-sum": {
+    "title": "Partition Equal Subset Sum",
+    "site": "leetcode",
+    "slug": "partition-equal-subset-sum",
+    "difficulty": "Medium",
+    "pattern": "",
+    "time": "",
+    "space": "",
+    "dir": "leetcode/partition-equal-subset-sum",
+    "solution": "",
+    "mine": null,
+    "updatedAt": "2026-12-01T09:01:05.177Z"
   }
 }

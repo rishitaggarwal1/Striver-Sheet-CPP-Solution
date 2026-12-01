@@ -4,7 +4,7 @@
   "slug": "partition-equal-subset-sum",
   "title": "Partition Equal Subset Sum",
   "url": "https://leetcode.com/problems/partition-equal-subset-sum/",
-  "updatedAt": "2026-12-01T09:01:05.177Z",
+  "updatedAt": "2026-12-01T09:01:13.073Z",
   "problem": {
     "difficulty": "Medium",
     "description": "Given an integer array nums, return true if you can partition the array into two subsets such that the sum of the elements in both subsets is equal or false otherwise.\n\nExample 1:\n\nInput: nums = [1,5,11,5]\nOutput: true\nExplanation: The array can be partitioned as [1, 5, 5] and [11].\n\nExample 2:\n\nInput: nums = [1,2,3,5]\nOutput: false\nExplanation: The array cannot be partitioned into equal sum subsets.\n\nConstraints:\n\n- 1 <= nums.length <= 200\n\n- 1 <= nums[i] <= 100"
@@ -18,5 +18,142 @@
     "Keep a boolean array `reachable` with indices `0..target`, where `reachable[s]` means some subset of the numbers processed so far sums to exactly `s`. Start with only `reachable[0]` set to true, because the empty subset sums to zero.",
     "Compute the total; if it is odd, return false.\nSet `target = total / 2` and create `reachable` with only index 0 true.\nFor each number `x` in nums:\n  for `s` going downward from `target` to `x`, set `reachable[s]` to true if `reachable[s - x]` is true.\n  Optionally stop early once `reachable[target]` becomes true.\nReturn `reachable[target]`.",
     "The trickiest step is iterating `s` downward. Going upward would let the same `x` be counted more than once in a single pass. Edge cases: an odd total returns false immediately, a single element always returns false, and any element larger than `target` makes the answer false. Time is `O(n * target)` and space is `O(target)`."
-  ]
+  ],
+  "tests": {
+    "normal": [
+      {
+        "args": [
+          {
+            "name": "nums",
+            "value": "[3,1,1,2,2,1]"
+          }
+        ],
+        "output": "true",
+        "note": "Sum 10, subset {3,2} reaches 5."
+      },
+      {
+        "args": [
+          {
+            "name": "nums",
+            "value": "[2,2,3,5]"
+          }
+        ],
+        "output": "false",
+        "note": "Sum 12 is even but no subset sums to 6."
+      },
+      {
+        "args": [
+          {
+            "name": "nums",
+            "value": "[1,2,5]"
+          }
+        ],
+        "output": "false",
+        "note": "Odd total sum 8? No, sum is 8 even but target 4 is unreachable."
+      },
+      {
+        "args": [
+          {
+            "name": "nums",
+            "value": "[4,7,3,6,2]"
+          }
+        ],
+        "output": "true",
+        "note": "Sum 22, subset {4,7} or {3,6,2} reaches 11."
+      },
+      {
+        "args": [
+          {
+            "name": "nums",
+            "value": "[10,20,15,5,25,5]"
+          }
+        ],
+        "output": "true",
+        "note": "Sum 80, subset {25,15} reaches 40."
+      }
+    ],
+    "edge": [
+      {
+        "args": [
+          {
+            "name": "nums",
+            "value": "[1]"
+          }
+        ],
+        "output": "false",
+        "note": "Single element: cannot split into two equal subsets."
+      },
+      {
+        "args": [
+          {
+            "name": "nums",
+            "value": "[100,100]"
+          }
+        ],
+        "output": "true",
+        "note": "Two equal max values: trivially partitionable."
+      },
+      {
+        "args": [
+          {
+            "name": "nums",
+            "value": "[1,2]"
+          }
+        ],
+        "output": "false",
+        "note": "Odd sum: immediately impossible."
+      },
+      {
+        "args": [
+          {
+            "name": "nums",
+            "value": "[7,7,7]"
+          }
+        ],
+        "output": "false",
+        "note": "All equal, odd count: total sum 21 is odd."
+      },
+      {
+        "args": [
+          {
+            "name": "nums",
+            "value": "[100,1,1,1,1]"
+          }
+        ],
+        "output": "false",
+        "note": "Dominant element: one value exceeds half the even total sum 104."
+      },
+      {
+        "args": [
+          {
+            "name": "nums",
+            "value": "[1,1,1,1,1,1,1,1,1,1]"
+          }
+        ],
+        "output": "true",
+        "note": "All ones, even count: split evenly."
+      }
+    ]
+  },
+  "review": {
+    "verdict": "correct",
+    "summary": "Your solution is correct and fast enough: it is the standard 0/1 knapsack subset-sum DP.",
+    "yourIdea": "You reduce the problem to asking whether some subset sums to exactly half the total, rejecting odd totals right away. Then you fill a table where `v[i][j]` means some subset of the first i numbers sums to j. Each number is either skipped (`v[i-1][j]`) or taken (`v[i-1][j-nums[i-1]]`).",
+    "gaps": [],
+    "bugs": [],
+    "counterexample": null,
+    "complexity": {
+      "time": "O(n * S), where S is half the total sum",
+      "space": "O(n * S)",
+      "verdict": "With n <= 200 and S <= 10000, this is about 2 million cell updates and about 2 million `vector<bool>` entries, which fits the limits easily."
+    },
+    "nudge": "As a follow-up, notice that row i only ever reads row i-1. Can you keep a single 1D array instead? If so, in which direction must j run so that each number is used at most once?",
+    "correctIdea": "An equal partition exists exactly when the total is even and some subset sums to total/2. That is 0/1 subset-sum, solved by a boolean DP over achievable sums where each element is either included or excluded. The table can be compressed to one row by iterating j from high to low, or replaced with a `bitset` shifted by each number.",
+    "strengths": [
+      "You reduce the problem to subset-sum with target total/2 and exit early on an odd total (line 8).",
+      "Your base cases are right: sum 0 is always reachable (lines 11-14), and every other sum is unreachable with zero items.",
+      "Your transition correctly guards against negative indices with `nums[i-1] <= j` (line 19)."
+    ]
+  },
+  "reviewFor": "class Solution {\npublic:\n    bool canPartition(vector<int>& nums) {\n        int n = nums.size();\n        int sum = 0;\n        for(int i=0;i<n;i++)\n            sum+=nums[i];\n        if(sum%2==1)    return false;    \n        sum = sum/2;\n        vector<vector<bool>> v(n+1,vector<bool>(sum+1,false));\n        for(int i=0;i<=n;i++)\n        {\n            v[i][0]=true;\n        }\n        for(int i=1;i<=n;i++)\n        {\n            for(int j=1;j<=sum;j++)\n            {\n                if(nums[i-1]<=j)\n                {\n                    v[i][j]=(v[i-1][j] || v[i-1][j-nums[i-1]]);\n                }\n                else\n                {\n                    v[i][j]=v[i-1][j];\n                }\n            }\n        }\n        return v[n][sum];\n    }\n};"
 }

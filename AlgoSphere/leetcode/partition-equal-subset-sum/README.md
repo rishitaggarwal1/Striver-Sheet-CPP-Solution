@@ -2,6 +2,8 @@
 
 **LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/partition-equal-subset-sum/)
 
+**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+
 ## Problem
 
 <details>
@@ -95,6 +97,29 @@ Return `reachable[target]`.
 The trickiest step is iterating `s` downward. Going upward would let the same `x` be counted more than once in a single pass. Edge cases: an odd total returns false immediately, a single element always returns false, and any element larger than `target` makes the answer false. Time is `O(n * target)` and space is `O(target)`.
 
 </details>
+
+## Test cases
+
+**Normal cases**
+
+| Input | Expected | What it checks |
+| --- | --- | --- |
+| nums = [3,1,1,2,2,1] | true | Sum 10, subset {3,2} reaches 5. |
+| nums = [2,2,3,5] | false | Sum 12 is even but no subset sums to 6. |
+| nums = [1,2,5] | false | Odd total sum 8? No, sum is 8 even but target 4 is unreachable. |
+| nums = [4,7,3,6,2] | true | Sum 22, subset {4,7} or {3,6,2} reaches 11. |
+| nums = [10,20,15,5,25,5] | true | Sum 80, subset {25,15} reaches 40. |
+
+**Edge cases**
+
+| Case | Input | Expected | Why it matters |
+| --- | --- | --- | --- |
+| Single element | nums = [1] | false | Cannot split into two equal subsets. |
+| Two equal max values | nums = [100,100] | true | Trivially partitionable. |
+| Odd sum | nums = [1,2] | false | Immediately impossible. |
+| All equal, odd count | nums = [7,7,7] | false | Total sum 21 is odd. |
+| Dominant element | nums = [100,1,1,1,1] | false | One value exceeds half the even total sum 104. |
+| All ones, even count | nums = [1,1,1,1,1,1,1,1,1,1] | true | Split evenly. |
 
 ---
 

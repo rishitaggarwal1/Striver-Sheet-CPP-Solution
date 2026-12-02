@@ -592,7 +592,10 @@
     "space": "",
     "dir": "leetcode/smallest-string-with-swaps",
     "solution": "",
-    "mine": null,
-    "updatedAt": "2026-12-02T07:06:43.509Z"
+    "mine": {
+      "lang": "C++",
+      "path": "leetcode/smallest-string-with-swaps/my-solution.cpp"
+    },
+    "updatedAt": "2026-12-02T07:11:35.362Z"
   }
 }

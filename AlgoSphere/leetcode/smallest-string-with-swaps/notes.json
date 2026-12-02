@@ -4,7 +4,7 @@
   "slug": "smallest-string-with-swaps",
   "title": "Smallest String With Swaps",
   "url": "https://leetcode.com/problems/smallest-string-with-swaps/",
-  "updatedAt": "2026-12-02T04:49:05.954Z",
+  "updatedAt": "2026-12-02T04:49:36.411Z",
   "problem": {
     "difficulty": "Medium",
     "description": "You are given a string s, and an array of pairs of indices in the string pairs where pairs[i] = [a, b] indicates 2 indices(0-indexed) of the string.\n\nYou can swap the characters at any pair of indices in the given pairs any number of times.\n\nReturn the lexicographically smallest string that s can be changed to after using the swaps.\n\nExample 1:\n\nInput: s = \"dcab\", pairs = [[0,3],[1,2]]\nOutput: \"bacd\"\nExplaination:\nSwap s[0] and s[3], s = \"bcad\"\nSwap s[1] and s[2], s = \"bacd\"\n\nExample 2:\n\nInput: s = \"dcab\", pairs = [[0,3],[1,2],[0,2]]\nOutput: \"abcd\"\nExplaination:\nSwap s[0] and s[3], s = \"bcad\"\nSwap s[0] and s[2], s = \"acbd\"\nSwap s[1] and s[2], s = \"abcd\"\n\nExample 3:\n\nInput: s = \"cba\", pairs = [[0,1],[1,2]]\nOutput: \"abc\"\nExplaination:\nSwap s[0] and s[1], s = \"bca\"\nSwap s[1] and s[2], s = \"bac\"\nSwap s[0] and s[1], s = \"abc\"\n\nConstraints:\n\n- 1 <= s.length <= 10^5\n\n- 0 <= pairs.length <= 10^5\n\n- 0 <= pairs[i][0], pairs[i][1] < s.length\n\n- s only contains lower case English letters."
@@ -56,5 +56,179 @@
       "Building the adjacency list as undirected edges (lines 31-32) is correct."
     ]
   },
-  "reviewFor": "class Solution {\npublic:\n    void func(string& s, vector<bool> vis)\n    {\n        int n=vis.size();\n        string str=\"\";\n        for(int i=0;i<vis.size();i++)\n        {\n            if(vis[i])\n                str+=s[i];\n        }\n        sort(str.begin(),str.end());\n        int k=0;\n        for(int i=0;i<n;i++)\n        {\n            if(vis[i]==true)\n            {\n                s[i]=str[k];\n                k++;\n            }\n        }\n        return;\n    }\n    string smallestStringWithSwaps(string s, vector<vector<int>>& pairs) {\n        int n = s.length();\n        vector<vector<int>> adj(n);\n        for(int i=0;i<pairs.size();i++)\n        {\n            int x = pairs[i][0];\n            int y = pairs[i][1];\n            adj[x].push_back(y);\n            adj[y].push_back(x);\n        }\n        vector<bool> vis(n,false);\n        for(int i=0;i<n;i++)\n        {\n            if(vis[i])  continue;\n            \n            vector<bool> vis1(n,false);\n            queue<int> q;\n            q.push(i);\n            while(!q.empty())\n            {\n                int x = q.front();\n                q.pop();\n                vis[x]=true;\n                vis1[x]=true;\n                for(int j=0;j<adj[x].size();j++)\n                {\n                    if(vis[adj[x][j]]==false)\n                    {\n                        q.push(adj[x][j]);\n                    }\n                }\n            }\n            func(s,vis1);\n        }\n        return s;\n    }\n};"
+  "reviewFor": "class Solution {\npublic:\n    void func(string& s, vector<bool> vis)\n    {\n        int n=vis.size();\n        string str=\"\";\n        for(int i=0;i<vis.size();i++)\n        {\n            if(vis[i])\n                str+=s[i];\n        }\n        sort(str.begin(),str.end());\n        int k=0;\n        for(int i=0;i<n;i++)\n        {\n            if(vis[i]==true)\n            {\n                s[i]=str[k];\n                k++;\n            }\n        }\n        return;\n    }\n    string smallestStringWithSwaps(string s, vector<vector<int>>& pairs) {\n        int n = s.length();\n        vector<vector<int>> adj(n);\n        for(int i=0;i<pairs.size();i++)\n        {\n            int x = pairs[i][0];\n            int y = pairs[i][1];\n            adj[x].push_back(y);\n            adj[y].push_back(x);\n        }\n        vector<bool> vis(n,false);\n        for(int i=0;i<n;i++)\n        {\n            if(vis[i])  continue;\n            \n            vector<bool> vis1(n,false);\n            queue<int> q;\n            q.push(i);\n            while(!q.empty())\n            {\n                int x = q.front();\n                q.pop();\n                vis[x]=true;\n                vis1[x]=true;\n                for(int j=0;j<adj[x].size();j++)\n                {\n                    if(vis[adj[x][j]]==false)\n                    {\n                        q.push(adj[x][j]);\n                    }\n                }\n            }\n            func(s,vis1);\n        }\n        return s;\n    }\n};",
+  "tests": {
+    "normal": [
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"zxyabc\""
+          },
+          {
+            "name": "pairs",
+            "value": "[[0,2],[2,4],[1,5]]"
+          }
+        ],
+        "output": "\"bcyxaz\"",
+        "note": "Two components {0,2,4} and {1,5}, each sorted independently while index 3 stays fixed."
+      },
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"leetcode\""
+          },
+          {
+            "name": "pairs",
+            "value": "[[0,7],[7,3],[1,6]]"
+          }
+        ],
+        "output": "\"eeetcodl\"",
+        "note": "Chained pairs form one component of non-adjacent indices plus a separate pair."
+      },
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"hello\""
+          },
+          {
+            "name": "pairs",
+            "value": "[[0,1],[1,2],[2,3],[3,4]]"
+          }
+        ],
+        "output": "\"ehllo\"",
+        "note": "All indices connected, so the whole string is sorted."
+      },
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"udyyek\""
+          },
+          {
+            "name": "pairs",
+            "value": "[[3,3],[3,0],[5,1],[3,1],[3,4],[3,5]]"
+          }
+        ],
+        "output": "\"deykuy\"",
+        "note": "Component {0,1,3,4,5} includes a self-loop pair; index 2 stays fixed."
+      },
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"bdca\""
+          },
+          {
+            "name": "pairs",
+            "value": "[[1,3]]"
+          }
+        ],
+        "output": "\"bacd\"",
+        "note": "A single swap pair improves the string."
+      }
+    ],
+    "edge": [
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"a\""
+          },
+          {
+            "name": "pairs",
+            "value": "[]"
+          }
+        ],
+        "output": "\"a\"",
+        "note": "Single character: no pairs, string unchanged."
+      },
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"dcba\""
+          },
+          {
+            "name": "pairs",
+            "value": "[]"
+          }
+        ],
+        "output": "\"dcba\"",
+        "note": "No pairs: no swaps are possible."
+      },
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"aaaa\""
+          },
+          {
+            "name": "pairs",
+            "value": "[[0,1],[2,3]]"
+          }
+        ],
+        "output": "\"aaaa\"",
+        "note": "All equal characters: result is the same as the input."
+      },
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"ba\""
+          },
+          {
+            "name": "pairs",
+            "value": "[[0,1],[1,0],[0,1]]"
+          }
+        ],
+        "output": "\"ab\"",
+        "note": "Duplicate pairs: repeated and reversed pairs are handled."
+      },
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"cab\""
+          },
+          {
+            "name": "pairs",
+            "value": "[[1,1],[2,2]]"
+          }
+        ],
+        "output": "\"cab\"",
+        "note": "Self-loops only: no effective swaps."
+      },
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"abc\""
+          },
+          {
+            "name": "pairs",
+            "value": "[[0,2]]"
+          }
+        ],
+        "output": "\"abc\"",
+        "note": "Already sorted: already the smallest string."
+      },
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"zyx\""
+          },
+          {
+            "name": "pairs",
+            "value": "[[0,2],[0,1]]"
+          }
+        ],
+        "output": "\"xyz\"",
+        "note": "Reverse sorted: a fully connected component gets fully sorted; large case would be n=10^5 with 10^5 pairs."
+      }
+    ]
+  }
 }

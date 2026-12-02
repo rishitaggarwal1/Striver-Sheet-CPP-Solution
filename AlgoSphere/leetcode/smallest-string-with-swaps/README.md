@@ -2,6 +2,8 @@
 
 **LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/smallest-string-with-swaps/)
 
+**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+
 ## Problem
 
 <details>
@@ -117,6 +119,30 @@ Build and return the result string.
 The trickiest part is realizing that connectivity, not individual pairs, defines what can move where; also remember to call find on every index during grouping, not just on stored parents. Handle an empty pairs list (return s unchanged), self-pairs like [i,i], and duplicate pairs, all of which Union-Find absorbs naturally. Time is `O((n + m) α(n) + n log n)`, or `O(n + m)` with counting sort per group. Space is `O(n)`.
 
 </details>
+
+## Test cases
+
+**Normal cases**
+
+| Input | Expected | What it checks |
+| --- | --- | --- |
+| s = "zxyabc"<br>pairs = [[0,2],[2,4],[1,5]] | "bcyxaz" | Two components {0,2,4} and {1,5}, each sorted independently while index 3 stays fixed. |
+| s = "leetcode"<br>pairs = [[0,7],[7,3],[1,6]] | "eeetcodl" | Chained pairs form one component of non-adjacent indices plus a separate pair. |
+| s = "hello"<br>pairs = [[0,1],[1,2],[2,3],[3,4]] | "ehllo" | All indices connected, so the whole string is sorted. |
+| s = "udyyek"<br>pairs = [[3,3],[3,0],[5,1],[3,1],[3,4],[3,5]] | "deykuy" | Component {0,1,3,4,5} includes a self-loop pair; index 2 stays fixed. |
+| s = "bdca"<br>pairs = [[1,3]] | "bacd" | A single swap pair improves the string. |
+
+**Edge cases**
+
+| Case | Input | Expected | Why it matters |
+| --- | --- | --- | --- |
+| Single character | s = "a"<br>pairs = [] | "a" | No pairs, string unchanged. |
+| No pairs | s = "dcba"<br>pairs = [] | "dcba" | No swaps are possible. |
+| All equal characters | s = "aaaa"<br>pairs = [[0,1],[2,3]] | "aaaa" | Result is the same as the input. |
+| Duplicate pairs | s = "ba"<br>pairs = [[0,1],[1,0],[0,1]] | "ab" | Repeated and reversed pairs are handled. |
+| Self-loops only | s = "cab"<br>pairs = [[1,1],[2,2]] | "cab" | No effective swaps. |
+| Already sorted | s = "abc"<br>pairs = [[0,2]] | "abc" | Already the smallest string. |
+| Reverse sorted | s = "zyx"<br>pairs = [[0,2],[0,1]] | "xyz" | A fully connected component gets fully sorted; large case would be n=10^5 with 10^5 pairs. |
 
 ---
 

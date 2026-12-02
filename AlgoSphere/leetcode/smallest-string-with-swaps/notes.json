@@ -4,7 +4,7 @@
   "slug": "smallest-string-with-swaps",
   "title": "Smallest String With Swaps",
   "url": "https://leetcode.com/problems/smallest-string-with-swaps/",
-  "updatedAt": "2026-12-02T04:49:36.411Z",
+  "updatedAt": "2026-12-02T07:06:43.509Z",
   "problem": {
     "difficulty": "Medium",
     "description": "You are given a string s, and an array of pairs of indices in the string pairs where pairs[i] = [a, b] indicates 2 indices(0-indexed) of the string.\n\nYou can swap the characters at any pair of indices in the given pairs any number of times.\n\nReturn the lexicographically smallest string that s can be changed to after using the swaps.\n\nExample 1:\n\nInput: s = \"dcab\", pairs = [[0,3],[1,2]]\nOutput: \"bacd\"\nExplaination:\nSwap s[0] and s[3], s = \"bcad\"\nSwap s[1] and s[2], s = \"bacd\"\n\nExample 2:\n\nInput: s = \"dcab\", pairs = [[0,3],[1,2],[0,2]]\nOutput: \"abcd\"\nExplaination:\nSwap s[0] and s[3], s = \"bcad\"\nSwap s[0] and s[2], s = \"acbd\"\nSwap s[1] and s[2], s = \"abcd\"\n\nExample 3:\n\nInput: s = \"cba\", pairs = [[0,1],[1,2]]\nOutput: \"abc\"\nExplaination:\nSwap s[0] and s[1], s = \"bca\"\nSwap s[1] and s[2], s = \"bac\"\nSwap s[0] and s[1], s = \"abc\"\n\nConstraints:\n\n- 1 <= s.length <= 10^5\n\n- 0 <= pairs.length <= 10^5\n\n- 0 <= pairs[i][0], pairs[i][1] < s.length\n\n- s only contains lower case English letters."
@@ -21,39 +21,49 @@
   ],
   "review": {
     "verdict": "too_slow",
-    "summary": "Your idea of grouping connected indices and sorting each group is right, but you do O(n) work for every component, which becomes O(n^2) and causes the TLE.",
-    "yourIdea": "You treat each pair as an undirected edge and reason that any arrangement of characters is reachable inside a connected component. So you BFS each component, sort its characters, and write them back into its positions in increasing index order.",
+    "summary": "Your approach (connected components, sort each component's characters, put them back) is correct, but you do O(n) work for every component and your BFS can process nodes repeatedly, so it degrades to about O(n^2).",
+    "yourIdea": "You treat indices as graph nodes and pairs as edges, because any characters in the same connected component can be rearranged into any order. For each component you collect its characters, sort them, and write them back into that component's positions in increasing index order.",
     "gaps": [
       {
-        "title": "Representing a component as a full-length mask instead of a list of its indices",
-        "explanation": "For every component you create a fresh `vis1` of size n (line 39), copy it again when passing it to `func` (line 3), and scan all n positions twice inside `func` (lines 7-11 and 14-21). So each component costs O(n) even when it has only one index. With no pairs (or few pairs) there are up to 10^5 components, which gives about 10^5 * 3 * 10^5 = 3*10^10 operations. The work for a component should be proportional to that component's size. Think about what the BFS already gives you as it runs: the exact indices in the component. Keep those instead of a boolean mask over the whole string.",
-        "lines": ""
+        "title": "Per-component cost depends on n, not on the component's size",
+        "explanation": "For every component you allocate a fresh `vis1` of size n (line 39), copy it into `func` (line 3), and scan all n positions twice (lines 7 and 14). That is O(n) per component, even for a component with one index. With no pairs there are n components, so you do about 10^5 * 10^5 = 10^10 operations. The work for a component should scale with how many indices it has. Think about how to remember which indices belong to a component without a boolean array over the whole string.",
+        "lines": "3, 7-11, 14-21, 39"
+      },
+      {
+        "title": "BFS marks nodes visited when popped instead of when pushed",
+        "explanation": "You set `vis[x]=true` only when x is popped (line 46), but you check `vis` before pushing (line 50). Until a node is popped, every already-processed neighbour can push it again. So one node can sit in the queue many times, and each extra pop walks its whole adjacency list again. On dense or star-like graphs this blows up well beyond O(n + m). The standard invariant is that a node is marked the moment it enters the queue, so it is enqueued exactly once.",
+        "lines": "44-54"
       }
     ],
     "bugs": [
       {
-        "lines": "45-53",
-        "issue": "You only mark a node visited when you pop it, not when you push it. The same node can be pushed many times by different neighbours before it is popped. Each duplicate pop rescans its adjacency list, so dense components blow up the queue size and the running time.",
-        "fix": "Set `vis[i]=true` before pushing the start node, and set `vis[nb]=true` at the moment you push a neighbour `nb` on line 52."
+        "lines": "3",
+        "issue": "`vector<bool> vis` is passed by value, so the whole size-n vector is copied on every call.",
+        "fix": "Pass it by const reference, or better, pass a list of the component's indices instead."
       },
       {
-        "lines": "3",
-        "issue": "`vector<bool> vis` is passed by value, so you copy an n-sized vector for every component.",
-        "fix": "Once you switch to passing a per-component container, pass it by reference, e.g. `vector<int>& idx`."
+        "lines": "39",
+        "issue": "A size-n vector is allocated for each component, costing O(n) per component.",
+        "fix": "Use a `vector<int> comp` that you push indices into during the BFS."
+      },
+      {
+        "lines": "41, 46, 50-53",
+        "issue": "Nodes are marked visited on pop, so duplicates get enqueued and reprocessed.",
+        "fix": "Set `vis[i]=true` before `q.push(i)` and set `vis[adj[x][j]]=true` right before pushing that neighbour."
       }
     ],
     "counterexample": null,
     "complexity": {
-      "time": "O(C * n + n log n + E) where C is the number of components; worst case O(n^2) when there are no pairs. Duplicate queue pushes add extra cost on dense graphs.",
-      "space": "O(n + E)",
-      "verdict": "With n = 10^5 and up to 10^5 components this is about 3*10^10 operations, far beyond the roughly 10^8 that fits the time limit."
+      "time": "Worst case O(n * C + duplicated BFS work), about O(n^2) when there are many components (e.g. pairs empty, n = 1e5 gives about 1e10 operations)",
+      "space": "O(n + m)",
+      "verdict": "Does not fit: you need roughly O((n + m) log n) total, but your current code does about 10^10 operations in the worst case."
     },
-    "nudge": "When the BFS finishes one component, you already know exactly which indices it touched. How could you sort that component's characters and write them back without ever looking at the other n - k positions of the string?",
-    "correctIdea": "Indices that are connected through pairs form a component, and swaps within a component can produce any permutation of its characters. For each component (found with DSU or BFS/DFS, marking nodes visited when they are pushed), collect its index list. Sort the indices, sort the characters at those indices, and assign the smallest character to the smallest index. Each index belongs to exactly one component, so the total cost is O(n log n + E).",
+    "nudge": "When a component contains only k indices, can you do only O(k log k) work for it? What if your BFS simply recorded the indices it visited in a small vector: what would you need to sort so the characters land in the right positions?",
+    "correctIdea": "Find the connected components with a BFS/DFS that marks nodes when enqueued, or with Union-Find. For each component, collect its index list, sort the indices and, separately, sort the characters at those indices, then assign the i-th smallest character to the i-th smallest index. Total work is O(n log n + m), because each index belongs to exactly one component and is sorted once.",
     "strengths": [
-      "You correctly saw that connectivity, not the individual pairs, is what matters.",
-      "Sorting a component's characters and placing them in increasing index order is exactly the right greedy.",
-      "Building the adjacency list as undirected edges (lines 31-32) is correct."
+      "You correctly saw that swaps make each connected component freely permutable.",
+      "Building an undirected adjacency list from pairs is right.",
+      "Sorting each component's characters and filling its positions left to right gives the correct lexicographic result."
     ]
   },
   "reviewFor": "class Solution {\npublic:\n    void func(string& s, vector<bool> vis)\n    {\n        int n=vis.size();\n        string str=\"\";\n        for(int i=0;i<vis.size();i++)\n        {\n            if(vis[i])\n                str+=s[i];\n        }\n        sort(str.begin(),str.end());\n        int k=0;\n        for(int i=0;i<n;i++)\n        {\n            if(vis[i]==true)\n            {\n                s[i]=str[k];\n                k++;\n            }\n        }\n        return;\n    }\n    string smallestStringWithSwaps(string s, vector<vector<int>>& pairs) {\n        int n = s.length();\n        vector<vector<int>> adj(n);\n        for(int i=0;i<pairs.size();i++)\n        {\n            int x = pairs[i][0];\n            int y = pairs[i][1];\n            adj[x].push_back(y);\n            adj[y].push_back(x);\n        }\n        vector<bool> vis(n,false);\n        for(int i=0;i<n;i++)\n        {\n            if(vis[i])  continue;\n            \n            vector<bool> vis1(n,false);\n            queue<int> q;\n            q.push(i);\n            while(!q.empty())\n            {\n                int x = q.front();\n                q.pop();\n                vis[x]=true;\n                vis1[x]=true;\n                for(int j=0;j<adj[x].size();j++)\n                {\n                    if(vis[adj[x][j]]==false)\n                    {\n                        q.push(adj[x][j]);\n                    }\n                }\n            }\n            func(s,vis1);\n        }\n        return s;\n    }\n};",

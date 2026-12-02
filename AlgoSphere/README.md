@@ -2,7 +2,7 @@
 
 Problem-by-problem notes. Each folder walks through one problem: progressive hints, the intuition behind it, every approach from brute force to optimal with a complexity breakdown and a step-by-step dry run, a commented C++ solution, and test cases.
 
-**40 problems** · 21 solved · Easy 5 · Medium 25 · Hard 10 · 24 patterns
+**41 problems** · 21 solved · Easy 5 · Medium 26 · Hard 10 · 24 patterns
 
 **How to use these notes:** try the problem first, then open the hints one at a time. Read the intuition and the approaches only after you've made an attempt.
 
@@ -38,16 +38,17 @@ Problem-by-problem notes. Each folder walks through one problem: progressive hin
 | 28 | [Product of the Last K Numbers](leetcode/product-of-the-last-k-numbers/) | LeetCode | Medium | Prefix products reset at zero | `O(1) per add and getProduct (amortised for append)` time, `O(n)` space | [C++](leetcode/product-of-the-last-k-numbers/product-of-the-last-k-numbers.cpp) | ✅ [C++](leetcode/product-of-the-last-k-numbers/my-solution.cpp) |
 | 29 | [Rat in Maze](gfg/rat-in-a-maze-problem/) | GeeksforGeeks | Medium |   |   |   | ✅ [C++](gfg/rat-in-a-maze-problem/my-solution.cpp) |
 | 30 | [Rotate Array](leetcode/rotate-array/) | LeetCode | Medium | Array reversal (three reverses) | `O(n)` time, `O(1)` space |   | ✅ [C++](leetcode/rotate-array/my-solution.cpp) |
-| 31 | [Smallest Unique Subarray](leetcode/smallest-unique-subarray/) | LeetCode | Hard | Binary search on answer + rolling hash | `O(n log n)` time, `O(n)` space | [C++](leetcode/smallest-unique-subarray/smallest-unique-subarray.cpp) | ✅ [C++](leetcode/smallest-unique-subarray/my-solution.cpp) |
-| 32 | [Stone Removal Game](leetcode/stone-removal-game/) | LeetCode | Easy | Deterministic game simulation | `O(1)` time, `O(1)` space |   | ✅ [C++](leetcode/stone-removal-game/my-solution.cpp) |
-| 33 | [Subset Sum Problem](gfg/subset-sum-problem-1611555638/) | GeeksforGeeks | Medium |   |   |   |   |
-| 34 | [Sudoku Solver](leetcode/sudoku-solver/) | LeetCode | Hard | Backtracking with constraint bitmasks | `Exponential worst case, but each node costs O(m) and in practice only a few hundred nodes are explored` time, `O(m) recursion plus 27 integers` space | [C++](leetcode/sudoku-solver/sudoku-solver.cpp) | ✅ [C++](leetcode/sudoku-solver/my-solution.cpp) |
-| 35 | [Triangle](leetcode/triangle/) | LeetCode | Medium | 2D grid DP on a triangle, filled bottom-up | `O(n^2)` time, `O(n)` space | [C++](leetcode/triangle/triangle.cpp) |   |
-| 36 | [Ugly Number III](leetcode/ugly-number-iii/) | LeetCode | Medium |   |   |   | ✅ [C++](leetcode/ugly-number-iii/my-solution.cpp) |
-| 37 | [Unique Paths](leetcode/unique-paths/) | LeetCode | Medium | Grid DP for counting paths, which collapses to a binomial coefficient | `O(min(m, n))` time, `O(1)` space | [C++](leetcode/unique-paths/unique-paths.cpp) |   |
-| 38 | [Unique Paths II](leetcode/unique-paths-ii/) | LeetCode | Medium | 2D grid DP (counting paths) | `O(m·n)` time, `O(n)` space | [C++](leetcode/unique-paths-ii/unique-paths-ii.cpp) |   |
-| 39 | [Word Search](leetcode/word-search/) | LeetCode | Medium |   |   |   | ✅ [C++](leetcode/word-search/my-solution.cpp) |
-| 40 | [Zigzag Conversion](leetcode/zigzag-conversion/) | LeetCode | Medium | Simulation, then periodic index arithmetic | `O(n)` time, `O(1) besides the output` space | [C++](leetcode/zigzag-conversion/zigzag-conversion.cpp) |   |
+| 31 | [Smallest String With Swaps](leetcode/smallest-string-with-swaps/) | LeetCode | Medium |   |   |   |   |
+| 32 | [Smallest Unique Subarray](leetcode/smallest-unique-subarray/) | LeetCode | Hard | Binary search on answer + rolling hash | `O(n log n)` time, `O(n)` space | [C++](leetcode/smallest-unique-subarray/smallest-unique-subarray.cpp) | ✅ [C++](leetcode/smallest-unique-subarray/my-solution.cpp) |
+| 33 | [Stone Removal Game](leetcode/stone-removal-game/) | LeetCode | Easy | Deterministic game simulation | `O(1)` time, `O(1)` space |   | ✅ [C++](leetcode/stone-removal-game/my-solution.cpp) |
+| 34 | [Subset Sum Problem](gfg/subset-sum-problem-1611555638/) | GeeksforGeeks | Medium |   |   |   |   |
+| 35 | [Sudoku Solver](leetcode/sudoku-solver/) | LeetCode | Hard | Backtracking with constraint bitmasks | `Exponential worst case, but each node costs O(m) and in practice only a few hundred nodes are explored` time, `O(m) recursion plus 27 integers` space | [C++](leetcode/sudoku-solver/sudoku-solver.cpp) | ✅ [C++](leetcode/sudoku-solver/my-solution.cpp) |
+| 36 | [Triangle](leetcode/triangle/) | LeetCode | Medium | 2D grid DP on a triangle, filled bottom-up | `O(n^2)` time, `O(n)` space | [C++](leetcode/triangle/triangle.cpp) |   |
+| 37 | [Ugly Number III](leetcode/ugly-number-iii/) | LeetCode | Medium |   |   |   | ✅ [C++](leetcode/ugly-number-iii/my-solution.cpp) |
+| 38 | [Unique Paths](leetcode/unique-paths/) | LeetCode | Medium | Grid DP for counting paths, which collapses to a binomial coefficient | `O(min(m, n))` time, `O(1)` space | [C++](leetcode/unique-paths/unique-paths.cpp) |   |
+| 39 | [Unique Paths II](leetcode/unique-paths-ii/) | LeetCode | Medium | 2D grid DP (counting paths) | `O(m·n)` time, `O(n)` space | [C++](leetcode/unique-paths-ii/unique-paths-ii.cpp) |   |
+| 40 | [Word Search](leetcode/word-search/) | LeetCode | Medium |   |   |   | ✅ [C++](leetcode/word-search/my-solution.cpp) |
+| 41 | [Zigzag Conversion](leetcode/zigzag-conversion/) | LeetCode | Medium | Simulation, then periodic index arithmetic | `O(n)` time, `O(1) besides the output` space | [C++](leetcode/zigzag-conversion/zigzag-conversion.cpp) |   |
 
 ---
 

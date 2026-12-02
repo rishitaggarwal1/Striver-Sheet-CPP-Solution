@@ -581,5 +581,18 @@
       "path": "gfg/perfect-sum-problem5633/my-solution.cpp"
     },
     "updatedAt": "2026-12-01T09:45:24.214Z"
+  },
+  "leetcode/smallest-string-with-swaps": {
+    "title": "Smallest String With Swaps",
+    "site": "leetcode",
+    "slug": "smallest-string-with-swaps",
+    "difficulty": "Medium",
+    "pattern": "",
+    "time": "",
+    "space": "",
+    "dir": "leetcode/smallest-string-with-swaps",
+    "solution": "",
+    "mine": null,
+    "updatedAt": "2026-12-02T04:48:27.319Z"
   }
 }

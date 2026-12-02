@@ -1,0 +1,123 @@
+# Smallest String With Swaps
+
+**LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/smallest-string-with-swaps/)
+
+## Problem
+
+<details>
+<summary>Problem statement</summary>
+
+```text
+You are given a string s, and an array of pairs of indices in the string pairs where pairs[i] = [a, b] indicates 2 indices(0-indexed) of the string.
+
+You can swap the characters at any pair of indices in the given pairs any number of times.
+
+Return the lexicographically smallest string that s can be changed to after using the swaps.
+
+Example 1:
+
+Input: s = "dcab", pairs = [[0,3],[1,2]]
+Output: "bacd"
+Explaination:
+Swap s[0] and s[3], s = "bcad"
+Swap s[1] and s[2], s = "bacd"
+
+Example 2:
+
+Input: s = "dcab", pairs = [[0,3],[1,2],[0,2]]
+Output: "abcd"
+Explaination:
+Swap s[0] and s[3], s = "bcad"
+Swap s[0] and s[2], s = "acbd"
+Swap s[1] and s[2], s = "abcd"
+
+Example 3:
+
+Input: s = "cba", pairs = [[0,1],[1,2]]
+Output: "abc"
+Explaination:
+Swap s[0] and s[1], s = "bca"
+Swap s[1] and s[2], s = "bac"
+Swap s[0] and s[1], s = "abc"
+
+Constraints:
+
+- 1 <= s.length <= 10^5
+
+- 0 <= pairs.length <= 10^5
+
+- 0 <= pairs[i][0], pairs[i][1] < s.length
+
+- s only contains lower case English letters.
+```
+
+</details>
+
+## Hints
+
+Try the problem first. When you're stuck, open one hint at a time; each one gives away a little more.
+
+<details>
+<summary>Hint 1 · Restate</summary>
+
+You may repeatedly exchange characters at certain allowed position pairs, as often as you like. The task is to find the alphabetically earliest string you can end up with.
+
+</details>
+
+<details>
+<summary>Hint 2 · Observation</summary>
+
+In Example 3, positions 0 and 1 are linked and 1 and 2 are linked, so position 0 can effectively trade with position 2 even though that pair was never given. Allowed swaps chain together, and within a linked group the characters seem freely rearrangeable.
+
+</details>
+
+<details>
+<summary>Hint 3 · Constraints</summary>
+
+Both the string length and the number of pairs go up to `10^5`, so you need roughly `O(n log n)` time. Simulating swaps or searching over reachable strings explodes combinatorially, so you must reason about the structure of the pairs instead.
+
+</details>
+
+<details>
+<summary>Hint 4 · Pattern</summary>
+
+Treat indices as nodes and pairs as edges, then find connected components. Union-Find (Disjoint Set Union) or BFS/DFS both work, because what matters is which indices end up mutually reachable.
+
+</details>
+
+<details>
+<summary>Hint 5 · Key insight</summary>
+
+Within one connected component, any permutation of its characters is achievable, since adjacent swaps along a connected graph generate every permutation. So for each component, sort its characters and place them into its sorted index positions in order: smallest character into the smallest index.
+
+</details>
+
+<details>
+<summary>Hint 6 · What to track</summary>
+
+Keep a parent array for Union-Find, using path compression and union by rank or size. Then group by root: for each root, store the list of indices it owns (already increasing if you scan indices in order) and the multiset of characters at those indices.
+
+</details>
+
+<details>
+<summary>Hint 7 · Approach</summary>
+
+Initialize each index as its own parent.
+Union the two endpoints of every pair.
+Scan indices 0..n-1, appending each index and its character to the group of its root.
+For each group, sort its characters; a 26-bucket count also works.
+Assign the sorted characters to the group's indices in increasing order.
+Build and return the result string.
+
+</details>
+
+<details>
+<summary>Hint 8 · Edge cases & complexity</summary>
+
+The trickiest part is realizing that connectivity, not individual pairs, defines what can move where; also remember to call find on every index during grouping, not just on stored parents. Handle an empty pairs list (return s unchanged), self-pairs like [i,i], and duplicate pairs, all of which Union-Find absorbs naturally. Time is `O((n + m) α(n) + n log n)`, or `O(n + m)` with counting sort per group. Space is `O(n)`.
+
+</details>
+
+---
+
+<sub>Notes made with **AlgoSphere**, designed and built by **Rishit Aggarwal** · [LinkedIn](https://www.linkedin.com/in/rishit-aggarwal/) · [GitHub](https://github.com/rishitaggarwal1) · [Medium](https://medium.com/@rishitaggarwal1)</sub>

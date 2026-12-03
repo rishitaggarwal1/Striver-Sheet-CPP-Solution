@@ -2,6 +2,8 @@
 
 **LeetCode** · **Hard** · [Open the problem](https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/)
 
+**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+
 ## Problem
 
 <details>
@@ -112,6 +114,28 @@ For each group in group order, append its bucket to the answer.
 The subtle step is handling `-1` items: if you lump them into one shared group, you wrongly force them to be contiguous and can report false cycles. Duplicate group edges only inflate in-degrees consistently, so they are harmless as long as each is added and removed the same number of times. Empty groups simply appear in the group order with empty buckets. Total time and space are `O(n + m + E)`, where `E` is the total length of `beforeItems`.
 
 </details>
+
+## Test cases
+
+**Normal cases**
+
+| Input | Expected | What it checks |
+| --- | --- | --- |
+| n = 3<br>m = 1<br>group = [-1,-1,-1]<br>beforeItems = [[1],[2],[]] | [2,1,0] | Ungrouped chain of dependencies gives a unique order. |
+| n = 4<br>m = 2<br>group = [0,0,1,1]<br>beforeItems = [[1],[],[0],[2]] | [1,0,2,3] | Group order and in-group order are both forced. |
+| n = 4<br>m = 2<br>group = [0,0,1,1]<br>beforeItems = [[],[2],[0],[]] | [] | Cycle between groups with no item-level cycle. |
+| n = 5<br>m = 1<br>group = [0,-1,0,-1,0]<br>beforeItems = [[1],[],[0],[2],[2]] | [1,0,2,4,3] | Mix of grouped and ungrouped items with a unique valid order. |
+| n = 3<br>m = 1<br>group = [0,0,-1]<br>beforeItems = [[1],[0],[]] | [] | Cycle inside a single group. |
+
+**Edge cases**
+
+| Case | Input | Expected | Why it matters |
+| --- | --- | --- | --- |
+| Single element | n = 1<br>m = 1<br>group = [-1]<br>beforeItems = [[]] | [0] | One ungrouped item. |
+| Single element | n = 1<br>m = 1<br>group = [0]<br>beforeItems = [[]] | [0] | One grouped item. |
+| Split group | n = 3<br>m = 1<br>group = [0,-1,0]<br>beforeItems = [[],[0],[1]] | [] | An ungrouped item would have to sit between two items of the same group. |
+|   | n = 2<br>m = 2<br>group = [1,0]<br>beforeItems = [[1],[]] | [1,0] | Each item in its own group with one dependency. |
+| Two-item cycle | n = 2<br>m = 1<br>group = [-1,-1]<br>beforeItems = [[1],[0]] | [] | Ungrouped items depend on each other. |
 
 ---
 

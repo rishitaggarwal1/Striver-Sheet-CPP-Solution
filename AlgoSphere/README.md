@@ -2,7 +2,7 @@
 
 Problem-by-problem notes. Each folder walks through one problem: progressive hints, the intuition behind it, every approach from brute force to optimal with a complexity breakdown and a step-by-step dry run, a commented C++ solution, and test cases.
 
-**42 problems** · 22 solved · Easy 5 · Medium 27 · Hard 10 · 24 patterns
+**42 problems** · 23 solved · Easy 5 · Medium 27 · Hard 10 · 24 patterns
 
 **How to use these notes:** try the problem first, then open the hints one at a time. Read the intuition and the approaches only after you've made an attempt.
 
@@ -20,7 +20,7 @@ Problem-by-problem notes. Each folder walks through one problem: progressive hin
 | 10 | [Expression Add Operators](leetcode/expression-add-operators/) | LeetCode | Hard |   |   |   |   |
 | 11 | [Find Subtree Sizes After Changes](leetcode/find-subtree-sizes-after-changes/) | LeetCode | Medium | DFS with per-character ancestor state (backtracking), then subtree-size accumulation | `O(n)` time, `O(n)` space | [C++](leetcode/find-subtree-sizes-after-changes/find-subtree-sizes-after-changes.cpp) |   |
 | 12 | [Frog Jump](gfg/geek-jump/) | GeeksforGeeks | Medium |   |   |   | ✅ [C++](gfg/geek-jump/my-solution.cpp) |
-| 13 | [Geek's Training](gfg/geeks-training/) | GeeksforGeeks | Medium |   |   |   |   |
+| 13 | [Geek's Training](gfg/geeks-training/) | GeeksforGeeks | Medium |   |   |   | ✅ [C++](gfg/geeks-training/my-solution.cpp) |
 | 14 | [House Robber](leetcode/house-robber/) | LeetCode | Medium | 1D DP on prefixes (pick / skip) | `O(n)` time, `O(1)` space | [C++](leetcode/house-robber/house-robber.cpp) |   |
 | 15 | [House Robber II](leetcode/house-robber-ii/) | LeetCode | Medium | 1D take/skip DP, run twice to break the circle | `O(n)` time, `O(1)` space | [C++](leetcode/house-robber-ii/house-robber-ii.cpp) |   |
 | 16 | [K-th of Two Sorted Arrays](gfg/k-th-element-of-two-sorted-array1317/) | GeeksforGeeks | Medium |   |   |   |   |

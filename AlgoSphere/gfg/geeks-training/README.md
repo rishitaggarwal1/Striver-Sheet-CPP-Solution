@@ -1,8 +1,8 @@
 # Geek's Training
 
-**GeeksforGeeks** · **Medium** · [Open the problem](https://www.geeksforgeeks.org/problems/geeks-training/1)
+**GeeksforGeeks** · **Medium** · [Open the problem](https://www.geeksforgeeks.org/problems/geeks-training/1) · ✅ Solved in C++ · 0.87 s
 
-**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+**Contents:** [Problem](#problem) · [Hints](#hints) · [My solution](#my-solution) · [Test cases](#test-cases)
 
 ## Problem
 
@@ -106,6 +106,66 @@ After the last day, return the maximum of the three totals.
 The trickiest step is the update: if you overwrite one value before computing the others, later updates read a mixed state, so use temporary values. Edge cases: with `n = 1` the answer is just the row maximum, and rows where several activities tie need no special handling. Time is `O(n)` and extra space is `O(1)`, or `O(n)` if you keep the full table.
 
 </details>
+
+## My solution
+
+| Language | Runtime | Memory | Tests passed | Attempts | Hints used | Accepted on |
+| --- | --- | --- | --- | --- | --- | --- |
+| C++ | 0.87 s |   | 1115 / 1115 | 1 | 0 of 8 | 2026-12-03 |
+
+```cpp
+class Solution {
+  public:
+    int func(vector<vector<int>>& mat, int i, int j, vector<vector<int>>& dp)
+    {
+        if(i==mat.size())
+            return 0;
+        int x=-1,y=-1,z=-1;
+        if(dp[i][j]!=-1)    return dp[i][j];
+        if(j==-1)
+        {
+            x = mat[i][0] + func(mat,i+1,0,dp);
+            y = mat[i][1] + func(mat,i+1,1,dp);
+            z = mat[i][2] + func(mat,i+1,2,dp);
+        }
+        else if(j==0)
+        {
+            y = mat[i][1] + func(mat,i+1,1,dp);
+            z = mat[i][2] + func(mat,i+1,2,dp);
+        }
+        else if(j==1)
+        {
+            x = mat[i][0] + func(mat,i+1,0,dp);
+            z = mat[i][2] + func(mat,i+1,2,dp);
+        }
+        else
+        {
+            x = mat[i][0] + func(mat,i+1,0,dp);
+            y = mat[i][1] + func(mat,i+1,1,dp);
+        }
+        x = max(x,y);
+        x=max(x,z);
+        return dp[i][j]=x;
+    }
+    int maximumPoints(vector<vector<int>>& mat) {
+        // code here
+        int n = mat.size();
+        vector<vector<int>> v(n+1,vector<int>(3));
+        v[0][0] = mat[0][0];
+        v[0][1] = mat[0][1];
+        v[0][2] = mat[0][2];
+        for(int i=1;i<n;i++)
+        {
+            v[i][0] = mat[i][0] + max(v[i-1][1],v[i-1][2]);
+            v[i][1] = mat[i][1] + max(v[i-1][0],v[i-1][2]);
+            v[i][2] = mat[i][2] + max(v[i-1][0],v[i-1][1]);
+        }
+        int m = max(v[n-1][0],v[n-1][1]);
+        m = max(m,v[n-1][2]);
+        return m;
+    }
+};
+```
 
 ## Test cases
 

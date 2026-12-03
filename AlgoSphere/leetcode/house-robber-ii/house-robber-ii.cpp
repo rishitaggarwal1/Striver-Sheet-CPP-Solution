@@ -12,6 +12,8 @@
  * prev2 ← prev1 and prev1 ← cur, so the invariant 'prev1 is the best through
  * the latest house' holds after every step. Doing this on 0..n-2 and 1..n-1
  * and taking the larger covers every legal ring plan.
+ *
+ * Notes made with AlgoSphere by Rishit Aggarwal (https://github.com/rishitaggarwal1)
  */
 
 #include <bits/stdc++.h>

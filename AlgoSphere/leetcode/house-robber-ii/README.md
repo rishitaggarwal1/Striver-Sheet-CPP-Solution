@@ -732,3 +732,7 @@ int main() {
 - A circular constraint that links only the first and last elements can often be removed by solving 'first excluded' and 'last excluded' as two linear problems and taking the better one.
 - When `dp[i]` depends only on `dp[i - 1]` and `dp[i - 2]`, two rolling variables replace the whole table, turning `O(n)` space into `O(1)`.
 - After any case split, re-check the smallest inputs (`n = 1`, `n = 2`): the split can create empty ranges that need a special case.
+
+---
+
+<sub>Notes made with **AlgoSphere**, designed and built by **Rishit Aggarwal** · [LinkedIn](https://www.linkedin.com/in/rishit-aggarwal/) · [GitHub](https://github.com/rishitaggarwal1) · [Medium](https://medium.com/@rishitaggarwal1)</sub>

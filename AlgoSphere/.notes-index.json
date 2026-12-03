@@ -613,5 +613,18 @@
       "path": "gfg/geeks-training/my-solution.cpp"
     },
     "updatedAt": "2026-12-03T10:01:42.857Z"
+  },
+  "leetcode/sort-items-by-groups-respecting-dependencies": {
+    "title": "Sort Items by Groups Respecting Dependencies",
+    "site": "leetcode",
+    "slug": "sort-items-by-groups-respecting-dependencies",
+    "difficulty": "Hard",
+    "pattern": "",
+    "time": "",
+    "space": "",
+    "dir": "leetcode/sort-items-by-groups-respecting-dependencies",
+    "solution": "",
+    "mine": null,
+    "updatedAt": "2026-12-03T10:26:07.902Z"
   }
 }

@@ -1,0 +1,110 @@
+# Geek's Training
+
+**GeeksforGeeks** · **Medium** · [Open the problem](https://www.geeksforgeeks.org/problems/geeks-training/1)
+
+## Problem
+
+<details>
+<summary>Problem statement</summary>
+
+```text
+Geek is attending a training program for n days. Each day he must perform exactly one of three activities: Running, Fighting, or Learning. Each activity earns a certain number of merit points, which can differ from day to day.
+To improve all his skills, Geek cannot perform the same activity on two consecutive days.
+Given a 2D matrix mat[][], where for the i-th day:
+
+- mat[i][0] is the merit points for Running
+
+- mat[i][1] is the merit points for Fighting
+
+- mat[i][2] is the merit points for Learning
+
+Return the maximum total merit points Geek can earn over the n days.
+
+Example:
+
+Input: mat[][] = [[8, 7, 1], [9, 2, 1]]
+Output: 16
+Explanation: Picking the best activity on day 1 (Running, 8) blocks Running on day 2,
+so the best he could then get is Fighting (2), giving 10.
+Instead, Geek does Fighting on day 1 (7) and Running on day 2 (9), giving 7 + 9 = 16.
+
+Input: mat[][] = [[2, 5, 3], [6, 4, 1], [3, 7, 2], [4, 4, 9]]
+Output: 27
+Explanation: One optimal plan is Fighting (5), Running (6), Fighting (7), Learning (9).
+No activity repeats on consecutive days, and the total is 5 + 6 + 7 + 9 = 27.
+
+Input: mat[][]= [[4, 2, 6]]
+Output: 6
+Explanation: With only one day there is no consecutive-day restriction, so Geek simply picks the best activity, Learning, and earns 6 points.
+```
+
+</details>
+
+## Hints
+
+Try the problem first. When you're stuck, open one hint at a time; each one gives away a little more.
+
+<details>
+<summary>Hint 1 · Restate</summary>
+
+You must pick one of three columns in every row of the matrix so that no two adjacent rows use the same column, and you want the sum of the picked values to be as large as possible.
+
+</details>
+
+<details>
+<summary>Hint 2 · Observation</summary>
+
+Greedily taking the largest value each day can fail, as the first example shows: taking 8 on day 1 forces a poor choice on day 2. What a day's choice costs you depends only on which activity was done the day before, not on anything earlier.
+
+</details>
+
+<details>
+<summary>Hint 3 · Constraints</summary>
+
+`n` can be up to about `10^5`, so trying all `3 * 2^(n-1)` valid schedules is impossible. With only three activities per day, a solution that does constant work per day, `O(n)` overall, is the target.
+
+</details>
+
+<details>
+<summary>Hint 4 · Pattern</summary>
+
+This is dynamic programming over days with a small state: the activity chosen on the current day. It fits because the best future depends only on the last activity, so overlapping subproblems collapse into a few values per day.
+
+</details>
+
+<details>
+<summary>Hint 5 · Key insight</summary>
+
+Let `best[i][j]` be the maximum total for days `0..i` given that day `i` uses activity `j`. Then `best[i][j] = mat[i][j] + max(best[i-1][k])` over the two activities `k` that differ from `j`.
+
+</details>
+
+<details>
+<summary>Hint 6 · What to track</summary>
+
+You only need three numbers from the previous day: the best total ending in Running, ending in Fighting, and ending in Learning. Each day you compute three new numbers from those three and then replace the old ones.
+
+</details>
+
+<details>
+<summary>Hint 7 · Approach</summary>
+
+Set the three running totals to `mat[0][0]`, `mat[0][1]`, `mat[0][2]`.
+For each later day `i`, compute new Running = `mat[i][0]` + max(prev Fighting, prev Learning).
+Compute new Fighting = `mat[i][1]` + max(prev Running, prev Learning).
+Compute new Learning = `mat[i][2]` + max(prev Running, prev Fighting).
+Compute all three new values from the old ones before overwriting any of them.
+After the last day, return the maximum of the three totals.
+
+</details>
+
+<details>
+<summary>Hint 8 · Edge cases & complexity</summary>
+
+The trickiest step is the update: if you overwrite one value before computing the others, later updates read a mixed state, so use temporary values. Edge cases: with `n = 1` the answer is just the row maximum, and rows where several activities tie need no special handling. Time is `O(n)` and extra space is `O(1)`, or `O(n)` if you keep the full table.
+
+</details>
+
+---
+
+<sub>Notes made with **AlgoSphere**, designed and built by **Rishit Aggarwal** · [LinkedIn](https://www.linkedin.com/in/rishit-aggarwal/) · [GitHub](https://github.com/rishitaggarwal1) · [Medium](https://medium.com/@rishitaggarwal1)</sub>

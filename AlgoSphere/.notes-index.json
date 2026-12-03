@@ -597,5 +597,18 @@
       "path": "leetcode/smallest-string-with-swaps/my-solution.cpp"
     },
     "updatedAt": "2026-12-02T07:11:35.362Z"
+  },
+  "gfg/geeks-training": {
+    "title": "Geek's Training",
+    "site": "gfg",
+    "slug": "geeks-training",
+    "difficulty": "Medium",
+    "pattern": "",
+    "time": "",
+    "space": "",
+    "dir": "gfg/geeks-training",
+    "solution": "",
+    "mine": null,
+    "updatedAt": "2026-12-03T09:49:25.932Z"
   }
 }

@@ -626,5 +626,18 @@
     "solution": "",
     "mine": null,
     "updatedAt": "2026-12-03T10:26:22.373Z"
+  },
+  "leetcode/construct-binary-tree-from-preorder-and-inorder-traversal": {
+    "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+    "site": "leetcode",
+    "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+    "difficulty": "Medium",
+    "pattern": "",
+    "time": "",
+    "space": "",
+    "dir": "leetcode/construct-binary-tree-from-preorder-and-inorder-traversal",
+    "solution": "",
+    "mine": null,
+    "updatedAt": "2026-12-03T18:24:12.133Z"
   }
 }

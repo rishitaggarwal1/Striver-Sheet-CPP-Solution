@@ -1,0 +1,22 @@
+{
+  "format": 2,
+  "site": "leetcode",
+  "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+  "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+  "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+  "updatedAt": "2026-12-03T18:24:12.133Z",
+  "problem": {
+    "difficulty": "Medium",
+    "description": "Given two integer arrays preorder and inorder where preorder is the preorder traversal of a binary tree and inorder is the inorder traversal of the same tree, construct and return the binary tree.\n\nExample 1:\n\nInput: preorder = [3,9,20,15,7], inorder = [9,3,15,20,7]\nOutput: [3,9,20,null,null,15,7]\n\nExample 2:\n\nInput: preorder = [-1], inorder = [-1]\nOutput: [-1]\n\nConstraints:\n\n- 1 <= preorder.length <= 3000\n\n- inorder.length == preorder.length\n\n- -3000 <= preorder[i], inorder[i] <= 3000\n\n- preorder and inorder consist of unique values.\n\n- Each value of inorder also appears in preorder.\n\n- preorder is guaranteed to be the preorder traversal of the tree.\n\n- inorder is guaranteed to be the inorder traversal of the tree."
+  },
+  "hints": [
+    "You are given two different orderings of the same tree's nodes: one that lists each node before its subtrees, and one that lists each node between its left and right subtrees. Use both orderings together to rebuild the exact tree shape.",
+    "In Example 1, `preorder[0] = 3` is the root. Find 3 in `inorder`: everything to its left (`[9]`) belongs to the left subtree, and everything to its right (`[15,20,7]`) belongs to the right subtree. The sizes of those two groups also tell you how to split the rest of `preorder`.",
+    "With `n` up to 3000, scanning `inorder` to find the root at every node costs `O(n^2)` in the worst case, about 9 million steps. That passes, but an `O(n)` solution is easy to reach by removing that repeated search.",
+    "This is divide and conquer with recursion. Each subtree appears as a contiguous block in both traversals, so you can solve the same problem on smaller ranges.",
+    "The values are unique, so precompute a map from each value to its index in `inorder`. Each root lookup then takes constant time. Also, preorder visits roots in the exact order your recursion creates nodes (root, then left, then right). A single advancing pointer into `preorder` can therefore hand out roots without slicing arrays.",
+    "Track a hash map `value -> inorder index` and a shared counter `preIdx` pointing at the next unused root in `preorder`. Each recursive call receives a range `[lo, hi]` of `inorder` indices that defines the current subtree.",
+    "Build the map from value to index over `inorder`.\nSet `preIdx = 0` and call build on the range `(0, n-1)`.\nIn build: if `lo > hi`, return an empty node.\nTake `preorder[preIdx]` as the root value, then increment `preIdx`.\nLook up the root's position `m` in `inorder`.\nBuild the left child from `(lo, m-1)`, then the right child from `(m+1, hi)`.\nReturn the root.",
+    "The trickiest part is order: you must build the left subtree before the right one, or the shared `preIdx` will hand out the wrong roots. Handle an empty range by returning null. A single-node tree should work naturally, and skewed trees cause recursion depth up to `n` (3000 is fine, or convert to an iterative stack). Time is `O(n)`, and space is `O(n)` for the map plus recursion depth up to `O(n)`."
+  ]
+}

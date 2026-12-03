@@ -636,3 +636,7 @@ int main() {
 - Define the DP state as "best answer using a prefix" rather than "best answer that uses element `i`", so the final answer is simply the last cell.
 - Test greedy or alternating shortcuts against tiny counterexamples like `[2,1,1,2]` and `[2,3,2]` before trusting them.
 - When a recurrence only looks back a fixed number of steps, replace the table with that many rolling variables.
+
+---
+
+<sub>Notes made with **AlgoSphere**, designed and built by **Rishit Aggarwal** · [LinkedIn](https://www.linkedin.com/in/rishit-aggarwal/) · [GitHub](https://github.com/rishitaggarwal1) · [Medium](https://medium.com/@rishitaggarwal1)</sub>

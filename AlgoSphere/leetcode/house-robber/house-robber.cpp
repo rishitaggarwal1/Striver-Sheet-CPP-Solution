@@ -12,6 +12,8 @@
  * 1] and prev2 = dp[i − 2]" is exactly the table's recurrence, so after the
  * last house prev1 = dp[n − 1]. A single house needs no special case: the
  * loop does not run and prev1 = nums[0] is returned.
+ *
+ * Notes made with AlgoSphere by Rishit Aggarwal (https://github.com/rishitaggarwal1)
  */
 
 #include <bits/stdc++.h>

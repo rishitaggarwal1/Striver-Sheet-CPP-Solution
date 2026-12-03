@@ -4,7 +4,7 @@
   "slug": "geeks-training",
   "title": "Geek's Training",
   "url": "https://www.geeksforgeeks.org/problems/geeks-training/1",
-  "updatedAt": "2026-12-03T09:49:25.932Z",
+  "updatedAt": "2026-12-03T09:49:40.455Z",
   "problem": {
     "difficulty": "Medium",
     "description": "Geek is attending a training program for n days. Each day he must perform exactly one of three activities: Running, Fighting, or Learning. Each activity earns a certain number of merit points, which can differ from day to day.\nTo improve all his skills, Geek cannot perform the same activity on two consecutive days.\nGiven a 2D matrix mat[][], where for the i-th day:\n\n- mat[i][0] is the merit points for Running\n\n- mat[i][1] is the merit points for Fighting\n\n- mat[i][2] is the merit points for Learning\n\nReturn the maximum total merit points Geek can earn over the n days.\n\nExample:\n\nInput: mat[][] = [[8, 7, 1], [9, 2, 1]]\nOutput: 16\nExplanation: Picking the best activity on day 1 (Running, 8) blocks Running on day 2,\nso the best he could then get is Fighting (2), giving 10.\nInstead, Geek does Fighting on day 1 (7) and Running on day 2 (9), giving 7 + 9 = 16.\n\nInput: mat[][] = [[2, 5, 3], [6, 4, 1], [3, 7, 2], [4, 4, 9]]\nOutput: 27\nExplanation: One optimal plan is Fighting (5), Running (6), Fighting (7), Learning (9).\nNo activity repeats on consecutive days, and the total is 5 + 6 + 7 + 9 = 27.\n\nInput: mat[][]= [[4, 2, 6]]\nOutput: 6\nExplanation: With only one day there is no consecutive-day restriction, so Geek simply picks the best activity, Learning, and earns 6 points."
@@ -18,5 +18,111 @@
     "You only need three numbers from the previous day: the best total ending in Running, ending in Fighting, and ending in Learning. Each day you compute three new numbers from those three and then replace the old ones.",
     "Set the three running totals to `mat[0][0]`, `mat[0][1]`, `mat[0][2]`.\nFor each later day `i`, compute new Running = `mat[i][0]` + max(prev Fighting, prev Learning).\nCompute new Fighting = `mat[i][1]` + max(prev Running, prev Learning).\nCompute new Learning = `mat[i][2]` + max(prev Running, prev Fighting).\nCompute all three new values from the old ones before overwriting any of them.\nAfter the last day, return the maximum of the three totals.",
     "The trickiest step is the update: if you overwrite one value before computing the others, later updates read a mixed state, so use temporary values. Edge cases: with `n = 1` the answer is just the row maximum, and rows where several activities tie need no special handling. Time is `O(n)` and extra space is `O(1)`, or `O(n)` if you keep the full table."
-  ]
+  ],
+  "tests": {
+    "normal": [
+      {
+        "args": [
+          {
+            "name": "mat",
+            "value": "[[1,2,5],[3,1,1],[3,3,3]]"
+          }
+        ],
+        "output": "11",
+        "note": "Small 3-day case where the greedy best on day 1 still fits an optimal plan."
+      },
+      {
+        "args": [
+          {
+            "name": "mat",
+            "value": "[[10,40,70],[20,50,80],[30,60,90]]"
+          }
+        ],
+        "output": "210",
+        "note": "Increasing values; the optimum alternates Learning with other activities."
+      },
+      {
+        "args": [
+          {
+            "name": "mat",
+            "value": "[[5,1,1],[5,1,1],[5,1,1],[5,1,1]]"
+          }
+        ],
+        "output": "12",
+        "note": "Running dominates every day but cannot be taken on consecutive days."
+      },
+      {
+        "args": [
+          {
+            "name": "mat",
+            "value": "[[3,9,4],[8,2,7],[1,6,5]]"
+          }
+        ],
+        "output": "23",
+        "note": "Mixed values requiring the DP to compare non-greedy choices."
+      },
+      {
+        "args": [
+          {
+            "name": "mat",
+            "value": "[[7,3,2],[1,8,4],[6,2,9],[3,5,1],[4,4,8]]"
+          }
+        ],
+        "output": "37",
+        "note": "Five-day case with a varied optimal path."
+      }
+    ],
+    "edge": [
+      {
+        "args": [
+          {
+            "name": "mat",
+            "value": "[[0,0,0]]"
+          }
+        ],
+        "output": "0",
+        "note": "Single day all zeros: minimum values."
+      },
+      {
+        "args": [
+          {
+            "name": "mat",
+            "value": "[[7,7,7],[7,7,7],[7,7,7]]"
+          }
+        ],
+        "output": "21",
+        "note": "All equal: any alternating plan works."
+      },
+      {
+        "args": [
+          {
+            "name": "mat",
+            "value": "[[1,100,1],[1,100,1],[1,100,1]]"
+          }
+        ],
+        "output": "201",
+        "note": "Dominant column: the big value can only be taken on alternate days."
+      },
+      {
+        "args": [
+          {
+            "name": "mat",
+            "value": "[[5,5,5]]"
+          }
+        ],
+        "output": "5",
+        "note": "Single day ties: one day with equal points."
+      },
+      {
+        "args": [
+          {
+            "name": "mat",
+            "value": "[[10,1,1],[10,1,1]]"
+          }
+        ],
+        "output": "11",
+        "note": "Two days same best: greedy repetition is forbidden."
+      }
+    ]
+  }
 }

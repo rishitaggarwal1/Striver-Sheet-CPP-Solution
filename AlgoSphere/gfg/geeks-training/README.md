@@ -2,6 +2,8 @@
 
 **GeeksforGeeks** · **Medium** · [Open the problem](https://www.geeksforgeeks.org/problems/geeks-training/1)
 
+**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+
 ## Problem
 
 <details>
@@ -104,6 +106,28 @@ After the last day, return the maximum of the three totals.
 The trickiest step is the update: if you overwrite one value before computing the others, later updates read a mixed state, so use temporary values. Edge cases: with `n = 1` the answer is just the row maximum, and rows where several activities tie need no special handling. Time is `O(n)` and extra space is `O(1)`, or `O(n)` if you keep the full table.
 
 </details>
+
+## Test cases
+
+**Normal cases**
+
+| Input | Expected | What it checks |
+| --- | --- | --- |
+| mat = [[1,2,5],[3,1,1],[3,3,3]] | 11 | Small 3-day case where the greedy best on day 1 still fits an optimal plan. |
+| mat = [[10,40,70],[20,50,80],[30,60,90]] | 210 | Increasing values; the optimum alternates Learning with other activities. |
+| mat = [[5,1,1],[5,1,1],[5,1,1],[5,1,1]] | 12 | Running dominates every day but cannot be taken on consecutive days. |
+| mat = [[3,9,4],[8,2,7],[1,6,5]] | 23 | Mixed values requiring the DP to compare non-greedy choices. |
+| mat = [[7,3,2],[1,8,4],[6,2,9],[3,5,1],[4,4,8]] | 37 | Five-day case with a varied optimal path. |
+
+**Edge cases**
+
+| Case | Input | Expected | Why it matters |
+| --- | --- | --- | --- |
+| Single day all zeros | mat = [[0,0,0]] | 0 | Minimum values. |
+| All equal | mat = [[7,7,7],[7,7,7],[7,7,7]] | 21 | Any alternating plan works. |
+| Dominant column | mat = [[1,100,1],[1,100,1],[1,100,1]] | 201 | The big value can only be taken on alternate days. |
+| Single day ties | mat = [[5,5,5]] | 5 | One day with equal points. |
+| Two days same best | mat = [[10,1,1],[10,1,1]] | 11 | Greedy repetition is forbidden. |
 
 ---
 

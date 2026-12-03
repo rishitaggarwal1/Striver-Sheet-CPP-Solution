@@ -4,7 +4,7 @@
   "slug": "house-robber",
   "title": "House Robber",
   "url": "https://leetcode.com/problems/house-robber/",
-  "updatedAt": "2026-12-03T08:16:13.642Z",
+  "updatedAt": "2026-12-03T08:21:01.680Z",
   "problem": {
     "difficulty": "Medium",
     "description": "You are a professional robber planning to rob houses along a street. Each house has a certain amount of money stashed, the only constraint stopping you from robbing each of them is that adjacent houses have security systems connected and it will automatically contact the police if two adjacent houses were broken into on the same night.\n\nGiven an integer array nums representing the amount of money of each house, return the maximum amount of money you can rob tonight without alerting the police.\n\nExample 1:\n\nInput: nums = [1,2,3,1]\nOutput: 4\nExplanation: Rob house 1 (money = 1) and then rob house 3 (money = 3).\nTotal amount you can rob = 1 + 3 = 4.\n\nExample 2:\n\nInput: nums = [2,7,9,3,1]\nOutput: 12\nExplanation: Rob house 1 (money = 2), rob house 3 (money = 9) and rob house 5 (money = 1).\nTotal amount you can rob = 2 + 9 + 1 = 12.\n\nConstraints:\n\n- 1 <= nums.length <= 100\n\n- 0 <= nums[i] <= 400"
@@ -1662,23 +1662,23 @@
   },
   "review": {
     "verdict": "correct",
-    "summary": "Your memoized recursion is correct and runs in linear time, so it comfortably passes all constraints.",
-    "yourIdea": "You define `rob(nums, n, dp)` as the best loot from the first n houses. For the last house of that prefix you either rob it, which adds `nums[n-1]` to the best from the first n-2 houses, or skip it, which takes the best from the first n-1. You memoize each prefix result in `dp`.",
+    "summary": "Your bottom-up DP in the second `rob` is correct and runs in linear time. The recursive helper on lines 3-14 is never called.",
+    "yourIdea": "You are using classic take-or-skip DP. `dp[i+2]` is the best loot from the first i+1 houses: either skip house i and keep `dp[i+1]`, or rob it and add `nums[i]` to `dp[i]`. Shifting the indices by 2 gives you two zero base cases, so you never need special checks for small inputs.",
     "gaps": [],
     "bugs": [],
     "counterexample": null,
     "complexity": {
       "time": "O(n)",
-      "space": "O(n) for the dp array plus O(n) recursion depth",
-      "verdict": "Each of the at most 100 states is computed once with O(1) work, so it does about 100 operations and the recursion depth stays at most 100. That is far within limits."
+      "space": "O(n)",
+      "verdict": "With n <= 100 this is about 100 constant-time steps, far inside the limits."
     },
-    "nudge": "Your solution is accepted as is. As a next step, notice that `dp[n]` only ever depends on `dp[n-1]` and `dp[n-2]`. Could you turn this into a bottom-up loop that keeps just two running values instead of an array and a call stack?",
-    "correctIdea": "Let f(i) be the maximum loot from the first i houses. Then f(i) = max(f(i-1), nums[i-1] + f(i-2)), with f(0) = 0 and f(1) = nums[0]. Since each state needs only the previous two, you can compute it iteratively with two variables in O(n) time and O(1) space.",
+    "nudge": "Your loop only ever reads `dp[i]` and `dp[i+1]`, so can you keep just two variables instead of the whole array? Also, lines 3-14 are dead code. If you did call that helper with this `dp`, the check `dp[n]!=-1` on line 10 would pass on the zero-filled array, and it would always return 0. A memo table needs a sentinel value that a real answer can never take.",
+    "correctIdea": "For each house you either rob it, adding its money to the best total from two houses back, or skip it, keeping the best total from one house back. So `best(i) = max(best(i-1), nums[i] + best(i-2))`, with zero as the base case. Because each step only looks at the previous two values, two rolling variables give O(1) space.",
     "strengths": [
-      "A clear state definition (best for a prefix of length n) with a correct rob-or-skip recurrence on line 11-13",
-      "Correct base cases on lines 5-9, which also handle the n-2 going below zero case",
-      "Proper memoization with a dp array sized `nums.size()+1`, so `dp[n]` is always in bounds"
+      "Offsetting the dp indices by 2 removes all edge-case branching for n = 1 or 2.",
+      "The recurrence captures the take-or-skip choice exactly.",
+      "The array is sized n+2, so `dp[n+1]` is always in bounds."
     ]
   },
-  "reviewFor": "class Solution {\npublic:\n    int rob(vector<int>& nums, int n, vector<int>& dp)\n    {\n        if(n<=0)    return 0;\n        if(n==1)\n        {\n            return nums[n-1];\n        }\n        if(dp[n]!=-1)   return dp[n];\n        int x = nums[n-1] + rob(nums,n-2,dp);\n        int y = rob(nums,n-1,dp);\n        return dp[n] = max(x,y);\n    }\n    int rob(vector<int>& nums) {\n        vector<int> dp(nums.size()+1,-1);\n        return rob(nums,nums.size(),dp);\n    }\n};"
+  "reviewFor": "class Solution {\npublic:\n    int rob(vector<int>& nums, int n, vector<int>& dp)\n    {\n        if(n<=0)    return 0;\n        if(n==1)\n        {\n            return nums[n-1];\n        }\n        if(dp[n]!=-1)   return dp[n];\n        int x = nums[n-1] + rob(nums,n-2,dp);\n        int y = rob(nums,n-1,dp);\n        return dp[n] = max(x,y);\n    }\n    int rob(vector<int>& nums) {\n        vector<int> dp(nums.size()+2,0);\n        int n = nums.size();\n        for(int i=0;i<n;i++)\n        {\n            dp[i+2] = max(dp[i+1],nums[i]+dp[i]);\n        }\n        return dp[n+1];\n    }\n};"
 }

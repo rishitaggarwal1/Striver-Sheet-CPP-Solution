@@ -4,7 +4,7 @@
   "slug": "geeks-training",
   "title": "Geek's Training",
   "url": "https://www.geeksforgeeks.org/problems/geeks-training/1",
-  "updatedAt": "2026-12-03T09:49:40.455Z",
+  "updatedAt": "2026-12-03T09:51:12.455Z",
   "problem": {
     "difficulty": "Medium",
     "description": "Geek is attending a training program for n days. Each day he must perform exactly one of three activities: Running, Fighting, or Learning. Each activity earns a certain number of merit points, which can differ from day to day.\nTo improve all his skills, Geek cannot perform the same activity on two consecutive days.\nGiven a 2D matrix mat[][], where for the i-th day:\n\n- mat[i][0] is the merit points for Running\n\n- mat[i][1] is the merit points for Fighting\n\n- mat[i][2] is the merit points for Learning\n\nReturn the maximum total merit points Geek can earn over the n days.\n\nExample:\n\nInput: mat[][] = [[8, 7, 1], [9, 2, 1]]\nOutput: 16\nExplanation: Picking the best activity on day 1 (Running, 8) blocks Running on day 2,\nso the best he could then get is Fighting (2), giving 10.\nInstead, Geek does Fighting on day 1 (7) and Running on day 2 (9), giving 7 + 9 = 16.\n\nInput: mat[][] = [[2, 5, 3], [6, 4, 1], [3, 7, 2], [4, 4, 9]]\nOutput: 27\nExplanation: One optimal plan is Fighting (5), Running (6), Fighting (7), Learning (9).\nNo activity repeats on consecutive days, and the total is 5 + 6 + 7 + 9 = 27.\n\nInput: mat[][]= [[4, 2, 6]]\nOutput: 6\nExplanation: With only one day there is no consecutive-day restriction, so Geek simply picks the best activity, Learning, and earns 6 points."
@@ -124,5 +124,53 @@
         "note": "Two days same best: greedy repetition is forbidden."
       }
     ]
-  }
+  },
+  "review": {
+    "verdict": "wrong_answer",
+    "summary": "Your memoized recursion is the right idea, but you index the memo table with `-1` and then return the wrong table cell instead of the recursion's result.",
+    "yourIdea": "You are doing top-down DP where the state is (day `i`, activity done on the previous day `j`). At each day you try the two or three activities that are allowed and take the best of picking one plus the best result for the remaining days. You use `j = -1` to mean that no activity has been done yet on day 0.",
+    "gaps": [
+      {
+        "title": "Confusing where the answer lives",
+        "explanation": "`dp[i][j]` means the best total from day `i` to the end, given that day `i-1` was activity `j`. The answer to the whole problem is the root state: day 0 with no previous activity. That value is exactly what `func(mat,0,-1,v)` returns. `v[n-1][2]` instead means 'the last day alone, given the previous day was Learning', which is just `max(mat[n-1][0], mat[n-1][1])`. In a top-down DP the answer is the value of the starting state you called, not a cell near the end of the table.",
+        "lines": "38-39"
+      },
+      {
+        "title": "A sentinel state needs a real slot in the table",
+        "explanation": "Using `j = -1` for 'no previous activity' is a fine way to think about it. But that state still has to be memoized somewhere, and a vector has no index `-1`. Treat 'no previous' as a fourth state, give it its own column, and make sure every state you memoize can actually be indexed.",
+        "lines": "8, 32, 37"
+      }
+    ],
+    "bugs": [
+      {
+        "lines": "8, 32",
+        "issue": "When `j == -1`, `dp[i][j]` reads and writes `dp[0][-1]`. That is out of bounds, which is undefined behavior: it can corrupt the heap or read garbage that skips the computation.",
+        "fix": "Use 3 to mean 'no previous activity' and size the dp rows to 4 columns, or simply skip memoizing the root call."
+      },
+      {
+        "lines": "38-39",
+        "issue": "The return value of `func` is thrown away, and an unrelated cell `v[n-1][2]` is returned. For n = 1 that cell is never filled, so it is -1.",
+        "fix": "Return the result of the root call directly: `return func(mat, 0, -1, v);`, adjusted for whatever sentinel you choose."
+      }
+    ],
+    "counterexample": {
+      "input": "mat = [[8, 7, 1], [9, 2, 1]]",
+      "expected": "16",
+      "yours": "9 (if the out-of-bounds dp[0][-1] access doesn't crash or short-circuit first)",
+      "why": "The root call fills `v[1][2] = max(9 + 0, 2 + 0) = 9`, meaning 'day 2 alone, with Learning on day 1'. Line 39 returns that 9 instead of the root result, which is 16."
+    },
+    "complexity": {
+      "time": "O(3n): 4 previous-activity states times up to 3 choices per day",
+      "space": "O(n) for the memo table plus O(n) recursion depth",
+      "verdict": "Fine for n up to about 1e5, roughly 1e6 operations, though a bottom-up loop would avoid the deep recursion stack."
+    },
+    "nudge": "What does the call `func(mat, 0, -1, v)` compute, in words? Is that the number the problem asks for? And which index of `dp` does that call try to store its result in?",
+    "correctIdea": "Let the state be (day, last activity), with an extra value for 'no previous activity'. best(day, last) = max over activities k != last of mat[day][k] + best(day+1, k), and the answer is best(0, none). Bottom-up, keep three running values: for each activity, the best total ending today with that activity. Each one is today's points for that activity plus the maximum of the other two from yesterday. The answer is the max of the three after the last day.",
+    "strengths": [
+      "You chose the correct DP state, (day, previous activity).",
+      "Your transitions correctly exclude repeating yesterday's activity.",
+      "You memoized, so each state is solved only once."
+    ]
+  },
+  "reviewFor": "class Solution {\n  public:\n    int func(vector<vector<int>>& mat, int i, int j, vector<vector<int>>& dp)\n    {\n        if(i==mat.size())\n            return 0;\n        int x=-1,y=-1,z=-1;\n        if(dp[i][j]!=-1)    return dp[i][j];\n        if(j==-1)\n        {\n            x = mat[i][0] + func(mat,i+1,0,dp);\n            y = mat[i][1] + func(mat,i+1,1,dp);\n            z = mat[i][2] + func(mat,i+1,2,dp);\n        }\n        else if(j==0)\n        {\n            y = mat[i][1] + func(mat,i+1,1,dp);\n            z = mat[i][2] + func(mat,i+1,2,dp);\n        }\n        else if(j==1)\n        {\n            x = mat[i][0] + func(mat,i+1,0,dp);\n            z = mat[i][2] + func(mat,i+1,2,dp);\n        }\n        else\n        {\n            x = mat[i][0] + func(mat,i+1,0,dp);\n            y = mat[i][1] + func(mat,i+1,1,dp);\n        }\n        x = max(x,y);\n        x=max(x,z);\n        return dp[i][j]=x;\n    }\n    int maximumPoints(vector<vector<int>>& mat) {\n        // code here\n        int n = mat.size();\n        vector<vector<int>> v(n+1,vector<int>(3,-1));\n        func(mat,0,-1,v);\n        return v[n-1][2];\n    }\n};"
 }

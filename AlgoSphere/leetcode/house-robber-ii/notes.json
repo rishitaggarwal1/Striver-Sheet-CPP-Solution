@@ -4,7 +4,7 @@
   "slug": "house-robber-ii",
   "title": "House Robber II",
   "url": "https://leetcode.com/problems/house-robber-ii/",
-  "updatedAt": "2026-12-03T08:29:46.618Z",
+  "updatedAt": "2026-12-03T08:31:44.151Z",
   "problem": {
     "difficulty": "Medium",
     "description": "You are a professional robber planning to rob houses along a street. Each house has a certain amount of money stashed. All houses at this place are arranged in a circle. That means the first house is the neighbor of the last one. Meanwhile, adjacent houses have a security system connected, and it will automatically contact the police if two adjacent houses were broken into on the same night.\n\nGiven an integer array nums representing the amount of money of each house, return the maximum amount of money you can rob tonight without alerting the police.\n\nExample 1:\n\nInput: nums = [2,3,2]\nOutput: 3\nExplanation: You cannot rob house 1 (money = 2) and then rob house 3 (money = 2), because they are adjacent houses.\n\nExample 2:\n\nInput: nums = [1,2,3,1]\nOutput: 4\nExplanation: Rob house 1 (money = 1) and then rob house 3 (money = 3).\nTotal amount you can rob = 1 + 3 = 4.\n\nExample 3:\n\nInput: nums = [1,2,3]\nOutput: 3\n\nConstraints:\n\n- 1 <= nums.length <= 100\n\n- 0 <= nums[i] <= 1000"
@@ -1940,41 +1940,24 @@
     ]
   },
   "review": {
-    "verdict": "wrong_answer",
-    "summary": "Your two-pass circular reduction is correct for two or more houses, but it returns 0 when there is only one house.",
-    "yourIdea": "You break the circle by solving linear House Robber twice: once on houses 0..n-2 (skip the last) and once on houses 1..n-1 (skip the first). You return the larger result. In each pass, `dp[i+2]` holds the best total for the prefix ending at the current house, and `dp[0]` and `dp[1]` act as empty-prefix padding.",
-    "gaps": [
-      {
-        "title": "The 'drop first or drop last' argument needs at least two houses",
-        "explanation": "Your reduction relies on the first and last houses being different, adjacent houses that can't both be robbed. With n = 1 they are the same house, and it has no neighbour at all. Each of your passes covers a range of length n-1 = 0, so both return 0 even though robbing the single house is allowed. When you reduce a problem to subproblems, check that the reduction still holds at the smallest allowed input (here n = 1).",
-        "lines": "6, 12, 16"
-      }
-    ],
-    "bugs": [
-      {
-        "lines": "5-6",
-        "issue": "For n == 1 neither loop runs, so `x` and `dp[n]` are both 0 and the function returns 0.",
-        "fix": "Handle the single-house case before the loops, e.g. `if (n == 1) return nums[0];`."
-      }
-    ],
-    "counterexample": {
-      "input": "nums = [5]",
-      "expected": "5",
-      "yours": "0",
-      "why": "With n = 1 the loops `i < n-1` never run. `dp[1]` stays 0, so `x = 0` and the second pass also leaves 0."
-    },
+    "verdict": "correct",
+    "summary": "Your solution is correct and runs in linear time. It handles the circular constraint by taking the better of two linear House Robber runs.",
+    "yourIdea": "You saw that the first and last houses can't both be robbed, so you solve the linear House Robber problem twice. The first run (lines 8-11) covers houses 0..n-2, skipping the last house. The second run (lines 14-17) covers houses 1..n-1, skipping the first. You return the larger result, and n==1 is handled separately because both ranges would be empty.",
+    "gaps": [],
+    "bugs": [],
+    "counterexample": null,
     "complexity": {
       "time": "O(n)",
       "space": "O(n)",
-      "verdict": "About 2*100 simple operations, far within limits. The dp array could even be replaced by two rolling variables for O(1) space."
+      "verdict": "With n <= 100 this is about 200 simple DP steps, far within limits."
     },
-    "nudge": "Your two passes each look at n-1 houses. What is n-1 when the street has a single house, and is that house really in conflict with any neighbour?",
-    "correctIdea": "In a circle, the first and last houses can't both be robbed, so the answer is the better of linear House Robber on nums[0..n-2] and on nums[1..n-1]. This argument only makes sense when n >= 2. With one house there is no adjacency, and the answer is simply nums[0].",
+    "nudge": "It already works. As a follow-up, notice that each `dp[i+2]` only reads `dp[i+1]` and `dp[i]`. Could you replace the array with two variables?",
+    "correctIdea": "Breaking the circle means one of houses 0 or n-1 must stay unrobbed. So the answer is max(linearRob(0..n-2), linearRob(1..n-1)). Each linear run uses the recurrence best = max(skip current, current + best two back). The single-house case needs special handling because both ranges would otherwise be empty.",
     "strengths": [
-      "Correct insight that the circle splits into two linear subproblems",
-      "Clean off-by-two dp indexing that avoids special-casing the first element of each pass",
-      "Reusing the same dp array for both passes"
+      "You reduced the circular problem to two linear subproblems, which is the key insight.",
+      "You caught the n==1 edge case (lines 6-7), where excluding an end house would leave nothing.",
+      "You reset `dp[0]` and `dp[1]` on line 13 and reuse the same array. The overwrite order is safe because each entry is rewritten before it is read."
     ]
   },
-  "reviewFor": "class Solution {\npublic:\n    int rob(vector<int>& nums) {\n        vector<int> dp(nums.size()+1,0);\n        int n = nums.size();\n        for(int i=0;i<n-1;i++)\n        {\n            dp[i+2] = max(dp[i+1],nums[i]+dp[i]);\n        }\n        int x = dp[n];\n        dp[0]=dp[1]=0;\n        for(int i=0;i<n-1;i++)\n        {\n            dp[i+2] = max(dp[i+1],nums[i+1]+dp[i]);\n        }\n        return x>dp[n]?x:dp[n];\n    }\n};"
+  "reviewFor": "class Solution {\npublic:\n    int rob(vector<int>& nums) {\n        vector<int> dp(nums.size()+1,0);\n        int n = nums.size();\n        if(n==1)\n            return nums[0];\n        for(int i=0;i<n-1;i++)\n        {\n            dp[i+2] = max(dp[i+1],nums[i]+dp[i]);\n        }\n        int x = dp[n];\n        dp[0]=dp[1]=0;\n        for(int i=0;i+1<n;i++)\n        {\n            dp[i+2] = max(dp[i+1],nums[i+1]+dp[i]);\n        }\n        return x>dp[n]?x:dp[n];\n    }\n};"
 }

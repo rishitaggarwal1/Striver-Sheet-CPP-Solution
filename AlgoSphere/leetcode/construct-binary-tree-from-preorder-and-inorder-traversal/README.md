@@ -2,6 +2,8 @@
 
 **LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/)
 
+**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+
 ## Problem
 
 <details>
@@ -104,6 +106,29 @@ Return the root.
 The trickiest part is order: you must build the left subtree before the right one, or the shared `preIdx` will hand out the wrong roots. Handle an empty range by returning null. A single-node tree should work naturally, and skewed trees cause recursion depth up to `n` (3000 is fine, or convert to an iterative stack). Time is `O(n)`, and space is `O(n)` for the map plus recursion depth up to `O(n)`.
 
 </details>
+
+## Test cases
+
+**Normal cases**
+
+| Input | Expected | What it checks |
+| --- | --- | --- |
+| preorder = [1,2,4,5,3,6,7]<br>inorder = [4,2,5,1,6,3,7] | [1,2,3,4,5,6,7] | Perfect binary tree of height 3. |
+| preorder = [1,2,3]<br>inorder = [2,1,3] | [1,2,3] | Root with two leaf children. |
+| preorder = [5,3,2,4,8,7]<br>inorder = [2,3,4,5,7,8] | [5,3,8,2,4,7] | BST-like tree where the right subtree has only a left child. |
+| preorder = [1,2,4,3,5,6]<br>inorder = [2,4,1,5,3,6] | [1,2,3,null,4,5,6] | Left child has only a right child, producing a null in the output. |
+| preorder = [10,-5,-8,0,20]<br>inorder = [-8,-5,0,10,20] | [10,-5,20,-8,0] | Negative and zero values mixed in. |
+
+**Edge cases**
+
+| Case | Input | Expected | Why it matters |
+| --- | --- | --- | --- |
+| Single node | preorder = [3000]<br>inorder = [3000] | [3000] | Maximum value as the only node. |
+| Left-skewed chain | preorder = [1,2,3,4]<br>inorder = [4,3,2,1] | [1,2,null,3,null,4] | Every node has only a left child. |
+| Right-skewed chain | preorder = [1,2,3,4]<br>inorder = [1,2,3,4] | [1,null,2,null,3,null,4] | Every node has only a right child. |
+| Two nodes with extreme values | preorder = [-3000,3000]<br>inorder = [3000,-3000] | [-3000,3000] | Root has a left child. |
+| Zigzag shape | preorder = [1,2,3,4]<br>inorder = [2,4,3,1] | [1,2,null,null,3,4] | Left, then right, then left. |
+| Two nodes with zero root | preorder = [0,1]<br>inorder = [0,1] | [0,null,1] | Root has only a right child. |
 
 ---
 

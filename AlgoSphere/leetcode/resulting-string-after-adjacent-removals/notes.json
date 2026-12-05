@@ -4,7 +4,7 @@
   "slug": "resulting-string-after-adjacent-removals",
   "title": "Resulting String After Adjacent Removals",
   "url": "https://leetcode.com/problems/resulting-string-after-adjacent-removals/",
-  "updatedAt": "2026-12-05T10:35:24.861Z",
+  "updatedAt": "2026-12-05T10:35:37.133Z",
   "problem": {
     "difficulty": "Medium",
     "description": "You are given a string s consisting of lowercase English letters.\n\nYou must repeatedly perform the following operation while the string s has at least two consecutive characters:\n\n- Remove the leftmost pair of adjacent characters in the string that are consecutive in the alphabet, in either order (e.g., 'a' and 'b', or 'b' and 'a').\n\n- Shift the remaining characters to the left to fill the gap.\n\nReturn the resulting string after no more operations can be performed.\n\nNote: Consider the alphabet as circular, thus 'a' and 'z' are consecutive.\n\nExample 1:\n\nInput: s = \"abc\"\n\nOutput: \"c\"\n\nExplanation:\n\n- Remove \"ab\" from the string, leaving \"c\" as the remaining string.\n\n- No further operations are possible. Thus, the resulting string after all possible removals is \"c\".\n\nExample 2:\n\nInput: s = \"adcb\"\n\nOutput: \"\"\n\nExplanation:\n\n- Remove \"dc\" from the string, leaving \"ab\" as the remaining string.\n\n- Remove \"ab\" from the string, leaving \"\" as the remaining string.\n\n- No further operations are possible. Thus, the resulting string after all possible removals is \"\".\n\nExample 3:\n\nInput: s = \"zadb\"\n\nOutput: \"db\"\n\nExplanation:\n\n- Remove \"za\" from the string, leaving \"db\" as the remaining string.\n\n- No further operations are possible. Thus, the resulting string after all possible removals is \"db\".\n\nConstraints:\n\n- 1 <= s.length <= 10^5\n\n- s consists only of lowercase English letters."
@@ -18,5 +18,131 @@
     "Keep a stack (or a growable character buffer) holding the surviving characters of the processed prefix, in order. The top is the character that is now directly left of the next incoming letter. Two letters are consecutive when the absolute difference of their alphabet indices is 1 or 25.",
     "Start with an empty stack.\nFor each character c in s:\n  If the stack is non-empty and the top is consecutive with c (difference 1 or 25), pop the top and discard c.\n  Otherwise push c.\nAfter the loop, read the stack from bottom to top to form the answer.",
     "The trickiest step is the circular check: 'a' and 'z' differ by 25 and must count as consecutive, while equal letters (difference 0) must not. Handle an empty result (return \"\"), single-character input, and inputs where nothing cancels. Each character is pushed and popped at most once, giving `O(n)` time and `O(n)` space for the stack."
-  ]
+  ],
+  "tests": {
+    "normal": [
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"bcda\""
+          }
+        ],
+        "output": "\"da\"",
+        "note": "Removes one pair, leaving a non-consecutive remainder."
+      },
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"abcd\""
+          }
+        ],
+        "output": "\"\"",
+        "note": "Sequential pairs removed entirely."
+      },
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"acebd\""
+          }
+        ],
+        "output": "\"acebd\"",
+        "note": "No adjacent consecutive letters, so nothing is removed."
+      },
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"xyzab\""
+          }
+        ],
+        "output": "\"b\"",
+        "note": "Includes the circular z-a removal."
+      },
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"cbad\""
+          }
+        ],
+        "output": "\"ad\"",
+        "note": "Descending-order pair removal."
+      }
+    ],
+    "edge": [
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"a\""
+          }
+        ],
+        "output": "\"a\"",
+        "note": "Single element: nothing can be removed."
+      },
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"az\""
+          }
+        ],
+        "output": "\"\"",
+        "note": "Wraparound: a and z count as consecutive."
+      },
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"aaaa\""
+          }
+        ],
+        "output": "\"aaaa\"",
+        "note": "All equal: identical letters are not consecutive."
+      },
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"zyxw\""
+          }
+        ],
+        "output": "\"\"",
+        "note": "Reverse sorted: all letters pair off."
+      },
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"abab\""
+          }
+        ],
+        "output": "\"\"",
+        "note": "Repeated pattern: pairs removed repeatedly."
+      },
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"acca\""
+          }
+        ],
+        "output": "\"acca\"",
+        "note": "No valid removal: the result is unchanged."
+      },
+      {
+        "args": [
+          {
+            "name": "s",
+            "value": "\"bacd\""
+          }
+        ],
+        "output": "\"\"",
+        "note": "Full removal: two independent pairs removed."
+      }
+    ]
+  }
 }

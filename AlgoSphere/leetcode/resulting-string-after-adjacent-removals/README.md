@@ -2,6 +2,8 @@
 
 **LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/resulting-string-after-adjacent-removals/)
 
+**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+
 ## Problem
 
 <details>
@@ -130,6 +132,30 @@ After the loop, read the stack from bottom to top to form the answer.
 The trickiest step is the circular check: 'a' and 'z' differ by 25 and must count as consecutive, while equal letters (difference 0) must not. Handle an empty result (return ""), single-character input, and inputs where nothing cancels. Each character is pushed and popped at most once, giving `O(n)` time and `O(n)` space for the stack.
 
 </details>
+
+## Test cases
+
+**Normal cases**
+
+| Input | Expected | What it checks |
+| --- | --- | --- |
+| s = "bcda" | "da" | Removes one pair, leaving a non-consecutive remainder. |
+| s = "abcd" | "" | Sequential pairs removed entirely. |
+| s = "acebd" | "acebd" | No adjacent consecutive letters, so nothing is removed. |
+| s = "xyzab" | "b" | Includes the circular z-a removal. |
+| s = "cbad" | "ad" | Descending-order pair removal. |
+
+**Edge cases**
+
+| Case | Input | Expected | Why it matters |
+| --- | --- | --- | --- |
+| Single element | s = "a" | "a" | Nothing can be removed. |
+| Wraparound | s = "az" | "" | A and z count as consecutive. |
+| All equal | s = "aaaa" | "aaaa" | Identical letters are not consecutive. |
+| Reverse sorted | s = "zyxw" | "" | All letters pair off. |
+| Repeated pattern | s = "abab" | "" | Pairs removed repeatedly. |
+| No valid removal | s = "acca" | "acca" | The result is unchanged. |
+| Full removal | s = "bacd" | "" | Two independent pairs removed. |
 
 ---
 

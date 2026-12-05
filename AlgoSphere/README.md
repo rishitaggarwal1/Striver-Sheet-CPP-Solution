@@ -2,7 +2,7 @@
 
 Problem-by-problem notes. Each folder walks through one problem: progressive hints, the intuition behind it, every approach from brute force to optimal with a complexity breakdown and a step-by-step dry run, a commented C++ solution, and test cases.
 
-**45 problems** · 23 solved · Easy 5 · Medium 29 · Hard 11 · 24 patterns
+**45 problems** · 24 solved · Easy 5 · Medium 29 · Hard 11 · 24 patterns
 
 **How to use these notes:** try the problem first, then open the hints one at a time. Read the intuition and the approaches only after you've made an attempt.
 
@@ -39,7 +39,7 @@ Problem-by-problem notes. Each folder walks through one problem: progressive hin
 | 29 | [Permutation Sequence](leetcode/permutation-sequence/) | LeetCode | Hard | Factorial number system (block skipping) | `O(n^2)` time, `O(n)` space | [C++](leetcode/permutation-sequence/permutation-sequence.cpp) | ✅ [C++](leetcode/permutation-sequence/my-solution.cpp) |
 | 30 | [Product of the Last K Numbers](leetcode/product-of-the-last-k-numbers/) | LeetCode | Medium | Prefix products reset at zero | `O(1) per add and getProduct (amortised for append)` time, `O(n)` space | [C++](leetcode/product-of-the-last-k-numbers/product-of-the-last-k-numbers.cpp) | ✅ [C++](leetcode/product-of-the-last-k-numbers/my-solution.cpp) |
 | 31 | [Rat in Maze](gfg/rat-in-a-maze-problem/) | GeeksforGeeks | Medium |   |   |   | ✅ [C++](gfg/rat-in-a-maze-problem/my-solution.cpp) |
-| 32 | [Resulting String After Adjacent Removals](leetcode/resulting-string-after-adjacent-removals/) | LeetCode | Medium |   |   |   |   |
+| 32 | [Resulting String After Adjacent Removals](leetcode/resulting-string-after-adjacent-removals/) | LeetCode | Medium |   |   |   | ✅ [C++](leetcode/resulting-string-after-adjacent-removals/my-solution.cpp) |
 | 33 | [Rotate Array](leetcode/rotate-array/) | LeetCode | Medium | Array reversal (three reverses) | `O(n)` time, `O(1)` space |   | ✅ [C++](leetcode/rotate-array/my-solution.cpp) |
 | 34 | [Smallest String With Swaps](leetcode/smallest-string-with-swaps/) | LeetCode | Medium |   |   |   | ✅ [C++](leetcode/smallest-string-with-swaps/my-solution.cpp) |
 | 35 | [Smallest Unique Subarray](leetcode/smallest-unique-subarray/) | LeetCode | Hard | Binary search on answer + rolling hash | `O(n log n)` time, `O(n)` space | [C++](leetcode/smallest-unique-subarray/smallest-unique-subarray.cpp) | ✅ [C++](leetcode/smallest-unique-subarray/my-solution.cpp) |

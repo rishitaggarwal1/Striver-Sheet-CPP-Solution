@@ -4,7 +4,7 @@
   "slug": "resulting-string-after-adjacent-removals",
   "title": "Resulting String After Adjacent Removals",
   "url": "https://leetcode.com/problems/resulting-string-after-adjacent-removals/",
-  "updatedAt": "2026-12-05T10:35:48.658Z",
+  "updatedAt": "2026-12-05T10:38:12.817Z",
   "problem": {
     "difficulty": "Medium",
     "description": "You are given a string s consisting of lowercase English letters.\n\nYou must repeatedly perform the following operation while the string s has at least two consecutive characters:\n\n- Remove the leftmost pair of adjacent characters in the string that are consecutive in the alphabet, in either order (e.g., 'a' and 'b', or 'b' and 'a').\n\n- Shift the remaining characters to the left to fill the gap.\n\nReturn the resulting string after no more operations can be performed.\n\nNote: Consider the alphabet as circular, thus 'a' and 'z' are consecutive.\n\nExample 1:\n\nInput: s = \"abc\"\n\nOutput: \"c\"\n\nExplanation:\n\n- Remove \"ab\" from the string, leaving \"c\" as the remaining string.\n\n- No further operations are possible. Thus, the resulting string after all possible removals is \"c\".\n\nExample 2:\n\nInput: s = \"adcb\"\n\nOutput: \"\"\n\nExplanation:\n\n- Remove \"dc\" from the string, leaving \"ab\" as the remaining string.\n\n- Remove \"ab\" from the string, leaving \"\" as the remaining string.\n\n- No further operations are possible. Thus, the resulting string after all possible removals is \"\".\n\nExample 3:\n\nInput: s = \"zadb\"\n\nOutput: \"db\"\n\nExplanation:\n\n- Remove \"za\" from the string, leaving \"db\" as the remaining string.\n\n- No further operations are possible. Thus, the resulting string after all possible removals is \"db\".\n\nConstraints:\n\n- 1 <= s.length <= 10^5\n\n- s consists only of lowercase English letters."
@@ -182,5 +182,20 @@
       "You avoided calling `top()` on an empty stack."
     ]
   },
-  "reviewFor": "class Solution {\npublic:\n    string resultingString(string s) {\n        int n = s.length();\n        stack<char> st;\n        for(int i=0;i<n;i++)\n        {\n            if(!st.empty())\n            {\n                int x = (abs(st.top()-s[i]));\n                if(x==1 || x==25)\n                {\n                    st.pop();\n                }\n                else\n                {\n                    st.push(s[i]);\n                }\n            }\n            else\n            {\n                st.push(s[i]);\n            }\n        }\n        string ans = \"\";\n        while(!st.empty())\n        {\n            ans=st.top()+ans;\n            st.pop();\n        }\n        return ans;\n    }\n};"
+  "reviewFor": "class Solution {\npublic:\n    string resultingString(string s) {\n        int n = s.length();\n        stack<char> st;\n        for(int i=0;i<n;i++)\n        {\n            if(!st.empty())\n            {\n                int x = (abs(st.top()-s[i]));\n                if(x==1 || x==25)\n                {\n                    st.pop();\n                }\n                else\n                {\n                    st.push(s[i]);\n                }\n            }\n            else\n            {\n                st.push(s[i]);\n            }\n        }\n        string ans = \"\";\n        while(!st.empty())\n        {\n            ans=st.top()+ans;\n            st.pop();\n        }\n        return ans;\n    }\n};",
+  "mySolutions": [
+    {
+      "code": "class Solution {\npublic:\n    string resultingString(string s) {\n        int n = s.length();\n        stack<char> st;\n        for(int i=0;i<n;i++)\n        {\n            if(!st.empty())\n            {\n                int x = (abs(st.top()-s[i]));\n                if(x==1 || x==25)\n                {\n                    st.pop();\n                }\n                else\n                {\n                    st.push(s[i]);\n                }\n            }\n            else\n            {\n                st.push(s[i]);\n            }\n        }\n        string ans = \"\";\n        while(!st.empty())\n        {\n            ans.push_back(st.top());\n            st.pop();\n        }\n        reverse(ans.begin(),ans.end());\n        return ans;\n    }\n};",
+      "lang": "C++",
+      "runtime": "",
+      "memory": "",
+      "runtimePercentile": null,
+      "memoryPercentile": null,
+      "passed": "",
+      "attempts": 1,
+      "hintsUsed": 0,
+      "acceptedAt": "2026-12-05T10:38:06.422Z",
+      "platform": "LeetCode"
+    }
+  ]
 }

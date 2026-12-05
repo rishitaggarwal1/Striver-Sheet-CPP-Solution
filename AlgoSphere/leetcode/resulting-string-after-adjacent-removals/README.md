@@ -1,8 +1,8 @@
 # Resulting String After Adjacent Removals
 
-**LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/resulting-string-after-adjacent-removals/)
+**LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/resulting-string-after-adjacent-removals/) · ✅ Solved in C++
 
-**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+**Contents:** [Problem](#problem) · [Hints](#hints) · [My solution](#my-solution) · [Test cases](#test-cases)
 
 ## Problem
 
@@ -132,6 +132,49 @@ After the loop, read the stack from bottom to top to form the answer.
 The trickiest step is the circular check: 'a' and 'z' differ by 25 and must count as consecutive, while equal letters (difference 0) must not. Handle an empty result (return ""), single-character input, and inputs where nothing cancels. Each character is pushed and popped at most once, giving `O(n)` time and `O(n)` space for the stack.
 
 </details>
+
+## My solution
+
+| Language | Runtime | Memory | Tests passed | Attempts | Hints used | Accepted on |
+| --- | --- | --- | --- | --- | --- | --- |
+| C++ |   |   |   | 1 | 0 of 8 | 2026-12-05 |
+
+```cpp
+class Solution {
+public:
+    string resultingString(string s) {
+        int n = s.length();
+        stack<char> st;
+        for(int i=0;i<n;i++)
+        {
+            if(!st.empty())
+            {
+                int x = (abs(st.top()-s[i]));
+                if(x==1 || x==25)
+                {
+                    st.pop();
+                }
+                else
+                {
+                    st.push(s[i]);
+                }
+            }
+            else
+            {
+                st.push(s[i]);
+            }
+        }
+        string ans = "";
+        while(!st.empty())
+        {
+            ans.push_back(st.top());
+            st.pop();
+        }
+        reverse(ans.begin(),ans.end());
+        return ans;
+    }
+};
+```
 
 ## Test cases
 

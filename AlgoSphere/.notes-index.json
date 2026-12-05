@@ -639,5 +639,18 @@
     "solution": "",
     "mine": null,
     "updatedAt": "2026-12-03T18:24:21.397Z"
+  },
+  "leetcode/resulting-string-after-adjacent-removals": {
+    "title": "Resulting String After Adjacent Removals",
+    "site": "leetcode",
+    "slug": "resulting-string-after-adjacent-removals",
+    "difficulty": "Medium",
+    "pattern": "",
+    "time": "",
+    "space": "",
+    "dir": "leetcode/resulting-string-after-adjacent-removals",
+    "solution": "",
+    "mine": null,
+    "updatedAt": "2026-12-05T10:35:24.861Z"
   }
 }

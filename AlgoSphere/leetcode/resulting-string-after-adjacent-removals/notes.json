@@ -1,0 +1,22 @@
+{
+  "format": 2,
+  "site": "leetcode",
+  "slug": "resulting-string-after-adjacent-removals",
+  "title": "Resulting String After Adjacent Removals",
+  "url": "https://leetcode.com/problems/resulting-string-after-adjacent-removals/",
+  "updatedAt": "2026-12-05T10:35:24.861Z",
+  "problem": {
+    "difficulty": "Medium",
+    "description": "You are given a string s consisting of lowercase English letters.\n\nYou must repeatedly perform the following operation while the string s has at least two consecutive characters:\n\n- Remove the leftmost pair of adjacent characters in the string that are consecutive in the alphabet, in either order (e.g., 'a' and 'b', or 'b' and 'a').\n\n- Shift the remaining characters to the left to fill the gap.\n\nReturn the resulting string after no more operations can be performed.\n\nNote: Consider the alphabet as circular, thus 'a' and 'z' are consecutive.\n\nExample 1:\n\nInput: s = \"abc\"\n\nOutput: \"c\"\n\nExplanation:\n\n- Remove \"ab\" from the string, leaving \"c\" as the remaining string.\n\n- No further operations are possible. Thus, the resulting string after all possible removals is \"c\".\n\nExample 2:\n\nInput: s = \"adcb\"\n\nOutput: \"\"\n\nExplanation:\n\n- Remove \"dc\" from the string, leaving \"ab\" as the remaining string.\n\n- Remove \"ab\" from the string, leaving \"\" as the remaining string.\n\n- No further operations are possible. Thus, the resulting string after all possible removals is \"\".\n\nExample 3:\n\nInput: s = \"zadb\"\n\nOutput: \"db\"\n\nExplanation:\n\n- Remove \"za\" from the string, leaving \"db\" as the remaining string.\n\n- No further operations are possible. Thus, the resulting string after all possible removals is \"db\".\n\nConstraints:\n\n- 1 <= s.length <= 10^5\n\n- s consists only of lowercase English letters."
+  },
+  "hints": [
+    "Keep deleting neighboring letters that sit next to each other in the alphabet, with 'z' and 'a' also counting as neighbors. Always delete the leftmost such pair first, and report what is left when no pair remains.",
+    "Deleting a pair can make two letters that used to be apart become adjacent, as in \"adcb\" where removing \"dc\" brings 'a' and 'b' together. Also, the leftmost pair always ends at the first position where a letter matches the letter just before it in the part of the string that has already settled.",
+    "With `n` up to `10^5`, repeatedly scanning for the leftmost pair and rebuilding the string costs up to `O(n^2)`, which is too slow. You need about `O(n)`, touching each character a constant number of times.",
+    "This is the classic stack-based adjacent-cancellation pattern, like removing adjacent duplicates or matching parentheses. It fits because each removal only involves the newest surviving character and the incoming one, so the most recent survivor is what matters.",
+    "Process the characters left to right while keeping a reduced prefix that has no removable pairs. A new character can only pair with the last kept character, and if it does, removing both is exactly what the leftmost-first rule would do. That removal exposes the previous kept character for future comparisons.",
+    "Keep a stack (or a growable character buffer) holding the surviving characters of the processed prefix, in order. The top is the character that is now directly left of the next incoming letter. Two letters are consecutive when the absolute difference of their alphabet indices is 1 or 25.",
+    "Start with an empty stack.\nFor each character c in s:\n  If the stack is non-empty and the top is consecutive with c (difference 1 or 25), pop the top and discard c.\n  Otherwise push c.\nAfter the loop, read the stack from bottom to top to form the answer.",
+    "The trickiest step is the circular check: 'a' and 'z' differ by 25 and must count as consecutive, while equal letters (difference 0) must not. Handle an empty result (return \"\"), single-character input, and inputs where nothing cancels. Each character is pushed and popped at most once, giving `O(n)` time and `O(n)` space for the stack."
+  ]
+}

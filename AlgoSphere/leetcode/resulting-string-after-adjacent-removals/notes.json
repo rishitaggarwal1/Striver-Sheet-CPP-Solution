@@ -4,7 +4,7 @@
   "slug": "resulting-string-after-adjacent-removals",
   "title": "Resulting String After Adjacent Removals",
   "url": "https://leetcode.com/problems/resulting-string-after-adjacent-removals/",
-  "updatedAt": "2026-12-05T10:35:37.133Z",
+  "updatedAt": "2026-12-05T10:35:48.658Z",
   "problem": {
     "difficulty": "Medium",
     "description": "You are given a string s consisting of lowercase English letters.\n\nYou must repeatedly perform the following operation while the string s has at least two consecutive characters:\n\n- Remove the leftmost pair of adjacent characters in the string that are consecutive in the alphabet, in either order (e.g., 'a' and 'b', or 'b' and 'a').\n\n- Shift the remaining characters to the left to fill the gap.\n\nReturn the resulting string after no more operations can be performed.\n\nNote: Consider the alphabet as circular, thus 'a' and 'z' are consecutive.\n\nExample 1:\n\nInput: s = \"abc\"\n\nOutput: \"c\"\n\nExplanation:\n\n- Remove \"ab\" from the string, leaving \"c\" as the remaining string.\n\n- No further operations are possible. Thus, the resulting string after all possible removals is \"c\".\n\nExample 2:\n\nInput: s = \"adcb\"\n\nOutput: \"\"\n\nExplanation:\n\n- Remove \"dc\" from the string, leaving \"ab\" as the remaining string.\n\n- Remove \"ab\" from the string, leaving \"\" as the remaining string.\n\n- No further operations are possible. Thus, the resulting string after all possible removals is \"\".\n\nExample 3:\n\nInput: s = \"zadb\"\n\nOutput: \"db\"\n\nExplanation:\n\n- Remove \"za\" from the string, leaving \"db\" as the remaining string.\n\n- No further operations are possible. Thus, the resulting string after all possible removals is \"db\".\n\nConstraints:\n\n- 1 <= s.length <= 10^5\n\n- s consists only of lowercase English letters."
@@ -144,5 +144,43 @@
         "note": "Full removal: two independent pairs removed."
       }
     ]
-  }
+  },
+  "review": {
+    "verdict": "too_slow",
+    "summary": "Your stack logic is correct, but rebuilding the answer with `ans = st.top() + ans` creates a new string on every step. That costs quadratic time and allocations, which is what triggers the memory limit.",
+    "yourIdea": "You scan left to right with a stack. If the incoming character is circularly adjacent to the top (difference 1 or 25), you cancel the pair; otherwise you push it. At the end you rebuild the string from the stack.",
+    "gaps": [
+      {
+        "title": "Prepending to a string is not O(1)",
+        "explanation": "Writing `char + ans` builds a brand new string by copying all of `ans` every time. Over up to 10^5 leftover characters, that is about n^2/2 character copies and 10^5 separate heap allocations of growing size, which can blow past the memory or time limit. Building output by prepending is a known trap: append in natural order, or reverse once at the end.",
+        "lines": "25-30"
+      }
+    ],
+    "bugs": [
+      {
+        "lines": "28",
+        "issue": "Each iteration allocates a new temporary string of length |ans|+1 and copies the whole current answer into it.",
+        "fix": "Use `ans.push_back(st.top())` in the loop, then call `reverse(ans.begin(), ans.end())` once after it."
+      },
+      {
+        "lines": "5",
+        "issue": "Not wrong, but the `stack<char>` (a deque underneath) is extra overhead, and it is the reason you had to rebuild the string.",
+        "fix": "Use a `string st` as the stack (`st.back()`, `st.pop_back()`, `st.push_back(c)`) and simply return `st` at the end."
+      }
+    ],
+    "counterexample": null,
+    "complexity": {
+      "time": "O(n^2) because of the prepend loop (the scan itself is O(n))",
+      "space": "O(n) live, but with about n allocations of growing size",
+      "verdict": "For s = \"aaaa...a\" (10^5 characters, nothing cancels), line 28 does about 5*10^9 character copies plus 10^5 allocations, which is far too much. The scan alone is only 10^5 steps."
+    },
+    "nudge": "Your stack loop is fine. Look at how you turn the stack back into a string: what does `st.top() + ans` cost when `ans` already holds 50,000 characters? Could the stack itself already be the answer string?",
+    "correctIdea": "When you process characters left to right, the stack never contains an adjacent removable pair. So the first time the new character pairs with the top, that pair really is the leftmost removable pair, and popping simulates the rule exactly. Use a string as the stack so the final contents are already the answer in order, giving O(n) time and space.",
+    "strengths": [
+      "You correctly saw that leftmost-pair removal is the same as a left-to-right stack cancellation.",
+      "You handled the circular a/z case neatly with `x==25`.",
+      "You avoided calling `top()` on an empty stack."
+    ]
+  },
+  "reviewFor": "class Solution {\npublic:\n    string resultingString(string s) {\n        int n = s.length();\n        stack<char> st;\n        for(int i=0;i<n;i++)\n        {\n            if(!st.empty())\n            {\n                int x = (abs(st.top()-s[i]));\n                if(x==1 || x==25)\n                {\n                    st.pop();\n                }\n                else\n                {\n                    st.push(s[i]);\n                }\n            }\n            else\n            {\n                st.push(s[i]);\n            }\n        }\n        string ans = \"\";\n        while(!st.empty())\n        {\n            ans=st.top()+ans;\n            st.pop();\n        }\n        return ans;\n    }\n};"
 }

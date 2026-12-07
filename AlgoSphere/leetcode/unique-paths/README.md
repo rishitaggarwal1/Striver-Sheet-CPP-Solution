@@ -620,3 +620,7 @@ int main() {
 - To count paths in a grid where moves only go forward, `ways(cell)` is the sum of `ways` over the cells that can step into it; fill the table in an order where those cells come first.
 - When every valid object is an arrangement of a fixed multiset of moves, the count is a binomial coefficient, so check for a formula before building a table.
 - Compute `C(N, k)` incrementally with `res = res × (N - k + i) / i` in 64-bit, using the smaller of `k` and `N - k`; every intermediate is a whole number, so the division is exact.
+
+---
+
+<sub>Notes made with **AlgoSphere**, designed and built by **Rishit Aggarwal** · [LinkedIn](https://www.linkedin.com/in/rishit-aggarwal/) · [GitHub](https://github.com/rishitaggarwal1) · [Medium](https://medium.com/@rishitaggarwal1)</sub>

@@ -12,6 +12,8 @@
  * every intermediate equal to the whole number C(N - k + i, i), so integer
  * division never loses anything, and a 64-bit res absorbs the temporary
  * product before each division.
+ *
+ * Notes made with AlgoSphere by Rishit Aggarwal (https://github.com/rishitaggarwal1)
  */
 
 #include <bits/stdc++.h>

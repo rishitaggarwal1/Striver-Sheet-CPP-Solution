@@ -4,7 +4,7 @@
   "slug": "unique-paths",
   "title": "Unique Paths",
   "url": "https://leetcode.com/problems/unique-paths/",
-  "updatedAt": "2026-11-20T14:58:07.458Z",
+  "updatedAt": "2026-12-07T15:00:44.571Z",
   "problem": {
     "difficulty": "Medium",
     "description": "There is a robot on an m x n grid. The robot is initially located at the top-left corner (i.e., grid[0][0]). The robot tries to move to the bottom-right corner (i.e., grid[m - 1][n - 1]). The robot can only move either down or right at any point in time.\n\nGiven the two integers m and n, return the number of possible unique paths that the robot can take to reach the bottom-right corner.\n\nThe test cases are generated so that the answer will be less than or equal to 2 * 10^9.\n\nExample 1:\n\nInput: m = 3, n = 7\nOutput: 28\n\nExample 2:\n\nInput: m = 3, n = 2\nOutput: 3\nExplanation: From the top-left corner, there are a total of 3 ways to reach the bottom-right corner:\n1. Right -> Down -> Down\n2. Down -> Down -> Right\n3. Down -> Right -> Down\n\nConstraints:\n\n- 1 <= m, n <= 100"
@@ -1995,5 +1995,58 @@
       "When every valid object is an arrangement of a fixed multiset of moves, the count is a binomial coefficient, so check for a formula before building a table.",
       "Compute `C(N, k)` incrementally with `res = res × (N - k + i) / i` in 64-bit, using the smaller of `k` and `N - k`; every intermediate is a whole number, so the division is exact."
     ]
-  }
+  },
+  "review": {
+    "verdict": "wrong_answer",
+    "summary": "Your memoized recursion is the right idea, but you read the answer from the wrong cell, `dp[m-1][n-1]`, which is never written, and `l`/`r` can be used uninitialized on the grid edges.",
+    "yourIdea": "You are using top-down DP where `func(i,j)` counts the paths from cell (i,j) to the bottom-right corner. It adds the paths through the cell below and the cell to the right, and caches the result in `dp[i][j]` so each cell is solved once.",
+    "gaps": [
+      {
+        "title": "Confusing what dp[i][j] means",
+        "explanation": "In your recursion, `dp[i][j]` is the number of paths from (i,j) to the target, not from the start to (i,j). So the cell that holds the answer is the starting cell, `dp[0][0]`, not `dp[m-1][n-1]`. You don't need to store anything special at `dp[m-1][n-1]`. By your own definition its value is 1, because there is exactly one way to get from the target to itself. If you stored 1 there and returned it, you would always output 1. The `dp[m-1][n-1]` answer belongs to the bottom-up version, where `dp[i][j]` means paths from the start to (i,j). Pick one meaning for the state and read the answer from the cell that matches it.",
+        "lines": "10-11, 21-23"
+      },
+      {
+        "title": "Not defining the value of moving off the grid",
+        "explanation": "When a move leaves the grid, that direction contributes 0 paths. Your code skips the call but never says the contribution is 0. A cleaner way to think about it: make an out-of-bounds cell a base case that returns 0, instead of guarding each call.",
+        "lines": "13-17"
+      }
+    ],
+    "bugs": [
+      {
+        "lines": "23",
+        "issue": "`dp[m-1][n-1]` is never assigned, because the base case on line 11 returns before any write. It stays -1.",
+        "fix": "Return the result of `func(0,0,m,n,dp)` directly, or return `dp[0][0]` (which also handles m=n=1 if you return func's value)."
+      },
+      {
+        "lines": "13",
+        "issue": "`l` and `r` are uninitialized. On the last row or last column one of them is never set, so line 18 adds garbage (undefined behavior).",
+        "fix": "Initialize both to zero: `int l = 0, r = 0;`."
+      },
+      {
+        "lines": "3",
+        "issue": "`ans` is declared but never used.",
+        "fix": "Remove it."
+      }
+    ],
+    "counterexample": {
+      "input": "m = 3, n = 2",
+      "expected": "3",
+      "yours": "-1",
+      "why": "The function returns `dp[2][1]`, which the recursion never writes because the base case returns 1 without storing it. The real count, 3, would sit in `dp[0][0]`, but even that is corrupted by uninitialized `l`/`r` on the edges."
+    },
+    "complexity": {
+      "time": "O(m*n)",
+      "space": "O(m*n) for dp plus O(m+n) recursion depth",
+      "verdict": "At most 100*100 = 10^4 states, each O(1), which fits the constraints easily."
+    },
+    "nudge": "Write down in words what `func(i,j)` returns: paths from where to where? Then ask which (i,j) gives 'from the start to the end', and what a step off the grid should add.",
+    "correctIdea": "Paths from (i,j) to the target equal paths from (i+1,j) plus paths from (i,j+1). Out-of-grid cells count 0 and the target counts 1. Memoize per cell and return the value for (0,0). Equivalently, build bottom-up where `dp[i][j]` means paths from the start to (i,j), with the first row and column all 1; then the answer is `dp[m-1][n-1]`. A closed form also exists: C(m+n-2, m-1).",
+    "strengths": [
+      "You chose the correct recurrence: down paths plus right paths.",
+      "Your memoization check and caching (lines 12 and 18) are placed correctly, which gives O(m*n) time.",
+      "You chose the right base case at the target cell."
+    ]
+  },
+  "reviewFor": "class Solution {\npublic:\n    int ans = 0;\n    bool check(int i, int j, int m, int n)\n    {\n        return i<m && j<n;\n    }\n    int func(int i, int j, int m, int n, vector<vector<int>>& dp)\n    {\n        if(i==m-1 && j==n-1)\n            return 1;\n        if(dp[i][j]!=-1)    return dp[i][j];\n        int l,r;\n        if(check(i+1,j,m,n))\n            l=func(i+1,j,m,n,dp);\n        if(check(i,j+1,m,n))\n            r=func(i,j+1,m,n,dp);\n        return dp[i][j]=l+r;\n    }\n    int uniquePaths(int m, int n) {\n        vector<vector<int>> dp(m,vector<int>(n,-1));\n        func(0,0,m,n,dp);\n        return dp[m-1][n-1];\n    }\n};"
 }

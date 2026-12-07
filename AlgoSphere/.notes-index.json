@@ -103,8 +103,11 @@
     "space": "O(n)",
     "dir": "leetcode/minimum-falling-path-sum",
     "solution": "leetcode/minimum-falling-path-sum/minimum-falling-path-sum.cpp",
-    "mine": null,
-    "updatedAt": "2026-12-07T19:17:20.862Z"
+    "mine": {
+      "lang": "C++",
+      "path": "leetcode/minimum-falling-path-sum/my-solution.cpp"
+    },
+    "updatedAt": "2026-12-07T19:29:20.096Z"
   },
   "leetcode/triangle": {
     "title": "Triangle",

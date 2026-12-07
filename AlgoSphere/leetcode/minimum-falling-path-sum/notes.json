@@ -4,7 +4,7 @@
   "slug": "minimum-falling-path-sum",
   "title": "Minimum Falling Path Sum",
   "url": "https://leetcode.com/problems/minimum-falling-path-sum/",
-  "updatedAt": "2026-12-07T19:17:20.862Z",
+  "updatedAt": "2026-12-07T19:29:20.096Z",
   "problem": {
     "difficulty": "Medium",
     "description": "Given an n x n array of integers matrix, return the minimum sum of any falling path through matrix.\n\nA falling path starts at any element in the first row and chooses the element in the next row that is either directly below or diagonally left/right. Specifically, the next element from position (row, col) will be (row + 1, col - 1), (row + 1, col), or (row + 1, col + 1).\n\nExample 1:\n\nInput: matrix = [[2,1,3],[6,5,4],[7,8,9]]\nOutput: 13\nExplanation: There are two falling paths with a minimum sum as shown.\n\nExample 2:\n\nInput: matrix = [[-19,57],[-40,-5]]\nOutput: -59\nExplanation: The falling path with a minimum sum is shown.\n\nConstraints:\n\n- n == matrix.length == matrix[i].length\n\n- 1 <= n <= 100\n\n- -100 <= matrix[i][j] <= 100"
@@ -2305,5 +2305,20 @@
       "You remembered to try every starting column in row 0."
     ]
   },
-  "reviewFor": "class Solution {\npublic:\n    bool check(int i, int j, int m, int n)\n    {\n        return i>=0 && i<m && j>=0 &&j<n;\n    }\n    long long func(int i, int j, vector<vector<int>>& matrix)\n    {\n        int m = matrix.size(), n = matrix[0].size();\n        if(i==m)\n            return 0;\n        long long l = check(i+1,j-1,m,n)?func(i+1,j-1,matrix):INT_MAX;\n        long long mi = check(i+1,j,m,n)?func(i+1,j,matrix):INT_MAX;\n        long long r = check(i+1,j+1,m,n)?func(i+1,j+1,matrix):INT_MAX;\n        return matrix[i][j] + min(l,min(mi,r));\n    }\n    int minFallingPathSum(vector<vector<int>>& matrix) {\n        int n = matrix[0].size();\n        long long ans = LLONG_MAX;\n        for(int i=0;i<n;i++)\n        {\n            long long x = func(0,i,matrix);\n            ans = ans<x?ans:x;\n        }\n        return (int)ans;\n    }\n};"
+  "reviewFor": "class Solution {\npublic:\n    bool check(int i, int j, int m, int n)\n    {\n        return i>=0 && i<m && j>=0 &&j<n;\n    }\n    long long func(int i, int j, vector<vector<int>>& matrix)\n    {\n        int m = matrix.size(), n = matrix[0].size();\n        if(i==m)\n            return 0;\n        long long l = check(i+1,j-1,m,n)?func(i+1,j-1,matrix):INT_MAX;\n        long long mi = check(i+1,j,m,n)?func(i+1,j,matrix):INT_MAX;\n        long long r = check(i+1,j+1,m,n)?func(i+1,j+1,matrix):INT_MAX;\n        return matrix[i][j] + min(l,min(mi,r));\n    }\n    int minFallingPathSum(vector<vector<int>>& matrix) {\n        int n = matrix[0].size();\n        long long ans = LLONG_MAX;\n        for(int i=0;i<n;i++)\n        {\n            long long x = func(0,i,matrix);\n            ans = ans<x?ans:x;\n        }\n        return (int)ans;\n    }\n};",
+  "mySolutions": [
+    {
+      "code": "class Solution {\npublic:\n    bool check(int i, int j, int m, int n)\n    {\n        return i>=0 && i<=m && j>=0 &&j<n;\n    }\n    long long func(int i, int j, vector<vector<int>>& matrix, vector<vector<long long>>& dp)\n    {\n        int m = matrix.size(), n = matrix[0].size();\n        if(i==m)\n            return 0;\n        if(dp[i][j]!=LLONG_MIN)    return dp[i][j];\n        long long l = check(i+1,j-1,m,n)?func(i+1,j-1,matrix,dp):INT_MAX;\n        long long mi = check(i+1,j,m,n)?func(i+1,j,matrix,dp):INT_MAX;\n        long long r = check(i+1,j+1,m,n)?func(i+1,j+1,matrix,dp):INT_MAX;\n        return dp[i][j]=matrix[i][j] + min(l,min(mi,r));\n    }\n    int minFallingPathSum(vector<vector<int>>& matrix) {\n        int m = matrix.size();\n        int n = matrix[0].size();\n        long long ans = LLONG_MAX;\n        vector<vector<long long>> dp(m,vector<long long>(n,LLONG_MIN));\n        for(int i=0;i<n;i++)\n        {\n            long long x = func(0,i,matrix,dp);\n            ans = ans<x?ans:x;\n        }\n        return (int)ans;\n    }\n};",
+      "lang": "C++",
+      "runtime": "",
+      "memory": "",
+      "runtimePercentile": null,
+      "memoryPercentile": null,
+      "passed": "",
+      "attempts": 1,
+      "hintsUsed": 0,
+      "acceptedAt": "2026-12-07T19:29:11.725Z",
+      "platform": "LeetCode"
+    }
+  ]
 }

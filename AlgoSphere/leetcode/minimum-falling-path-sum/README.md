@@ -1,10 +1,10 @@
 # Minimum Falling Path Sum
 
-**LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/minimum-falling-path-sum/) · Pattern: **Grid DP, row by row (free start and end)**
+**LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/minimum-falling-path-sum/) · Pattern: **Grid DP, row by row (free start and end)** · ✅ Solved in C++
 
 > Choose one cell per row of the `n × n` `matrix`, starting anywhere in row 0, where each next cell is directly below or diagonally below-left or below-right of the previous one, and return the smallest possible sum.
 
-**Contents:** [Problem](#problem) · [Hints](#hints) · [Intuition](#intuition) · [Approaches](#approaches) · [Test cases](#test-cases) · [Mistakes and edge cases](#mistakes-and-edge-cases) · [Practice next](#practice-next) · [Takeaways](#takeaways)
+**Contents:** [Problem](#problem) · [Hints](#hints) · [Intuition](#intuition) · [Approaches](#approaches) · [My solution](#my-solution) · [Test cases](#test-cases) · [Mistakes and edge cases](#mistakes-and-edge-cases) · [Practice next](#practice-next) · [Takeaways](#takeaways)
 
 ## Problem
 
@@ -641,6 +641,47 @@ int main() {
 </details>
 
 **Why this is the best:** Every cell can change the answer, so all `n^2` values must be read and `O(n^2)` time cannot be beaten. The `O(n)` arrays could be dropped to `O(1)` by adding the minimum directly into `matrix[row][col]`, at the cost of overwriting the caller's input.
+
+## My solution
+
+| Language | Runtime | Memory | Tests passed | Attempts | Hints used | Accepted on |
+| --- | --- | --- | --- | --- | --- | --- |
+| C++ |   |   |   | 1 | 0 of 8 | 2026-12-07 |
+
+For comparison, the optimal approach (Two rolling rows) runs in `O(n^2)` time and `O(n)` space.
+
+```cpp
+class Solution {
+public:
+    bool check(int i, int j, int m, int n)
+    {
+        return i>=0 && i<=m && j>=0 &&j<n;
+    }
+    long long func(int i, int j, vector<vector<int>>& matrix, vector<vector<long long>>& dp)
+    {
+        int m = matrix.size(), n = matrix[0].size();
+        if(i==m)
+            return 0;
+        if(dp[i][j]!=LLONG_MIN)    return dp[i][j];
+        long long l = check(i+1,j-1,m,n)?func(i+1,j-1,matrix,dp):INT_MAX;
+        long long mi = check(i+1,j,m,n)?func(i+1,j,matrix,dp):INT_MAX;
+        long long r = check(i+1,j+1,m,n)?func(i+1,j+1,matrix,dp):INT_MAX;
+        return dp[i][j]=matrix[i][j] + min(l,min(mi,r));
+    }
+    int minFallingPathSum(vector<vector<int>>& matrix) {
+        int m = matrix.size();
+        int n = matrix[0].size();
+        long long ans = LLONG_MAX;
+        vector<vector<long long>> dp(m,vector<long long>(n,LLONG_MIN));
+        for(int i=0;i<n;i++)
+        {
+            long long x = func(0,i,matrix,dp);
+            ans = ans<x?ans:x;
+        }
+        return (int)ans;
+    }
+};
+```
 
 ## Test cases
 

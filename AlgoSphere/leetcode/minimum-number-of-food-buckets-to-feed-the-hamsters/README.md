@@ -2,6 +2,8 @@
 
 **LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/minimum-number-of-food-buckets-to-feed-the-hamsters/)
 
+**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+
 ## Problem
 
 <details>
@@ -110,6 +112,29 @@ At the end, return count.
 The trickiest part is the left-side case. The jump to `i+3` after a right bucket guarantees you never place a left bucket where one was already needed, and a hamster that reaches the left check was not covered by an earlier right bucket. Edge cases: a single "H" returns -1, "HH" returns -1, an 'H' at either end has only one possible neighbor, and a string with no hamsters returns 0. Time is `O(n)` and extra space is `O(1)`.
 
 </details>
+
+## Test cases
+
+**Normal cases**
+
+| Input | Expected | What it checks |
+| --- | --- | --- |
+| hamsters = "H.H" | 1 | One bucket shared by two hamsters. |
+| hamsters = ".H.H.H." | 2 | Greedy right placement shares a bucket. |
+| hamsters = "H.HH." | 2 | Adjacent hamsters each need separate sides. |
+| hamsters = "..H..H.." | 2 | Hamsters too far apart to share. |
+| hamsters = ".HH.H.H." | 3 | Mix of left placement and shared buckets. |
+
+**Edge cases**
+
+| Case | Input | Expected | Why it matters |
+| --- | --- | --- | --- |
+| Single hamster | hamsters = "H" | -1 | No empty neighbor. |
+| Single empty | hamsters = "." | 0 | No hamsters to feed. |
+| All hamsters | hamsters = "HH" | -1 | Impossible. |
+| No hamsters | hamsters = "....." | 0 | Zero buckets. |
+| Hamster at end | hamsters = ".H" | 1 | Must use left bucket. |
+| Boundary blocked | hamsters = "HHH." | -1 | First hamster has no empty neighbor. |
 
 ---
 

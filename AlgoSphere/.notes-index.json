@@ -671,5 +671,18 @@
       "path": "leetcode/minimum-number-of-food-buckets-to-feed-the-hamsters/my-solution.cpp"
     },
     "updatedAt": "2026-12-07T07:44:45.043Z"
+  },
+  "leetcode/longest-palindromic-substring": {
+    "title": "Longest Palindromic Substring",
+    "site": "leetcode",
+    "slug": "longest-palindromic-substring",
+    "difficulty": "Medium",
+    "pattern": "",
+    "time": "",
+    "space": "",
+    "dir": "leetcode/longest-palindromic-substring",
+    "solution": "",
+    "mine": null,
+    "updatedAt": "2026-12-07T07:45:08.975Z"
   }
 }

@@ -2,7 +2,7 @@
 
 Problem-by-problem notes. Each folder walks through one problem: progressive hints, the intuition behind it, every approach from brute force to optimal with a complexity breakdown and a step-by-step dry run, a commented C++ solution, and test cases.
 
-**46 problems** · 25 solved · Easy 5 · Medium 30 · Hard 11 · 24 patterns
+**47 problems** · 25 solved · Easy 5 · Medium 31 · Hard 11 · 24 patterns
 
 **How to use these notes:** try the problem first, then open the hints one at a time. Read the intuition and the approaches only after you've made an attempt.
 
@@ -25,35 +25,36 @@ Problem-by-problem notes. Each folder walks through one problem: progressive hin
 | 15 | [House Robber](leetcode/house-robber/) | LeetCode | Medium | 1D DP on prefixes (pick / skip) | `O(n)` time, `O(1)` space | [C++](leetcode/house-robber/house-robber.cpp) |   |
 | 16 | [House Robber II](leetcode/house-robber-ii/) | LeetCode | Medium | 1D take/skip DP, run twice to break the circle | `O(n)` time, `O(1)` space | [C++](leetcode/house-robber-ii/house-robber-ii.cpp) |   |
 | 17 | [K-th of Two Sorted Arrays](gfg/k-th-element-of-two-sorted-array1317/) | GeeksforGeeks | Medium |   |   |   |   |
-| 18 | [M-Coloring Problem](gfg/m-coloring-problem-1587115620/) | GeeksforGeeks | Medium | Backtracking (constraint satisfaction) | `O(m^V · V) worst case, heavily pruned in practice` time, `O(V)` space | [C++](gfg/m-coloring-problem-1587115620/m-coloring-problem-1587115620.cpp) | ✅ [C++](gfg/m-coloring-problem-1587115620/my-solution.cpp) |
-| 19 | [Max Circular Subarray Sum](gfg/max-circular-subarray-sum-1587115620/) | GeeksforGeeks | Hard |   |   |   |   |
-| 20 | [Maximize Consecutive Elements in an Array After Modification](leetcode/maximize-consecutive-elements-in-an-array-after-modification/) | LeetCode | Hard | Sorting + Dynamic Programming | `O(n log n)` time, `O(n)` space | [C++](leetcode/maximize-consecutive-elements-in-an-array-after-modification/maximize-consecutive-elements-in-an-array-after-modification.cpp) |   |
-| 21 | [Maximum Subarray With Equal Products](leetcode/maximum-subarray-with-equal-products/) | LeetCode | Easy | Prime-exponent reasoning + sliding window | `O(n)` time, `O(1)` space | [C++](leetcode/maximum-subarray-with-equal-products/maximum-subarray-with-equal-products.cpp) | ✅ [C++](leetcode/maximum-subarray-with-equal-products/my-solution.cpp) |
-| 22 | [Median of Two Sorted Arrays](leetcode/median-of-two-sorted-arrays/) | LeetCode | Hard |   |   |   |   |
-| 23 | [Minimum Falling Path Sum](leetcode/minimum-falling-path-sum/) | LeetCode | Medium | Grid DP, row by row (free start and end) | `O(n^2)` time, `O(n)` space | [C++](leetcode/minimum-falling-path-sum/minimum-falling-path-sum.cpp) |   |
-| 24 | [Minimum Number of Food Buckets to Feed the Hamsters](leetcode/minimum-number-of-food-buckets-to-feed-the-hamsters/) | LeetCode | Medium |   |   |   | ✅ [C++](leetcode/minimum-number-of-food-buckets-to-feed-the-hamsters/my-solution.cpp) |
-| 25 | [N-Queens](leetcode/n-queens/) | LeetCode | Hard | Backtracking with constant-time conflict sets | `O(n!) roughly` time, `O(n) besides output` space | [C++](leetcode/n-queens/n-queens.cpp) | ✅ [C++](leetcode/n-queens/my-solution.cpp) |
-| 26 | [Network Delay Time](leetcode/network-delay-time/) | LeetCode | Medium | Single-source shortest paths (Dijkstra) | `O(E log E), i.e. O(E log n)` time, `O(n + E)` space | [C++](leetcode/network-delay-time/network-delay-time.cpp) | ✅ [C++](leetcode/network-delay-time/my-solution.cpp) |
-| 27 | [Palindrome Partitioning](leetcode/palindrome-partitioning/) | LeetCode | Medium | Backtracking with precomputed palindrome DP table | `O(n · 2^n)` time, `O(n^2) besides output` space | [C++](leetcode/palindrome-partitioning/palindrome-partitioning.cpp) | ✅ [C++](leetcode/palindrome-partitioning/my-solution.cpp) |
-| 28 | [Partition Equal Subset Sum](leetcode/partition-equal-subset-sum/) | LeetCode | Medium |   |   |   |   |
-| 29 | [Partition Into 2 Subsets with Min Sum Diff](gfg/minimum-sum-partition3317/) | GeeksforGeeks | Hard |   |   |   | ✅ [C++](gfg/minimum-sum-partition3317/my-solution.cpp) |
-| 30 | [Permutation Sequence](leetcode/permutation-sequence/) | LeetCode | Hard | Factorial number system (block skipping) | `O(n^2)` time, `O(n)` space | [C++](leetcode/permutation-sequence/permutation-sequence.cpp) | ✅ [C++](leetcode/permutation-sequence/my-solution.cpp) |
-| 31 | [Product of the Last K Numbers](leetcode/product-of-the-last-k-numbers/) | LeetCode | Medium | Prefix products reset at zero | `O(1) per add and getProduct (amortised for append)` time, `O(n)` space | [C++](leetcode/product-of-the-last-k-numbers/product-of-the-last-k-numbers.cpp) | ✅ [C++](leetcode/product-of-the-last-k-numbers/my-solution.cpp) |
-| 32 | [Rat in Maze](gfg/rat-in-a-maze-problem/) | GeeksforGeeks | Medium |   |   |   | ✅ [C++](gfg/rat-in-a-maze-problem/my-solution.cpp) |
-| 33 | [Resulting String After Adjacent Removals](leetcode/resulting-string-after-adjacent-removals/) | LeetCode | Medium |   |   |   | ✅ [C++](leetcode/resulting-string-after-adjacent-removals/my-solution.cpp) |
-| 34 | [Rotate Array](leetcode/rotate-array/) | LeetCode | Medium | Array reversal (three reverses) | `O(n)` time, `O(1)` space |   | ✅ [C++](leetcode/rotate-array/my-solution.cpp) |
-| 35 | [Smallest String With Swaps](leetcode/smallest-string-with-swaps/) | LeetCode | Medium |   |   |   | ✅ [C++](leetcode/smallest-string-with-swaps/my-solution.cpp) |
-| 36 | [Smallest Unique Subarray](leetcode/smallest-unique-subarray/) | LeetCode | Hard | Binary search on answer + rolling hash | `O(n log n)` time, `O(n)` space | [C++](leetcode/smallest-unique-subarray/smallest-unique-subarray.cpp) | ✅ [C++](leetcode/smallest-unique-subarray/my-solution.cpp) |
-| 37 | [Sort Items by Groups Respecting Dependencies](leetcode/sort-items-by-groups-respecting-dependencies/) | LeetCode | Hard |   |   |   |   |
-| 38 | [Stone Removal Game](leetcode/stone-removal-game/) | LeetCode | Easy | Deterministic game simulation | `O(1)` time, `O(1)` space |   | ✅ [C++](leetcode/stone-removal-game/my-solution.cpp) |
-| 39 | [Subset Sum Problem](gfg/subset-sum-problem-1611555638/) | GeeksforGeeks | Medium |   |   |   |   |
-| 40 | [Sudoku Solver](leetcode/sudoku-solver/) | LeetCode | Hard | Backtracking with constraint bitmasks | `Exponential worst case, but each node costs O(m) and in practice only a few hundred nodes are explored` time, `O(m) recursion plus 27 integers` space | [C++](leetcode/sudoku-solver/sudoku-solver.cpp) | ✅ [C++](leetcode/sudoku-solver/my-solution.cpp) |
-| 41 | [Triangle](leetcode/triangle/) | LeetCode | Medium | 2D grid DP on a triangle, filled bottom-up | `O(n^2)` time, `O(n)` space | [C++](leetcode/triangle/triangle.cpp) |   |
-| 42 | [Ugly Number III](leetcode/ugly-number-iii/) | LeetCode | Medium |   |   |   | ✅ [C++](leetcode/ugly-number-iii/my-solution.cpp) |
-| 43 | [Unique Paths](leetcode/unique-paths/) | LeetCode | Medium | Grid DP for counting paths, which collapses to a binomial coefficient | `O(min(m, n))` time, `O(1)` space | [C++](leetcode/unique-paths/unique-paths.cpp) |   |
-| 44 | [Unique Paths II](leetcode/unique-paths-ii/) | LeetCode | Medium | 2D grid DP (counting paths) | `O(m·n)` time, `O(n)` space | [C++](leetcode/unique-paths-ii/unique-paths-ii.cpp) |   |
-| 45 | [Word Search](leetcode/word-search/) | LeetCode | Medium |   |   |   | ✅ [C++](leetcode/word-search/my-solution.cpp) |
-| 46 | [Zigzag Conversion](leetcode/zigzag-conversion/) | LeetCode | Medium | Simulation, then periodic index arithmetic | `O(n)` time, `O(1) besides the output` space | [C++](leetcode/zigzag-conversion/zigzag-conversion.cpp) |   |
+| 18 | [Longest Palindromic Substring](leetcode/longest-palindromic-substring/) | LeetCode | Medium |   |   |   |   |
+| 19 | [M-Coloring Problem](gfg/m-coloring-problem-1587115620/) | GeeksforGeeks | Medium | Backtracking (constraint satisfaction) | `O(m^V · V) worst case, heavily pruned in practice` time, `O(V)` space | [C++](gfg/m-coloring-problem-1587115620/m-coloring-problem-1587115620.cpp) | ✅ [C++](gfg/m-coloring-problem-1587115620/my-solution.cpp) |
+| 20 | [Max Circular Subarray Sum](gfg/max-circular-subarray-sum-1587115620/) | GeeksforGeeks | Hard |   |   |   |   |
+| 21 | [Maximize Consecutive Elements in an Array After Modification](leetcode/maximize-consecutive-elements-in-an-array-after-modification/) | LeetCode | Hard | Sorting + Dynamic Programming | `O(n log n)` time, `O(n)` space | [C++](leetcode/maximize-consecutive-elements-in-an-array-after-modification/maximize-consecutive-elements-in-an-array-after-modification.cpp) |   |
+| 22 | [Maximum Subarray With Equal Products](leetcode/maximum-subarray-with-equal-products/) | LeetCode | Easy | Prime-exponent reasoning + sliding window | `O(n)` time, `O(1)` space | [C++](leetcode/maximum-subarray-with-equal-products/maximum-subarray-with-equal-products.cpp) | ✅ [C++](leetcode/maximum-subarray-with-equal-products/my-solution.cpp) |
+| 23 | [Median of Two Sorted Arrays](leetcode/median-of-two-sorted-arrays/) | LeetCode | Hard |   |   |   |   |
+| 24 | [Minimum Falling Path Sum](leetcode/minimum-falling-path-sum/) | LeetCode | Medium | Grid DP, row by row (free start and end) | `O(n^2)` time, `O(n)` space | [C++](leetcode/minimum-falling-path-sum/minimum-falling-path-sum.cpp) |   |
+| 25 | [Minimum Number of Food Buckets to Feed the Hamsters](leetcode/minimum-number-of-food-buckets-to-feed-the-hamsters/) | LeetCode | Medium |   |   |   | ✅ [C++](leetcode/minimum-number-of-food-buckets-to-feed-the-hamsters/my-solution.cpp) |
+| 26 | [N-Queens](leetcode/n-queens/) | LeetCode | Hard | Backtracking with constant-time conflict sets | `O(n!) roughly` time, `O(n) besides output` space | [C++](leetcode/n-queens/n-queens.cpp) | ✅ [C++](leetcode/n-queens/my-solution.cpp) |
+| 27 | [Network Delay Time](leetcode/network-delay-time/) | LeetCode | Medium | Single-source shortest paths (Dijkstra) | `O(E log E), i.e. O(E log n)` time, `O(n + E)` space | [C++](leetcode/network-delay-time/network-delay-time.cpp) | ✅ [C++](leetcode/network-delay-time/my-solution.cpp) |
+| 28 | [Palindrome Partitioning](leetcode/palindrome-partitioning/) | LeetCode | Medium | Backtracking with precomputed palindrome DP table | `O(n · 2^n)` time, `O(n^2) besides output` space | [C++](leetcode/palindrome-partitioning/palindrome-partitioning.cpp) | ✅ [C++](leetcode/palindrome-partitioning/my-solution.cpp) |
+| 29 | [Partition Equal Subset Sum](leetcode/partition-equal-subset-sum/) | LeetCode | Medium |   |   |   |   |
+| 30 | [Partition Into 2 Subsets with Min Sum Diff](gfg/minimum-sum-partition3317/) | GeeksforGeeks | Hard |   |   |   | ✅ [C++](gfg/minimum-sum-partition3317/my-solution.cpp) |
+| 31 | [Permutation Sequence](leetcode/permutation-sequence/) | LeetCode | Hard | Factorial number system (block skipping) | `O(n^2)` time, `O(n)` space | [C++](leetcode/permutation-sequence/permutation-sequence.cpp) | ✅ [C++](leetcode/permutation-sequence/my-solution.cpp) |
+| 32 | [Product of the Last K Numbers](leetcode/product-of-the-last-k-numbers/) | LeetCode | Medium | Prefix products reset at zero | `O(1) per add and getProduct (amortised for append)` time, `O(n)` space | [C++](leetcode/product-of-the-last-k-numbers/product-of-the-last-k-numbers.cpp) | ✅ [C++](leetcode/product-of-the-last-k-numbers/my-solution.cpp) |
+| 33 | [Rat in Maze](gfg/rat-in-a-maze-problem/) | GeeksforGeeks | Medium |   |   |   | ✅ [C++](gfg/rat-in-a-maze-problem/my-solution.cpp) |
+| 34 | [Resulting String After Adjacent Removals](leetcode/resulting-string-after-adjacent-removals/) | LeetCode | Medium |   |   |   | ✅ [C++](leetcode/resulting-string-after-adjacent-removals/my-solution.cpp) |
+| 35 | [Rotate Array](leetcode/rotate-array/) | LeetCode | Medium | Array reversal (three reverses) | `O(n)` time, `O(1)` space |   | ✅ [C++](leetcode/rotate-array/my-solution.cpp) |
+| 36 | [Smallest String With Swaps](leetcode/smallest-string-with-swaps/) | LeetCode | Medium |   |   |   | ✅ [C++](leetcode/smallest-string-with-swaps/my-solution.cpp) |
+| 37 | [Smallest Unique Subarray](leetcode/smallest-unique-subarray/) | LeetCode | Hard | Binary search on answer + rolling hash | `O(n log n)` time, `O(n)` space | [C++](leetcode/smallest-unique-subarray/smallest-unique-subarray.cpp) | ✅ [C++](leetcode/smallest-unique-subarray/my-solution.cpp) |
+| 38 | [Sort Items by Groups Respecting Dependencies](leetcode/sort-items-by-groups-respecting-dependencies/) | LeetCode | Hard |   |   |   |   |
+| 39 | [Stone Removal Game](leetcode/stone-removal-game/) | LeetCode | Easy | Deterministic game simulation | `O(1)` time, `O(1)` space |   | ✅ [C++](leetcode/stone-removal-game/my-solution.cpp) |
+| 40 | [Subset Sum Problem](gfg/subset-sum-problem-1611555638/) | GeeksforGeeks | Medium |   |   |   |   |
+| 41 | [Sudoku Solver](leetcode/sudoku-solver/) | LeetCode | Hard | Backtracking with constraint bitmasks | `Exponential worst case, but each node costs O(m) and in practice only a few hundred nodes are explored` time, `O(m) recursion plus 27 integers` space | [C++](leetcode/sudoku-solver/sudoku-solver.cpp) | ✅ [C++](leetcode/sudoku-solver/my-solution.cpp) |
+| 42 | [Triangle](leetcode/triangle/) | LeetCode | Medium | 2D grid DP on a triangle, filled bottom-up | `O(n^2)` time, `O(n)` space | [C++](leetcode/triangle/triangle.cpp) |   |
+| 43 | [Ugly Number III](leetcode/ugly-number-iii/) | LeetCode | Medium |   |   |   | ✅ [C++](leetcode/ugly-number-iii/my-solution.cpp) |
+| 44 | [Unique Paths](leetcode/unique-paths/) | LeetCode | Medium | Grid DP for counting paths, which collapses to a binomial coefficient | `O(min(m, n))` time, `O(1)` space | [C++](leetcode/unique-paths/unique-paths.cpp) |   |
+| 45 | [Unique Paths II](leetcode/unique-paths-ii/) | LeetCode | Medium | 2D grid DP (counting paths) | `O(m·n)` time, `O(n)` space | [C++](leetcode/unique-paths-ii/unique-paths-ii.cpp) |   |
+| 46 | [Word Search](leetcode/word-search/) | LeetCode | Medium |   |   |   | ✅ [C++](leetcode/word-search/my-solution.cpp) |
+| 47 | [Zigzag Conversion](leetcode/zigzag-conversion/) | LeetCode | Medium | Simulation, then periodic index arithmetic | `O(n)` time, `O(1) besides the output` space | [C++](leetcode/zigzag-conversion/zigzag-conversion.cpp) |   |
 
 ---
 

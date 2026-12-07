@@ -4,7 +4,7 @@
   "slug": "minimum-number-of-food-buckets-to-feed-the-hamsters",
   "title": "Minimum Number of Food Buckets to Feed the Hamsters",
   "url": "https://leetcode.com/problems/minimum-number-of-food-buckets-to-feed-the-hamsters/",
-  "updatedAt": "2026-12-07T07:28:35.329Z",
+  "updatedAt": "2026-12-07T07:28:45.416Z",
   "problem": {
     "difficulty": "Medium",
     "description": "You are given a 0-indexed string hamsters where hamsters[i] is either:\n\n- 'H' indicating that there is a hamster at index i, or\n\n- '.' indicating that index i is empty.\n\nYou will add some number of food buckets at the empty indices in order to feed the hamsters. A hamster can be fed if there is at least one food bucket to its left or to its right. More formally, a hamster at index i can be fed if you place a food bucket at index i - 1 and/or at index i + 1.\n\nReturn the minimum number of food buckets you should place at empty indices to feed all the hamsters or -1 if it is impossible to feed all of them.\n\nExample 1:\n\nInput: hamsters = \"H..H\"\nOutput: 2\nExplanation: We place two food buckets at indices 1 and 2.\nIt can be shown that if we place only one food bucket, one of the hamsters will not be fed.\n\nExample 2:\n\nInput: hamsters = \".H.H.\"\nOutput: 1\nExplanation: We place one food bucket at index 2.\n\nExample 3:\n\nInput: hamsters = \".HHH.\"\nOutput: -1\nExplanation: If we place a food bucket at every empty index as shown, the hamster at index 2 will not be able to eat.\n\nConstraints:\n\n- 1 <= hamsters.length <= 10^5\n\n- hamsters[i] is either'H' or '.'."
@@ -134,5 +134,26 @@
         "note": "Boundary blocked: first hamster has no empty neighbor."
       }
     ]
-  }
+  },
+  "review": {
+    "verdict": "correct",
+    "summary": "Your greedy is correct and already runs in linear time, so there is no faster algorithm to find; it can only be simplified.",
+    "yourIdea": "You scan left to right. For each hamster that is not already fed by a neighbouring bucket (marked '1'), you put a bucket on its right if that cell is empty, because a right bucket can also feed the next hamster. Otherwise you put it on the left. Before that, you return -1 for any hamster that has no empty neighbour at all.",
+    "gaps": [],
+    "bugs": [],
+    "counterexample": null,
+    "complexity": {
+      "time": "O(n)",
+      "space": "O(n) for the by-value copy of the string, O(1) extra otherwise",
+      "verdict": "About 10^5 iterations with constant work each, which is optimal, since every character has to be looked at at least once."
+    },
+    "nudge": "There is no asymptotic improvement left, so 'optimize' here means simplifying. Can you replace lines 12-15 with a single check: if the right side is not empty and the left side is not empty, return -1? You could also stop relying on line 14 reading `hamsters[n]` when `i == n-1`. That read is legal because `std::string` guarantees a '\\0' there, but it is fragile, and the guards that keep line 14 from reading `hamsters[-1]` when `i == 0` are easy to break.",
+    "correctIdea": "Scan left to right. When you reach a hamster that is not already fed by a bucket on its left, place the bucket on its right if that cell is empty, since it might also feed the hamster two cells ahead. Fall back to the left if the right is not available. If neither side is empty, return -1. An equivalent counting trick: whenever you see the pattern `H.H`, one bucket covers both hamsters, so skip ahead by 3.",
+    "strengths": [
+      "You picked the right greedy choice (prefer the right side), which is what makes the answer minimal",
+      "Marking placed buckets in place with '1' cleanly avoids double-feeding the same hamster",
+      "The boundary and impossibility cases are handled correctly, including n == 1"
+    ]
+  },
+  "reviewFor": "class Solution {\npublic:\n    int minimumBuckets(string hamsters) {\n        int n = hamsters.length();\n        int ans = 0;\n        if(n==1 && hamsters[0]=='H')    return -1;\n        if(n==1 && hamsters[0]=='.')    return 0;\n        for(int i=0;i<n;i++)\n        {\n            if(hamsters[i]=='H')\n            {\n                if((i==0 && hamsters[i+1]=='H') || (i==n-1 && hamsters[i-1]=='H'))\n                    return -1;\n                else if(hamsters[i+1]=='H' && hamsters[i-1]=='H')\n                    return -1;\n                if((i!=n-1 && hamsters[i+1]=='1') || (i!=0 && hamsters[i-1]=='1'))\n                    continue;\n                if(i!=n-1 && hamsters[i+1]=='.')\n                {\n                    hamsters[i+1]='1';\n                    ans++;\n                }\n                else if(i!=0 && hamsters[i-1]=='.')\n                {\n                    hamsters[i-1]='1';\n                    ans++;\n                }\n            }\n\n        }\n        \n        return ans;\n    }\n};"
 }

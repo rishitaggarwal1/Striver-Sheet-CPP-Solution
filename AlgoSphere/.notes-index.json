@@ -666,7 +666,10 @@
     "space": "",
     "dir": "leetcode/minimum-number-of-food-buckets-to-feed-the-hamsters",
     "solution": "",
-    "mine": null,
-    "updatedAt": "2026-12-07T07:28:45.416Z"
+    "mine": {
+      "lang": "C++",
+      "path": "leetcode/minimum-number-of-food-buckets-to-feed-the-hamsters/my-solution.cpp"
+    },
+    "updatedAt": "2026-12-07T07:44:45.043Z"
   }
 }

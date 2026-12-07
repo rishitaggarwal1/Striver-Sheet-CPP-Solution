@@ -4,7 +4,7 @@
   "slug": "minimum-number-of-food-buckets-to-feed-the-hamsters",
   "title": "Minimum Number of Food Buckets to Feed the Hamsters",
   "url": "https://leetcode.com/problems/minimum-number-of-food-buckets-to-feed-the-hamsters/",
-  "updatedAt": "2026-12-07T07:28:45.416Z",
+  "updatedAt": "2026-12-07T07:44:45.043Z",
   "problem": {
     "difficulty": "Medium",
     "description": "You are given a 0-indexed string hamsters where hamsters[i] is either:\n\n- 'H' indicating that there is a hamster at index i, or\n\n- '.' indicating that index i is empty.\n\nYou will add some number of food buckets at the empty indices in order to feed the hamsters. A hamster can be fed if there is at least one food bucket to its left or to its right. More formally, a hamster at index i can be fed if you place a food bucket at index i - 1 and/or at index i + 1.\n\nReturn the minimum number of food buckets you should place at empty indices to feed all the hamsters or -1 if it is impossible to feed all of them.\n\nExample 1:\n\nInput: hamsters = \"H..H\"\nOutput: 2\nExplanation: We place two food buckets at indices 1 and 2.\nIt can be shown that if we place only one food bucket, one of the hamsters will not be fed.\n\nExample 2:\n\nInput: hamsters = \".H.H.\"\nOutput: 1\nExplanation: We place one food bucket at index 2.\n\nExample 3:\n\nInput: hamsters = \".HHH.\"\nOutput: -1\nExplanation: If we place a food bucket at every empty index as shown, the hamster at index 2 will not be able to eat.\n\nConstraints:\n\n- 1 <= hamsters.length <= 10^5\n\n- hamsters[i] is either'H' or '.'."
@@ -155,5 +155,20 @@
       "The boundary and impossibility cases are handled correctly, including n == 1"
     ]
   },
-  "reviewFor": "class Solution {\npublic:\n    int minimumBuckets(string hamsters) {\n        int n = hamsters.length();\n        int ans = 0;\n        if(n==1 && hamsters[0]=='H')    return -1;\n        if(n==1 && hamsters[0]=='.')    return 0;\n        for(int i=0;i<n;i++)\n        {\n            if(hamsters[i]=='H')\n            {\n                if((i==0 && hamsters[i+1]=='H') || (i==n-1 && hamsters[i-1]=='H'))\n                    return -1;\n                else if(hamsters[i+1]=='H' && hamsters[i-1]=='H')\n                    return -1;\n                if((i!=n-1 && hamsters[i+1]=='1') || (i!=0 && hamsters[i-1]=='1'))\n                    continue;\n                if(i!=n-1 && hamsters[i+1]=='.')\n                {\n                    hamsters[i+1]='1';\n                    ans++;\n                }\n                else if(i!=0 && hamsters[i-1]=='.')\n                {\n                    hamsters[i-1]='1';\n                    ans++;\n                }\n            }\n\n        }\n        \n        return ans;\n    }\n};"
+  "reviewFor": "class Solution {\npublic:\n    int minimumBuckets(string hamsters) {\n        int n = hamsters.length();\n        int ans = 0;\n        if(n==1 && hamsters[0]=='H')    return -1;\n        if(n==1 && hamsters[0]=='.')    return 0;\n        for(int i=0;i<n;i++)\n        {\n            if(hamsters[i]=='H')\n            {\n                if((i==0 && hamsters[i+1]=='H') || (i==n-1 && hamsters[i-1]=='H'))\n                    return -1;\n                else if(hamsters[i+1]=='H' && hamsters[i-1]=='H')\n                    return -1;\n                if((i!=n-1 && hamsters[i+1]=='1') || (i!=0 && hamsters[i-1]=='1'))\n                    continue;\n                if(i!=n-1 && hamsters[i+1]=='.')\n                {\n                    hamsters[i+1]='1';\n                    ans++;\n                }\n                else if(i!=0 && hamsters[i-1]=='.')\n                {\n                    hamsters[i-1]='1';\n                    ans++;\n                }\n            }\n\n        }\n        \n        return ans;\n    }\n};",
+  "mySolutions": [
+    {
+      "code": "class Solution {\npublic:\n    int minimumBuckets(string hamsters) {\n        int n = hamsters.length();\n        int ans = 0;\n        if(n==1 && hamsters[0]=='H')    return -1;\n        if(n==1 && hamsters[0]=='.')    return 0;\n        for(int i=0;i<n;i++)\n        {\n            if(hamsters[i]=='H')\n            {\n                if((i==0 && hamsters[i+1]=='H') || (i==n-1 && hamsters[i-1]=='H'))\n                    return -1;\n                else if(hamsters[i+1]=='H' && hamsters[i-1]=='H')\n                    return -1;\n                if((i!=n-1 && hamsters[i+1]=='1') || (i!=0 && hamsters[i-1]=='1'))\n                    continue;\n                if(i!=n-1 && hamsters[i+1]=='.')\n                {\n                    hamsters[i+1]='1';\n                    ans++;\n                }\n                else if(i!=0 && hamsters[i-1]=='.')\n                {\n                    hamsters[i-1]='1';\n                    ans++;\n                }\n            }\n\n        }\n        \n        return ans;\n    }\n};",
+      "lang": "C++",
+      "runtime": "",
+      "memory": "",
+      "runtimePercentile": null,
+      "memoryPercentile": null,
+      "passed": "",
+      "attempts": 1,
+      "hintsUsed": 0,
+      "acceptedAt": "2026-12-07T07:44:42.941Z",
+      "platform": "LeetCode"
+    }
+  ]
 }

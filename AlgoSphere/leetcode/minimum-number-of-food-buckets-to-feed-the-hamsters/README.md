@@ -1,8 +1,8 @@
 # Minimum Number of Food Buckets to Feed the Hamsters
 
-**LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/minimum-number-of-food-buckets-to-feed-the-hamsters/)
+**LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/minimum-number-of-food-buckets-to-feed-the-hamsters/) · ✅ Solved in C++
 
-**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+**Contents:** [Problem](#problem) · [Hints](#hints) · [My solution](#my-solution) · [Test cases](#test-cases)
 
 ## Problem
 
@@ -112,6 +112,49 @@ At the end, return count.
 The trickiest part is the left-side case. The jump to `i+3` after a right bucket guarantees you never place a left bucket where one was already needed, and a hamster that reaches the left check was not covered by an earlier right bucket. Edge cases: a single "H" returns -1, "HH" returns -1, an 'H' at either end has only one possible neighbor, and a string with no hamsters returns 0. Time is `O(n)` and extra space is `O(1)`.
 
 </details>
+
+## My solution
+
+| Language | Runtime | Memory | Tests passed | Attempts | Hints used | Accepted on |
+| --- | --- | --- | --- | --- | --- | --- |
+| C++ |   |   |   | 1 | 0 of 8 | 2026-12-07 |
+
+```cpp
+class Solution {
+public:
+    int minimumBuckets(string hamsters) {
+        int n = hamsters.length();
+        int ans = 0;
+        if(n==1 && hamsters[0]=='H')    return -1;
+        if(n==1 && hamsters[0]=='.')    return 0;
+        for(int i=0;i<n;i++)
+        {
+            if(hamsters[i]=='H')
+            {
+                if((i==0 && hamsters[i+1]=='H') || (i==n-1 && hamsters[i-1]=='H'))
+                    return -1;
+                else if(hamsters[i+1]=='H' && hamsters[i-1]=='H')
+                    return -1;
+                if((i!=n-1 && hamsters[i+1]=='1') || (i!=0 && hamsters[i-1]=='1'))
+                    continue;
+                if(i!=n-1 && hamsters[i+1]=='.')
+                {
+                    hamsters[i+1]='1';
+                    ans++;
+                }
+                else if(i!=0 && hamsters[i-1]=='.')
+                {
+                    hamsters[i-1]='1';
+                    ans++;
+                }
+            }
+
+        }
+        
+        return ans;
+    }
+};
+```
 
 ## Test cases
 

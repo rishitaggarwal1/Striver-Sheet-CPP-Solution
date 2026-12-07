@@ -2,6 +2,8 @@
 
 **LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/longest-palindromic-substring/)
 
+**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+
 ## Problem
 
 <details>
@@ -95,6 +97,29 @@ Return the substring for the best start and length.
 The trickiest step is the off-by-one after expansion: the loop overshoots by one on each side, so the real bounds are `l+1` and `r-1`. Do not forget the even-length centers, or inputs like "cbbd" will fail. A single-character string, or one with no repeated neighbors, returns a length-1 answer, and an all-identical string returns the whole string. Time is `O(n^2)` and extra space is `O(1)`. Manacher's algorithm reaches `O(n)` but is not needed here.
 
 </details>
+
+## Test cases
+
+**Normal cases**
+
+| Input | Expected | What it checks |
+| --- | --- | --- |
+| s = "forgeeksskeegfor" | "geeksskeeg" | Even-length palindrome in the middle. |
+| s = "abacdfgdcaba" | "aba" | Reversed substring trap; true palindrome is short. |
+| s = "racecarxyz" | "racecar" | Odd palindrome at start. |
+| s = "abcbaxyzzyxq" | "xyzzyx" | Longer even palindrome beats shorter odd one. |
+| s = "a1b2b1c" | "1b2b1" | Mixed digits and letters. |
+
+**Edge cases**
+
+| Case | Input | Expected | Why it matters |
+| --- | --- | --- | --- |
+| Single char | s = "z" | "z" | Minimum length. |
+| All equal | s = "aaaa" | "aaaa" | Whole string. |
+| Two distinct chars | s = "ab" | "a" | First char returned. |
+| Digits only | s = "12321" | "12321" | Whole string palindrome. |
+| No repeats | s = "abcdef" | "a" | Any single char, first typically. |
+| Case sensitivity | s = "Aba" | "A" | 'A' != 'a'. |
 
 ---
 

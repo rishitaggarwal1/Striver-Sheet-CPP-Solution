@@ -4,7 +4,7 @@
   "slug": "minimum-falling-path-sum",
   "title": "Minimum Falling Path Sum",
   "url": "https://leetcode.com/problems/minimum-falling-path-sum/",
-  "updatedAt": "2026-12-07T19:09:37.553Z",
+  "updatedAt": "2026-12-07T19:17:20.862Z",
   "problem": {
     "difficulty": "Medium",
     "description": "Given an n x n array of integers matrix, return the minimum sum of any falling path through matrix.\n\nA falling path starts at any element in the first row and chooses the element in the next row that is either directly below or diagonally left/right. Specifically, the next element from position (row, col) will be (row + 1, col - 1), (row + 1, col), or (row + 1, col + 1).\n\nExample 1:\n\nInput: matrix = [[2,1,3],[6,5,4],[7,8,9]]\nOutput: 13\nExplanation: There are two falling paths with a minimum sum as shown.\n\nExample 2:\n\nInput: matrix = [[-19,57],[-40,-5]]\nOutput: -59\nExplanation: The falling path with a minimum sum is shown.\n\nConstraints:\n\n- n == matrix.length == matrix[i].length\n\n- 1 <= n <= 100\n\n- -100 <= matrix[i][j] <= 100"
@@ -2265,55 +2265,45 @@
   },
   "review": {
     "verdict": "wrong_answer",
-    "summary": "Your recursion has the right shape, but using 0 for out-of-range neighbours gives wrong answers, and without memoization it would be exponentially slow even after that is fixed.",
-    "yourIdea": "You define `func(i, j)` as the minimum falling path sum starting at cell (i, j). It adds `matrix[i][j]` to the best of its three lower neighbours, and you take the minimum over all starting columns in row 0.",
+    "summary": "Your recursion has the right shape, but the last row always adds INT_MAX so every answer is wrong, and even after fixing that, the lack of memoization makes it exponential.",
+    "yourIdea": "You define `func(i, j)` as the minimum falling-path sum starting at cell (i, j). It adds `matrix[i][j]` to the best of the three cells below. You then try every starting column in row 0 and take the minimum.",
     "gaps": [
       {
         "title": "Overlapping subproblems are recomputed",
-        "explanation": "`func(i+1, j)` is reached from three different parents, and each of those from three more. The same (row, col) state gets solved an exponential number of times, roughly 3^n calls per starting cell. With n up to 100 this never finishes. There are only n*n distinct states, so each one should be computed once and reused.",
+        "explanation": "Cell (i+1, j) is reached from (i, j-1), (i, j) and (i, j+1), so `func(i+1, j)` is computed up to three times from one row, and the repetition compounds row after row. The call tree has about 3^n leaves for each start column. With n = 100 that is about 3^100 calls, which will never finish. The answer for (i, j) never changes, so it should be computed once and reused. Think about how many distinct (i, j) states there really are.",
         "lines": "12-14, 20-23"
       },
       {
-        "title": "Treating a missing neighbour as cost 0",
-        "explanation": "A neighbour that doesn't exist is not a free move. It is not a move at all. Because you substitute 0, any time the real neighbours are positive the `min` picks the fake 0. The path effectively stops early at the matrix edge. A neighbour you cannot take must never win the min, so it needs a value that can't be chosen, or it must be skipped entirely.",
-        "lines": "12-15"
+        "title": "Base case and bounds check disagree about where the path ends",
+        "explanation": "You planned for the recursion to stop at `i == m` and return 0. But `check` requires `i+1 < m`, so from the last row no move is ever 'valid' and `i == m` is never reached. When you write a sentinel like INT_MAX for invalid moves, make sure the real end of a path is not also treated as invalid. Decide on exactly one place where a path is allowed to stop.",
+        "lines": "5, 10-14"
       }
     ],
     "bugs": [
       {
-        "lines": "12, 14",
-        "issue": "When `j-1 < 0` or `j+1 >= n`, the neighbour value becomes 0, and `min` then prefers it over real positive costs.",
-        "fix": "Use a sentinel like `LLONG_MAX` (or a large value such as `1e9`) for out-of-range columns, so they are never chosen."
-      },
-      {
-        "lines": "10-14",
-        "issue": "`check` also tests the row bound, so on the last row all three neighbours are 'invalid'. Today that works only by accident, because invalid means 0. Once you switch to a large sentinel, the last row will add `LLONG_MAX` to `matrix[i][j]` and overflow.",
-        "fix": "Only bounds-check the column, and let the `i==m` base case return 0. Alternatively, make `i==m-1` the base case and return `matrix[i][j]`."
-      },
-      {
-        "lines": "7-16",
-        "issue": "There is no memoization, so the running time is exponential.",
-        "fix": "Cache results in an n x n table, for example `vector<vector<long long>> dp` filled with a 'not computed' marker, and return the cached value when it is present."
+        "lines": "5, 12-14",
+        "issue": "For i = m-1, all three checks fail because i+1 == m, so l, mi and r are all INT_MAX. Every path therefore ends up with `+ INT_MAX`, and the `(int)` cast on line 25 then wraps that huge value into garbage.",
+        "fix": "Make the neighbor check only validate the column (`j>=0 && j<n`) so the call can reach the `i==m` base case, or return `matrix[i][j]` directly when `i == m-1`."
       }
     ],
     "counterexample": {
-      "input": "[[1,2],[3,4]]",
-      "expected": "4",
-      "yours": "1",
-      "why": "For `func(0,0)`, the left neighbour (1,-1) is out of range, so `l = 0`. Then `min(0, 3, 4) = 0`, giving 1 + 0 = 1, as if the path ended after row 0. Example 1 fails the same way: it returns 2 instead of 13."
+      "input": "matrix = [[5]]",
+      "expected": "5",
+      "yours": "-2147483644",
+      "why": "func(0,0) has m=1, so check(1,...) fails for all three moves. It returns 5 + INT_MAX = 2147483652, and casting that to int wraps around to -2147483644."
     },
     "complexity": {
-      "time": "O(n * 3^n) as written",
+      "time": "O(n * 3^n)",
       "space": "O(n) recursion depth",
-      "verdict": "With n = 100 this is about 100 * 3^99 calls, which is hopeless. With memoization it becomes O(n^2), about 10^4 states times 3 transitions, which is trivial."
+      "verdict": "With n = 100 this is on the order of 3^100 calls, which is astronomically too slow. An O(n^2) approach does about 10^4 operations."
     },
-    "nudge": "Ask yourself what `min` should do with a neighbour that doesn't exist. Could 0 ever be the wrong choice when every real cell is positive? Then count how many distinct (i, j) pairs your function can be called with, compared with how many calls it actually makes.",
-    "correctIdea": "Let dp[i][j] be the minimum falling path sum ending at, or starting from, cell (i, j). Each dp value equals `matrix[i][j]` plus the minimum of the valid neighbours in the adjacent row, and out-of-range columns are simply ignored. Fill it row by row bottom-up, or memoize your top-down recursion, then take the minimum over the first (or last) row. That is O(n^2) time, and only one row of extra space if you roll the array.",
+    "nudge": "First trace `func` on a 1x1 matrix: which line actually returns, and what does it add? Then ask yourself how many different (i, j) pairs `func` can ever be called with, and how many times your code computes each one.",
+    "correctIdea": "Let dp[i][j] be the minimum falling-path sum ending at (i, j). It equals matrix[i][j] plus the minimum of dp[i-1][j-1], dp[i-1][j] and dp[i-1][j+1], using only the columns that exist. Fill it row by row starting from row 0; you can keep just the previous row. The answer is the minimum of the last row, for O(n^2) time and O(n) extra space.",
     "strengths": [
-      "Correct recursive formulation: the cell's value plus the best of the three next cells.",
-      "Correctly tries every starting column in row 0.",
-      "Clean base case at `i == m` returning 0."
+      "You stated the recurrence correctly: the current cell plus the min of the three cells below.",
+      "Using INT_MAX for out-of-range columns is a sound way to handle the edges.",
+      "You remembered to try every starting column in row 0."
     ]
   },
-  "reviewFor": "class Solution {\npublic:\n    bool check(int i, int j, int m, int n)\n    {\n        return i>=0 && i<m && j>=0 &&j<n;\n    }\n    long long func(int i, int j, vector<vector<int>>& matrix)\n    {\n        int m = matrix.size(), n = matrix[0].size();\n        if(i==m)\n            return 0;\n        long long l = check(i+1,j-1,m,n)?func(i+1,j-1,matrix):0;\n        long long mi = check(i+1,j,m,n)?func(i+1,j,matrix):0;\n        long long r = check(i+1,j+1,m,n)?func(i+1,j+1,matrix):0;\n        return matrix[i][j] + min(l,min(mi,r));\n    }\n    int minFallingPathSum(vector<vector<int>>& matrix) {\n        int n = matrix[0].size();\n        long long ans = LLONG_MAX;\n        for(int i=0;i<n;i++)\n        {\n            long long x = func(0,i,matrix);\n            ans = ans<x?ans:x;\n        }\n        return (int)ans;\n    }\n};"
+  "reviewFor": "class Solution {\npublic:\n    bool check(int i, int j, int m, int n)\n    {\n        return i>=0 && i<m && j>=0 &&j<n;\n    }\n    long long func(int i, int j, vector<vector<int>>& matrix)\n    {\n        int m = matrix.size(), n = matrix[0].size();\n        if(i==m)\n            return 0;\n        long long l = check(i+1,j-1,m,n)?func(i+1,j-1,matrix):INT_MAX;\n        long long mi = check(i+1,j,m,n)?func(i+1,j,matrix):INT_MAX;\n        long long r = check(i+1,j+1,m,n)?func(i+1,j+1,matrix):INT_MAX;\n        return matrix[i][j] + min(l,min(mi,r));\n    }\n    int minFallingPathSum(vector<vector<int>>& matrix) {\n        int n = matrix[0].size();\n        long long ans = LLONG_MAX;\n        for(int i=0;i<n;i++)\n        {\n            long long x = func(0,i,matrix);\n            ans = ans<x?ans:x;\n        }\n        return (int)ans;\n    }\n};"
 }

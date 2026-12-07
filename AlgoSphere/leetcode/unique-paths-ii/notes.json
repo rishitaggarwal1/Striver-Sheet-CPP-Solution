@@ -4,7 +4,7 @@
   "slug": "unique-paths-ii",
   "title": "Unique Paths II",
   "url": "https://leetcode.com/problems/unique-paths-ii/",
-  "updatedAt": "2026-11-20T14:58:07.458Z",
+  "updatedAt": "2026-12-07T15:10:29.533Z",
   "problem": {
     "difficulty": "Medium",
     "description": "You are given an m x n integer array grid. There is a robot initially located at the top-left corner (i.e., grid[0][0]). The robot tries to move to the bottom-right corner (i.e., grid[m - 1][n - 1]). The robot can only move either down or right at any point in time.\n\nAn obstacle and space are marked as 1 or 0 respectively in grid. A path that the robot takes cannot include any square that is an obstacle.\n\nReturn the number of possible unique paths that the robot can take to reach the bottom-right corner.\n\nThe testcases are generated so that the answer will be less than or equal to 2 * 10^9.\n\nExample 1:\n\nInput: obstacleGrid = [[0,0,0],[0,1,0],[0,0,0]]\nOutput: 2\nExplanation: There is one obstacle in the middle of the 3x3 grid above.\nThere are two ways to reach the bottom-right corner:\n1. Right -> Right -> Down -> Down\n2. Down -> Down -> Right -> Right\n\nExample 2:\n\nInput: obstacleGrid = [[0,1],[0,0]]\nOutput: 1\n\nConstraints:\n\n- m == obstacleGrid.length\n\n- n == obstacleGrid[i].length\n\n- 1 <= m, n <= 100\n\n- obstacleGrid[i][j] is 0 or 1."
@@ -2252,5 +2252,26 @@
       "If a DP row reads only the previous row and the already-updated entry to its left, a single 1D array updated in place can replace the 2D table.",
       "A bound on the final answer does not bound intermediate DP values; check which states actually feed the answer before choosing an integer type."
     ]
-  }
+  },
+  "review": {
+    "verdict": "correct",
+    "summary": "Your memoized DFS is correct and runs in O(m*n), well within the constraints.",
+    "yourIdea": "You count paths top-down. The number of paths from `(i,j)` is the sum of paths from the cell below and the cell to the right, and you skip any neighbor that is out of bounds or an obstacle. You cache each cell's count in `dp` so it is computed only once, and you return 0 right away if the start or end cell is blocked.",
+    "gaps": [],
+    "bugs": [],
+    "counterexample": null,
+    "complexity": {
+      "time": "O(m*n)",
+      "space": "O(m*n) for dp plus O(m+n) recursion depth",
+      "verdict": "Each of at most 100*100 = 10^4 cells is solved once with O(1) work, and recursion depth is at most about 200, so this is easily fast enough."
+    },
+    "nudge": "Your solution is accepted as is. As a follow-up exercise, try turning this into a bottom-up table and then a single 1D row of size n. Ask yourself why a bottom-up version that fills every cell (including ones the robot can never reach) might overflow `int`, while your top-down version never does.",
+    "correctIdea": "Let `ways(i,j)` be the number of paths from `(i,j)` to the target. It is 0 on an obstacle, 1 at the target, and otherwise `ways(i+1,j) + ways(i,j+1)`. You can compute it with memoized recursion like yours, or iteratively in reverse order with O(n) space, because each row depends only on the row below it.",
+    "strengths": [
+      "You check for an obstacle before stepping into a neighbor, and you handle a blocked start or end cell up front.",
+      "Memoization with a -1 sentinel makes every cell computed only once.",
+      "Top-down search only evaluates cells reachable from the start, so every stored count is at most the final answer (2*10^9) and fits in `int`."
+    ]
+  },
+  "reviewFor": "class Solution {\npublic:\n    bool check(int i, int j, int m, int n)\n    {\n        return i<m && j<n;\n    }\n    int func(int i, int j, int m, int n, vector<vector<int>>& obstacleGrid, vector<vector<int>>& dp)\n    {\n        if(i==m-1 && j==n-1)\n        {\n            return dp[i][j]=1;\n        }\n        if(dp[i][j]!=-1)    return dp[i][j];\n        int l=0,r=0;\n        if(check(i+1,j,m,n) && obstacleGrid[i+1][j]!=1)\n            l=func(i+1,j,m,n,obstacleGrid,dp);\n        if(check(i,j+1,m,n)  && obstacleGrid[i][j+1]!=1)\n            r=func(i,j+1,m,n,obstacleGrid,dp);\n        return dp[i][j]=l+r;\n    }\n    int uniquePathsWithObstacles(vector<vector<int>>& obstacleGrid) {\n        int m = obstacleGrid.size(), n = obstacleGrid[0].size();\n        \n        if(obstacleGrid[0][0]==1 || obstacleGrid[m-1][n-1]==1)       \n            return 0;\n        vector<vector<int>> dp(m,vector<int>(n,-1));\n        func(0,0,m,n,obstacleGrid,dp);\n        return dp[0][0];\n    }\n};"
 }

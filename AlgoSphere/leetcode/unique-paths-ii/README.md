@@ -687,3 +687,7 @@ int main() {
 - Blocked states are handled by forcing their value to the neutral element of the combine step (0 for counting, +∞ for a minimum); the recurrence then propagates the block automatically.
 - If a DP row reads only the previous row and the already-updated entry to its left, a single 1D array updated in place can replace the 2D table.
 - A bound on the final answer does not bound intermediate DP values; check which states actually feed the answer before choosing an integer type.
+
+---
+
+<sub>Notes made with **AlgoSphere**, designed and built by **Rishit Aggarwal** · [LinkedIn](https://www.linkedin.com/in/rishit-aggarwal/) · [GitHub](https://github.com/rishitaggarwal1) · [Medium](https://medium.com/@rishitaggarwal1)</sub>

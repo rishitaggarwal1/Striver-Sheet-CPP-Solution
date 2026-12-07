@@ -11,6 +11,8 @@
  * on the left, so dp[j] ← dp[j] + dp[j - 1] is exactly the recurrence. An
  * obstacle sets dp[j] ← 0, which also stops its count from flowing right or
  * down. After the last row, dp[n - 1] is the count for the target.
+ *
+ * Notes made with AlgoSphere by Rishit Aggarwal (https://github.com/rishitaggarwal1)
  */
 
 #include <bits/stdc++.h>

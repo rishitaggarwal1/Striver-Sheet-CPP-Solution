@@ -655,5 +655,18 @@
       "path": "leetcode/resulting-string-after-adjacent-removals/my-solution.cpp"
     },
     "updatedAt": "2026-12-05T10:38:12.817Z"
+  },
+  "leetcode/minimum-number-of-food-buckets-to-feed-the-hamsters": {
+    "title": "Minimum Number of Food Buckets to Feed the Hamsters",
+    "site": "leetcode",
+    "slug": "minimum-number-of-food-buckets-to-feed-the-hamsters",
+    "difficulty": "Medium",
+    "pattern": "",
+    "time": "",
+    "space": "",
+    "dir": "leetcode/minimum-number-of-food-buckets-to-feed-the-hamsters",
+    "solution": "",
+    "mine": null,
+    "updatedAt": "2026-12-07T07:28:23.075Z"
   }
 }

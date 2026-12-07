@@ -4,7 +4,7 @@
   "slug": "unique-paths",
   "title": "Unique Paths",
   "url": "https://leetcode.com/problems/unique-paths/",
-  "updatedAt": "2026-12-07T15:00:44.571Z",
+  "updatedAt": "2026-12-07T15:04:27.489Z",
   "problem": {
     "difficulty": "Medium",
     "description": "There is a robot on an m x n grid. The robot is initially located at the top-left corner (i.e., grid[0][0]). The robot tries to move to the bottom-right corner (i.e., grid[m - 1][n - 1]). The robot can only move either down or right at any point in time.\n\nGiven the two integers m and n, return the number of possible unique paths that the robot can take to reach the bottom-right corner.\n\nThe test cases are generated so that the answer will be less than or equal to 2 * 10^9.\n\nExample 1:\n\nInput: m = 3, n = 7\nOutput: 28\n\nExample 2:\n\nInput: m = 3, n = 2\nOutput: 3\nExplanation: From the top-left corner, there are a total of 3 ways to reach the bottom-right corner:\n1. Right -> Down -> Down\n2. Down -> Down -> Right\n3. Down -> Right -> Down\n\nConstraints:\n\n- 1 <= m, n <= 100"
@@ -2048,5 +2048,20 @@
       "You chose the right base case at the target cell."
     ]
   },
-  "reviewFor": "class Solution {\npublic:\n    int ans = 0;\n    bool check(int i, int j, int m, int n)\n    {\n        return i<m && j<n;\n    }\n    int func(int i, int j, int m, int n, vector<vector<int>>& dp)\n    {\n        if(i==m-1 && j==n-1)\n            return 1;\n        if(dp[i][j]!=-1)    return dp[i][j];\n        int l,r;\n        if(check(i+1,j,m,n))\n            l=func(i+1,j,m,n,dp);\n        if(check(i,j+1,m,n))\n            r=func(i,j+1,m,n,dp);\n        return dp[i][j]=l+r;\n    }\n    int uniquePaths(int m, int n) {\n        vector<vector<int>> dp(m,vector<int>(n,-1));\n        func(0,0,m,n,dp);\n        return dp[m-1][n-1];\n    }\n};"
+  "reviewFor": "class Solution {\npublic:\n    int ans = 0;\n    bool check(int i, int j, int m, int n)\n    {\n        return i<m && j<n;\n    }\n    int func(int i, int j, int m, int n, vector<vector<int>>& dp)\n    {\n        if(i==m-1 && j==n-1)\n            return 1;\n        if(dp[i][j]!=-1)    return dp[i][j];\n        int l,r;\n        if(check(i+1,j,m,n))\n            l=func(i+1,j,m,n,dp);\n        if(check(i,j+1,m,n))\n            r=func(i,j+1,m,n,dp);\n        return dp[i][j]=l+r;\n    }\n    int uniquePaths(int m, int n) {\n        vector<vector<int>> dp(m,vector<int>(n,-1));\n        func(0,0,m,n,dp);\n        return dp[m-1][n-1];\n    }\n};",
+  "mySolutions": [
+    {
+      "code": "class Solution {\npublic:\n    bool check(int i, int j, int m, int n)\n    {\n        return i<m && j<n;\n    }\n    int func(int i, int j, int m, int n, vector<vector<int>>& dp)\n    {\n        if(i==m-1 && j==n-1)\n            return dp[i][j]=1;\n        if(dp[i][j]!=-1)    return dp[i][j];\n        int l=0,r=0;\n        if(check(i+1,j,m,n))\n            l=func(i+1,j,m,n,dp);\n        if(check(i,j+1,m,n))\n            r=func(i,j+1,m,n,dp);\n        return dp[i][j]=l+r;\n    }\n    int uniquePaths(int m, int n) {\n        vector<vector<int>> dp(m,vector<int>(n,-1));\n        func(0,0,m,n,dp);\n        return dp[0][0];\n    }\n};",
+      "lang": "C++",
+      "runtime": "",
+      "memory": "",
+      "runtimePercentile": null,
+      "memoryPercentile": null,
+      "passed": "",
+      "attempts": 1,
+      "hintsUsed": 0,
+      "acceptedAt": "2026-12-07T15:04:24.414Z",
+      "platform": "LeetCode"
+    }
+  ]
 }

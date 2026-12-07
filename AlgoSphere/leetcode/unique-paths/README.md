@@ -1,10 +1,10 @@
 # Unique Paths
 
-**LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/unique-paths/) · Pattern: **Grid DP for counting paths, which collapses to a binomial coefficient**
+**LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/unique-paths/) · Pattern: **Grid DP for counting paths, which collapses to a binomial coefficient** · ✅ Solved in C++
 
 > Count the distinct sequences of Down and Right moves that take the robot from cell `(0, 0)` to cell `(m - 1, n - 1)` of an `m × n` grid.
 
-**Contents:** [Problem](#problem) · [Hints](#hints) · [Intuition](#intuition) · [Approaches](#approaches) · [Test cases](#test-cases) · [Mistakes and edge cases](#mistakes-and-edge-cases) · [Practice next](#practice-next) · [Takeaways](#takeaways)
+**Contents:** [Problem](#problem) · [Hints](#hints) · [Intuition](#intuition) · [Approaches](#approaches) · [My solution](#my-solution) · [Test cases](#test-cases) · [Mistakes and edge cases](#mistakes-and-edge-cases) · [Practice next](#practice-next) · [Takeaways](#takeaways)
 
 ## Problem
 
@@ -567,6 +567,41 @@ int main() {
 </details>
 
 **Why this is the best:** With at most `99` arithmetic steps and constant memory there is nothing meaningful left to save. The trade-off is generality: the formula works only because every cell is open, so blocked cells (Unique Paths II) or weighted cells send you back to the DP.
+
+## My solution
+
+| Language | Runtime | Memory | Tests passed | Attempts | Hints used | Accepted on |
+| --- | --- | --- | --- | --- | --- | --- |
+| C++ |   |   |   | 1 | 0 of 8 | 2026-12-07 |
+
+For comparison, the optimal approach (Binomial coefficient C(m + n − 2, m − 1)) runs in `O(min(m, n))` time and `O(1)` space.
+
+```cpp
+class Solution {
+public:
+    bool check(int i, int j, int m, int n)
+    {
+        return i<m && j<n;
+    }
+    int func(int i, int j, int m, int n, vector<vector<int>>& dp)
+    {
+        if(i==m-1 && j==n-1)
+            return dp[i][j]=1;
+        if(dp[i][j]!=-1)    return dp[i][j];
+        int l=0,r=0;
+        if(check(i+1,j,m,n))
+            l=func(i+1,j,m,n,dp);
+        if(check(i,j+1,m,n))
+            r=func(i,j+1,m,n,dp);
+        return dp[i][j]=l+r;
+    }
+    int uniquePaths(int m, int n) {
+        vector<vector<int>> dp(m,vector<int>(n,-1));
+        func(0,0,m,n,dp);
+        return dp[0][0];
+    }
+};
+```
 
 ## Test cases
 

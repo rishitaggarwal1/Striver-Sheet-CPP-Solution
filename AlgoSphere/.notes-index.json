@@ -74,8 +74,11 @@
     "space": "O(1)",
     "dir": "leetcode/unique-paths",
     "solution": "leetcode/unique-paths/unique-paths.cpp",
-    "mine": null,
-    "updatedAt": "2026-12-07T15:00:44.571Z"
+    "mine": {
+      "lang": "C++",
+      "path": "leetcode/unique-paths/my-solution.cpp"
+    },
+    "updatedAt": "2026-12-07T15:04:27.489Z"
   },
   "leetcode/unique-paths-ii": {
     "title": "Unique Paths II",

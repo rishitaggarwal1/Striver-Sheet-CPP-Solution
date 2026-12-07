@@ -104,7 +104,7 @@
     "dir": "leetcode/minimum-falling-path-sum",
     "solution": "leetcode/minimum-falling-path-sum/minimum-falling-path-sum.cpp",
     "mine": null,
-    "updatedAt": "2026-11-20T14:58:07.458Z"
+    "updatedAt": "2026-12-07T19:09:37.553Z"
   },
   "leetcode/triangle": {
     "title": "Triangle",

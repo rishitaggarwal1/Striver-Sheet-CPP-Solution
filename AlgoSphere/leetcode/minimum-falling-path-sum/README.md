@@ -695,3 +695,7 @@ int main() {
 - Out-of-range moves should contribute the neutral value of the combine step (`+∞` for a minimum) or be skipped; never read past the array border.
 - If row `r` depends only on row `r - 1`, keep two arrays; use a separate `cur` whenever an update would overwrite a value a neighbour still needs.
 - Negative values break greedy choices and magic 'unset' markers; prove the recurrence and choose sentinels outside the value range.
+
+---
+
+<sub>Notes made with **AlgoSphere**, designed and built by **Rishit Aggarwal** · [LinkedIn](https://www.linkedin.com/in/rishit-aggarwal/) · [GitHub](https://github.com/rishitaggarwal1) · [Medium](https://medium.com/@rishitaggarwal1)</sub>

@@ -12,6 +12,8 @@
  * so overwriting prev in place would mix two rows. After the last row, prev
  * holds the best sum ending at every bottom cell, and its minimum is the
  * answer.
+ *
+ * Notes made with AlgoSphere by Rishit Aggarwal (https://github.com/rishitaggarwal1)
  */
 
 #include <bits/stdc++.h>

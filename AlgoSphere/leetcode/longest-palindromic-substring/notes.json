@@ -4,7 +4,7 @@
   "slug": "longest-palindromic-substring",
   "title": "Longest Palindromic Substring",
   "url": "https://leetcode.com/problems/longest-palindromic-substring/",
-  "updatedAt": "2026-12-07T07:45:23.731Z",
+  "updatedAt": "2026-12-07T07:45:30.085Z",
   "problem": {
     "difficulty": "Medium",
     "description": "Given a string s, return the longest palindromic substring in s.\n\nExample 1:\n\nInput: s = \"babad\"\nOutput: \"bab\"\nExplanation: \"aba\" is also a valid answer.\n\nExample 2:\n\nInput: s = \"cbbd\"\nOutput: \"bb\"\n\nConstraints:\n\n- 1 <= s.length <= 1000\n\n- s consist of only digits and English letters."
@@ -134,5 +134,48 @@
         "note": "Case sensitivity: 'A' != 'a'."
       }
     ]
-  }
+  },
+  "review": {
+    "verdict": "too_slow",
+    "summary": "Your answer is always correct, but you copy and re-check up to about n^2/2 substrings from scratch. That is roughly O(n^3) work, too slow for n = 1000.",
+    "yourIdea": "You try every substring `s[i..j]` and test whether it is a palindrome with a two-pointer `check`. You keep the longest one found. You also prune: once you have a best length `ans`, you only try lengths longer than `ans` from each start `i`.",
+    "gaps": [
+      {
+        "title": "Every substring is verified from scratch",
+        "explanation": "You treat each `s[i..j]` as an independent question. But palindromes are nested: `s[i..j]` is a palindrome exactly when `s[i]==s[j]` and `s[i+1..j-1]` is a palindrome. Your loop never reuses that inner answer, so the same character pairs get compared again and again across overlapping substrings. Think about building each palindrome outward from a smaller one instead of re-checking it whole.",
+        "lines": "21-24"
+      },
+      {
+        "title": "The pruning only helps when a long palindrome shows up early",
+        "explanation": "Starting `j` at `i+ans` (line 21) is a valid optimization. On something like \"aaaa...\" it ends the search almost immediately. On a string with no long palindromes (random letters, or \"abcdef...\"), `ans` stays around 1 or 2, so you still enumerate about n^2/2 = 500,000 substrings. Each one costs O(length) just to copy. The worst case is unchanged.",
+        "lines": "19-21"
+      }
+    ],
+    "bugs": [
+      {
+        "lines": "23",
+        "issue": "`s.substr(i, j-i+1)` allocates and copies up to n characters for every pair (i, j), even when the first characters already differ.",
+        "fix": "Check the range in place with two indices on `s` instead of building a new string, for example a helper `check(const string& s, int l, int r)`."
+      },
+      {
+        "lines": "3",
+        "issue": "`check(string str)` takes its argument by value, so every call makes a second full copy of the substring.",
+        "fix": "Pass by const reference: `bool check(const string& str)`."
+      }
+    ],
+    "counterexample": null,
+    "complexity": {
+      "time": "O(n^3) worst case: about n^2/2 substrings, each copied twice (substr plus pass-by-value) and then scanned.",
+      "space": "O(n) for the temporary substring copies.",
+      "verdict": "For n = 1000 on a string with only short palindromes, that is about 500,000 heap allocations and roughly 3*10^8 character copies on top of the comparisons, which exceeds the time limit."
+    },
+    "nudge": "Suppose you already know `s[3..7]` is a palindrome. How much work does it take to decide whether `s[2..8]` is one? Where could every palindrome in the string \"grow\" from?",
+    "correctIdea": "Every palindrome has a center: a single character (odd length) or the gap between two characters (even length). There are 2n-1 centers. For each one, expand left and right while the characters match, and record the widest expansion as a start index and length. Total time is O(n^2) with O(1) extra space, and you call substr only once at the end. An O(n^2) DP over `dp[i][j]` using `dp[i+1][j-1]` works too, and Manacher's algorithm reaches O(n).",
+    "strengths": [
+      "The brute force is logically correct: single characters give a valid base answer, and ties keep the first longest palindrome found.",
+      "Starting `j` at `i+ans` is a smart, correct prune that skips substrings that can't beat the current best.",
+      "The two-pointer palindrome check in lines 6-10 is clean and stops at the first mismatch."
+    ]
+  },
+  "reviewFor": "class Solution {\npublic:\n    bool check(string str)\n    {\n        int n = str.length();\n        for(int i=0;i<n/2;i++)\n        {\n            if(str[i]!=str[n-i-1])\n                return false;\n        }\n        return true;\n    }\n    string longestPalindrome(string s) {\n        int ans = INT_MIN;\n        string a = \"\";\n        int n = s.length();\n        for(int i=0;i<n;i++)\n        {\n            int x = 0;\n            if(ans!=INT_MIN)    x = ans;   \n            for(int j=i+x;j<n;j++)\n            {\n                string str = s.substr(i,j-i+1);\n                if(check(str)==true)\n                {\n                    if(ans<(j-i+1))\n                    {\n                        ans = str.length();\n                        a= str;\n                    }\n                }\n            }\n        }\n        return a;\n    }\n};"
 }

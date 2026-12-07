@@ -4,7 +4,7 @@
   "slug": "triangle",
   "title": "Triangle",
   "url": "https://leetcode.com/problems/triangle/",
-  "updatedAt": "2026-12-07T19:25:10.037Z",
+  "updatedAt": "2026-12-07T19:29:10.569Z",
   "problem": {
     "difficulty": "Medium",
     "description": "Given a triangle array, return the minimum path sum from top to bottom.\n\nFor each step, you may move to an adjacent number of the row below. More formally, if you are on index i on the current row, you may move to either index i or index i + 1 on the next row.\n\nExample 1:\n\nInput: triangle = [[2],[3,4],[6,5,7],[4,1,8,3]]\nOutput: 11\nExplanation: The triangle looks like:\n   2\n  3 4\n 6 5 7\n4 1 8 3\nThe minimum path sum from top to bottom is 2 + 3 + 5 + 1 = 11 (underlined above).\n\nExample 2:\n\nInput: triangle = [[-10]]\nOutput: -10\n\nConstraints:\n\n- 1 <= triangle.length <= 200\n\n- triangle[0].length == 1\n\n- triangle[i].length == triangle[i - 1].length + 1\n\n- -10^4 <= triangle[i][j] <= 10^4\n\nFollow up: Could you do this using only O(n) extra space, where n is the total number of rows in the triangle?"
@@ -3149,5 +3149,20 @@
       "Recursing from the top with a base case one past the last row is clean and correct."
     ]
   },
-  "reviewFor": "class Solution {\npublic:\n    long long func(int i, int j, vector<vector<int>>& triangle, vector<vector<long long>>& dp)\n    {\n        int m = triangle.size();\n        if(i==m)    return 0;\n        if(dp[i][j]!=-1)    return dp[i][j];\n        int n = triangle[i].size();\n        long long l = func(i+1,j,triangle,dp);\n        long long r = j<n?func(i+1,j+1,triangle,dp):LLONG_MAX;\n        return dp[i][j]=triangle[i][j] + min(l,r);\n    }\n    int minimumTotal(vector<vector<int>>& triangle) {\n        int m = triangle.size();\n        int n = triangle[m-1].size();;\n        vector<vector<long long>> dp(m,vector<long long>(n,-1));\n        func(0,0,triangle,dp);\n        return dp[0][0];\n    }\n};"
+  "reviewFor": "class Solution {\npublic:\n    long long func(int i, int j, vector<vector<int>>& triangle, vector<vector<long long>>& dp)\n    {\n        int m = triangle.size();\n        if(i==m)    return 0;\n        if(dp[i][j]!=-1)    return dp[i][j];\n        int n = triangle[i].size();\n        long long l = func(i+1,j,triangle,dp);\n        long long r = j<n?func(i+1,j+1,triangle,dp):LLONG_MAX;\n        return dp[i][j]=triangle[i][j] + min(l,r);\n    }\n    int minimumTotal(vector<vector<int>>& triangle) {\n        int m = triangle.size();\n        int n = triangle[m-1].size();;\n        vector<vector<long long>> dp(m,vector<long long>(n,-1));\n        func(0,0,triangle,dp);\n        return dp[0][0];\n    }\n};",
+  "mySolutions": [
+    {
+      "code": "class Solution {\npublic:\n    long long func(int i, int j, vector<vector<int>>& triangle, vector<vector<long long>>& dp)\n    {\n        int m = triangle.size();\n        if(i==m)    return 0;\n        if(dp[i][j]!=LLONG_MIN)    return dp[i][j];\n        int n = triangle[i].size();\n        long long l = func(i+1,j,triangle,dp);\n        long long r = j<n?func(i+1,j+1,triangle,dp):LLONG_MAX;\n        return dp[i][j]=triangle[i][j] + min(l,r);\n    }\n    int minimumTotal(vector<vector<int>>& triangle) {\n        int m = triangle.size();\n        int n = triangle[m-1].size();;\n        vector<vector<long long>> dp(m,vector<long long>(n,LLONG_MIN));\n        func(0,0,triangle,dp);\n        return dp[0][0];\n    }\n};",
+      "lang": "C++",
+      "runtime": "",
+      "memory": "",
+      "runtimePercentile": null,
+      "memoryPercentile": null,
+      "passed": "",
+      "attempts": 1,
+      "hintsUsed": 0,
+      "acceptedAt": "2026-12-07T19:29:08.195Z",
+      "platform": "LeetCode"
+    }
+  ]
 }

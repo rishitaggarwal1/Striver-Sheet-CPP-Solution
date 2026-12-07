@@ -2,7 +2,7 @@
 
 Problem-by-problem notes. Each folder walks through one problem: progressive hints, the intuition behind it, every approach from brute force to optimal with a complexity breakdown and a step-by-step dry run, a commented C++ solution, and test cases.
 
-**47 problems** · 26 solved · Easy 5 · Medium 31 · Hard 11 · 24 patterns
+**47 problems** · 27 solved · Easy 5 · Medium 31 · Hard 11 · 24 patterns
 
 **How to use these notes:** try the problem first, then open the hints one at a time. Read the intuition and the approaches only after you've made an attempt.
 
@@ -49,7 +49,7 @@ Problem-by-problem notes. Each folder walks through one problem: progressive hin
 | 39 | [Stone Removal Game](leetcode/stone-removal-game/) | LeetCode | Easy | Deterministic game simulation | `O(1)` time, `O(1)` space |   | ✅ [C++](leetcode/stone-removal-game/my-solution.cpp) |
 | 40 | [Subset Sum Problem](gfg/subset-sum-problem-1611555638/) | GeeksforGeeks | Medium |   |   |   |   |
 | 41 | [Sudoku Solver](leetcode/sudoku-solver/) | LeetCode | Hard | Backtracking with constraint bitmasks | `Exponential worst case, but each node costs O(m) and in practice only a few hundred nodes are explored` time, `O(m) recursion plus 27 integers` space | [C++](leetcode/sudoku-solver/sudoku-solver.cpp) | ✅ [C++](leetcode/sudoku-solver/my-solution.cpp) |
-| 42 | [Triangle](leetcode/triangle/) | LeetCode | Medium | 2D grid DP on a triangle, filled bottom-up | `O(n^2)` time, `O(n)` space | [C++](leetcode/triangle/triangle.cpp) |   |
+| 42 | [Triangle](leetcode/triangle/) | LeetCode | Medium | 2D grid DP on a triangle, filled bottom-up | `O(n^2)` time, `O(n)` space | [C++](leetcode/triangle/triangle.cpp) | ✅ [C++](leetcode/triangle/my-solution.cpp) |
 | 43 | [Ugly Number III](leetcode/ugly-number-iii/) | LeetCode | Medium |   |   |   | ✅ [C++](leetcode/ugly-number-iii/my-solution.cpp) |
 | 44 | [Unique Paths](leetcode/unique-paths/) | LeetCode | Medium | Grid DP for counting paths, which collapses to a binomial coefficient | `O(min(m, n))` time, `O(1)` space | [C++](leetcode/unique-paths/unique-paths.cpp) | ✅ [C++](leetcode/unique-paths/my-solution.cpp) |
 | 45 | [Unique Paths II](leetcode/unique-paths-ii/) | LeetCode | Medium | 2D grid DP (counting paths) | `O(m·n)` time, `O(n)` space | [C++](leetcode/unique-paths-ii/unique-paths-ii.cpp) |   |

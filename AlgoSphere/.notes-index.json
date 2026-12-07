@@ -116,8 +116,11 @@
     "space": "O(n)",
     "dir": "leetcode/triangle",
     "solution": "leetcode/triangle/triangle.cpp",
-    "mine": null,
-    "updatedAt": "2026-12-07T19:25:10.037Z"
+    "mine": {
+      "lang": "C++",
+      "path": "leetcode/triangle/my-solution.cpp"
+    },
+    "updatedAt": "2026-12-07T19:29:10.569Z"
   },
   "leetcode/cherry-pickup-ii": {
     "title": "Cherry Pickup II",

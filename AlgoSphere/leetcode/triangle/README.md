@@ -1,10 +1,10 @@
 # Triangle
 
-**LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/triangle/) · Pattern: **2D grid DP on a triangle, filled bottom-up**
+**LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/triangle/) · Pattern: **2D grid DP on a triangle, filled bottom-up** · ✅ Solved in C++
 
 > Find the smallest sum of a top-to-bottom path through `triangle`, where from index `j` in one row you may step to index `j` or `j + 1` in the next row.
 
-**Contents:** [Problem](#problem) · [Hints](#hints) · [Intuition](#intuition) · [Approaches](#approaches) · [Test cases](#test-cases) · [Mistakes and edge cases](#mistakes-and-edge-cases) · [Practice next](#practice-next) · [Takeaways](#takeaways)
+**Contents:** [Problem](#problem) · [Hints](#hints) · [Intuition](#intuition) · [Approaches](#approaches) · [My solution](#my-solution) · [Test cases](#test-cases) · [Mistakes and edge cases](#mistakes-and-edge-cases) · [Practice next](#practice-next) · [Takeaways](#takeaways)
 
 ## Problem
 
@@ -609,6 +609,37 @@ int main() {
 </details>
 
 **Why this is the best:** Every cell must be read at least once because any single value can change the answer, so `O(n^2)` time (linear in the input size) cannot be beaten, and `O(n)` space meets the follow-up. You could reach `O(1)` extra space by writing the sums into `triangle` itself, but that destroys the input.
+
+## My solution
+
+| Language | Runtime | Memory | Tests passed | Attempts | Hints used | Accepted on |
+| --- | --- | --- | --- | --- | --- | --- |
+| C++ |   |   |   | 1 | 0 of 8 | 2026-12-07 |
+
+For comparison, the optimal approach (Bottom-up DP with one row array) runs in `O(n^2)` time and `O(n)` space.
+
+```cpp
+class Solution {
+public:
+    long long func(int i, int j, vector<vector<int>>& triangle, vector<vector<long long>>& dp)
+    {
+        int m = triangle.size();
+        if(i==m)    return 0;
+        if(dp[i][j]!=LLONG_MIN)    return dp[i][j];
+        int n = triangle[i].size();
+        long long l = func(i+1,j,triangle,dp);
+        long long r = j<n?func(i+1,j+1,triangle,dp):LLONG_MAX;
+        return dp[i][j]=triangle[i][j] + min(l,r);
+    }
+    int minimumTotal(vector<vector<int>>& triangle) {
+        int m = triangle.size();
+        int n = triangle[m-1].size();;
+        vector<vector<long long>> dp(m,vector<long long>(n,LLONG_MIN));
+        func(0,0,triangle,dp);
+        return dp[0][0];
+    }
+};
+```
 
 ## Test cases
 

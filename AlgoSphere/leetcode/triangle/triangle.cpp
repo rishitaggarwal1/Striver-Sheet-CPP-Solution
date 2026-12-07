@@ -13,6 +13,8 @@
  * and old dp[j] is never needed again because column j - 1 is already done.
  * After row 0, dp[0] is the answer; the higher entries are leftovers from
  * lower rows and are ignored.
+ *
+ * Notes made with AlgoSphere by Rishit Aggarwal (https://github.com/rishitaggarwal1)
  */
 
 #include <bits/stdc++.h>

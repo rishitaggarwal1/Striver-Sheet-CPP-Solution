@@ -4,7 +4,7 @@
   "slug": "triangle",
   "title": "Triangle",
   "url": "https://leetcode.com/problems/triangle/",
-  "updatedAt": "2026-11-20T14:58:07.458Z",
+  "updatedAt": "2026-12-07T19:25:10.037Z",
   "problem": {
     "difficulty": "Medium",
     "description": "Given a triangle array, return the minimum path sum from top to bottom.\n\nFor each step, you may move to an adjacent number of the row below. More formally, if you are on index i on the current row, you may move to either index i or index i + 1 on the next row.\n\nExample 1:\n\nInput: triangle = [[2],[3,4],[6,5,7],[4,1,8,3]]\nOutput: 11\nExplanation: The triangle looks like:\n   2\n  3 4\n 6 5 7\n4 1 8 3\nThe minimum path sum from top to bottom is 2 + 3 + 5 + 1 = 11 (underlined above).\n\nExample 2:\n\nInput: triangle = [[-10]]\nOutput: -10\n\nConstraints:\n\n- 1 <= triangle.length <= 200\n\n- triangle[0].length == 1\n\n- triangle[i].length == triangle[i - 1].length + 1\n\n- -10^4 <= triangle[i][j] <= 10^4\n\nFollow up: Could you do this using only O(n) extra space, where n is the total number of rows in the triangle?"
@@ -3111,5 +3111,43 @@
       "If row `i` reads only row `i + 1`, one 1D array is enough; pick the update order (here left to right) so you never read a value already overwritten in the current pass.",
       "Greedy local choices fail when a cheap step can lead into an expensive region; overlapping two-way choices are a strong DP signal."
     ]
-  }
+  },
+  "review": {
+    "verdict": "too_slow",
+    "summary": "Your memoized recursion is the right idea, but it uses -1 to mean \"not computed\", and -1 is also a real path sum here, so some states are never cached and the recursion can blow up exponentially.",
+    "yourIdea": "You are doing top-down DP: `func(i, j)` is the minimum path sum from cell (i, j) to the bottom, which is `triangle[i][j]` plus the smaller of the two children. You cache each result in `dp` so every cell is solved once, for O(m^2) total work.",
+    "gaps": [
+      {
+        "title": "Your sentinel can be a real answer",
+        "explanation": "Memoization only works if the 'not computed yet' marker can never equal a real result. Values here go down to -10^4, so a subproblem's minimum path sum can easily be exactly -1. When that happens, line 11 stores -1, and line 7 then treats that cell as uncomputed. Every later visit recomputes the whole subtree below it. In the worst case (for example, every subproblem equals -1) nothing is ever cached, and you are back to plain recursion with about 2^200 calls. That is the TLE. Before picking a sentinel, ask whether it lies outside the range of possible answers. Here the answers lie between -2*10^6 and 2*10^6, so a value outside that range, or a separate visited flag, is safe.",
+        "lines": "7, 11, 16"
+      },
+      {
+        "title": "The bounds check on the right child is not needed",
+        "explanation": "On row i, `j` is at most i and the row has i+1 entries. So `j < n` is always true, and `j+1` is always a valid index in row i+1. The `LLONG_MAX` branch never runs. It does no harm, but it suggests you were unsure which indices are reachable. In this triangle, both children of every cell always exist.",
+        "lines": "10"
+      }
+    ],
+    "bugs": [
+      {
+        "lines": "7, 16",
+        "issue": "-1 is used as the 'uncomputed' marker, but -1 is a valid minimum path sum, so those states are recomputed on every visit.",
+        "fix": "Initialize `dp` with a value no path can reach, such as `LLONG_MAX`, and check `dp[i][j] != LLONG_MAX` (or keep a separate `bool` visited array)."
+      }
+    ],
+    "counterexample": null,
+    "complexity": {
+      "time": "Intended O(m^2), but exponential in the worst case because cells whose value is -1 are never treated as cached",
+      "space": "O(m^2) for dp plus O(m) recursion depth",
+      "verdict": "With working memoization it is about 200*200 = 40,000 states, which is trivially fast. With the sentinel collision it can reach around 2^200 calls, hence the TLE."
+    },
+    "nudge": "Look at line 7: what happens if the true answer for some cell is exactly -1? Build a small triangle where the last row is all -1 and every other entry is 0, then count how many times `func` gets called.",
+    "correctIdea": "Let `best(i, j)` be the minimum path sum from (i, j) to the bottom: `triangle[i][j] + min(best(i+1, j), best(i+1, j+1))`, with the last row as the base case. Each of the O(m^2) states must be computed once, which requires a 'not computed' marker that no real answer can equal. For the follow-up, run the same recurrence bottom-up. Start with a 1D array equal to the last row, then for each row going up overwrite `row[j] = triangle[i][j] + min(row[j], row[j+1])`. After processing the top row, `row[0]` is the answer, using O(m) extra space.",
+    "strengths": [
+      "You found the right recurrence and subproblem definition.",
+      "Using long long rules out overflow concerns.",
+      "Recursing from the top with a base case one past the last row is clean and correct."
+    ]
+  },
+  "reviewFor": "class Solution {\npublic:\n    long long func(int i, int j, vector<vector<int>>& triangle, vector<vector<long long>>& dp)\n    {\n        int m = triangle.size();\n        if(i==m)    return 0;\n        if(dp[i][j]!=-1)    return dp[i][j];\n        int n = triangle[i].size();\n        long long l = func(i+1,j,triangle,dp);\n        long long r = j<n?func(i+1,j+1,triangle,dp):LLONG_MAX;\n        return dp[i][j]=triangle[i][j] + min(l,r);\n    }\n    int minimumTotal(vector<vector<int>>& triangle) {\n        int m = triangle.size();\n        int n = triangle[m-1].size();;\n        vector<vector<long long>> dp(m,vector<long long>(n,-1));\n        func(0,0,triangle,dp);\n        return dp[0][0];\n    }\n};"
 }

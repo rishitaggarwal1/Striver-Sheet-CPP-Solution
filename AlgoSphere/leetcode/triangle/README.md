@@ -662,3 +662,7 @@ int main() {
 - Choose the fill direction so the boundary is trivial and the answer lands in one cell: bottom-up turns a minimum over the last row into just `dp[0]`.
 - If row `i` reads only row `i + 1`, one 1D array is enough; pick the update order (here left to right) so you never read a value already overwritten in the current pass.
 - Greedy local choices fail when a cheap step can lead into an expensive region; overlapping two-way choices are a strong DP signal.
+
+---
+
+<sub>Notes made with **AlgoSphere**, designed and built by **Rishit Aggarwal** · [LinkedIn](https://www.linkedin.com/in/rishit-aggarwal/) · [GitHub](https://github.com/rishitaggarwal1) · [Medium](https://medium.com/@rishitaggarwal1)</sub>

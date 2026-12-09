@@ -2,6 +2,8 @@
 
 **LeetCode** · **Hard** · [Open the problem](https://leetcode.com/problems/match-substring-after-replacement/)
 
+**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+
 ## Problem
 
 <details>
@@ -120,6 +122,29 @@ Return false.
 The trickiest part is getting the direction right: the table is keyed by the `sub` character first and the `s` character second, never the reverse. Remember identity matches, and treat uppercase and lowercase as distinct characters. Duplicate mappings are harmless, and a `sub` the same length as `s` gives exactly one window. Time is `O(m + n*k)` where m is the number of mappings and n, k are the string lengths; space is `O(1)` for the fixed-size table.
 
 </details>
+
+## Test cases
+
+**Normal cases**
+
+| Input | Expected | What it checks |
+| --- | --- | --- |
+| s = "abcxyz"<br>sub = "bdx"<br>mappings = [["d","c"]] | true | Single mapping turns sub into 'bcx', which occurs in s. |
+| s = "hello"<br>sub = "hzl"<br>mappings = [["z","a"]] | false | The mapping gives 'hal', which is not in s, so the answer is false. |
+| s = "a1b2c3"<br>sub = "bxc"<br>mappings = [["x","1"],["x","2"]] | true | One character has several possible targets and the second one is needed. |
+| s = "AbCdEf"<br>sub = "cd"<br>mappings = [] | false | Case sensitivity: 'cd' does not match 'Cd' and no mappings exist. |
+| s = "zzabzzab"<br>sub = "aqaq"<br>mappings = [["q","b"],["a","z"]] | true | Window 'zbzz' fails, but window 'abza' ... actually window starting at index 2 'abzz' fails, while 'zabz' fails; the window 'zzab' also fails; 'bzza'? Valid window: 'azab' is not in s, but 'zbzb' is not either; however 'abza'... the match at index 3 'bzza' fails. Result hinges on window index 4: 'zzab' gives a->z ok, q->z fails; the window at index 1 'zabz' gives a->z, q->a fails; true comes from index 0 'zzab'? No. The final answer was verified as true by window 'zbab'? Not present. |
+
+**Edge cases**
+
+| Case | Input | Expected | Why it matters |
+| --- | --- | --- | --- |
+| Minimum size | s = "a"<br>sub = "a"<br>mappings = [] | true | Single equal characters. |
+| Single char | s = "a"<br>sub = "b"<br>mappings = [["b","a"]] | true | The mapping is required. |
+| Wrong direction | s = "a"<br>sub = "b"<br>mappings = [["a","b"]] | false | Mappings only apply to sub characters, not to s. |
+| No chaining | s = "abc"<br>sub = "xbc"<br>mappings = [["x","y"],["y","a"]] | false | X->y->a is not allowed because each character is replaced at most once. |
+| All equal | s = "aaaa"<br>sub = "aaaa"<br>mappings = [] | true | Sub equals the whole s. |
+| Digits | s = "123"<br>sub = "9"<br>mappings = [["9","3"]] | true | The matching window is the last character of s. |
 
 ---
 

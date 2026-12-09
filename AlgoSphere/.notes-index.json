@@ -693,5 +693,18 @@
     "solution": "",
     "mine": null,
     "updatedAt": "2026-12-07T07:45:30.085Z"
+  },
+  "leetcode/match-substring-after-replacement": {
+    "title": "Match Substring After Replacement",
+    "site": "leetcode",
+    "slug": "match-substring-after-replacement",
+    "difficulty": "Hard",
+    "pattern": "",
+    "time": "",
+    "space": "",
+    "dir": "leetcode/match-substring-after-replacement",
+    "solution": "",
+    "mine": null,
+    "updatedAt": "2026-12-09T09:37:24.588Z"
   }
 }

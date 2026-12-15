@@ -1,8 +1,8 @@
 # All Prime Factors in Sorted Order
 
-**GeeksforGeeks** · **Easy** · [Open the problem](https://www.geeksforgeeks.org/problems/prime-factorization/1)
+**GeeksforGeeks** · **Easy** · [Open the problem](https://www.geeksforgeeks.org/problems/prime-factorization/1) · ✅ Solved in C++ · 0.01 s
 
-**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+**Contents:** [Problem](#problem) · [Hints](#hints) · [My solution](#my-solution) · [Test cases](#test-cases)
 
 ## Problem
 
@@ -94,6 +94,41 @@ Return the list.
 The trickiest step is the leftover prime: for a prime input like 7, or a number like 2*97=194, the loop ends with a remainder greater than 1, and you must still add it. Use an inner while, not an if, so repeated factors are all captured. Recheck the `d * d <= n` condition against the shrinking `n`. Time is `O(sqrt(n))` and extra space is `O(log n)` for the output list, since a number has at most `log2(n)` prime factors.
 
 </details>
+
+## My solution
+
+| Language | Runtime | Memory | Tests passed | Attempts | Hints used | Accepted on |
+| --- | --- | --- | --- | --- | --- | --- |
+| C++ | 0.01 s |   | 207 / 207 | 1 | 0 of 8 | 2026-12-15 |
+
+```cpp
+vector<int> sieve(int limit)
+{
+    vector<int> spf(limit+1,0);
+    for(int i=2;i<=limit;i++)
+    {
+        if(spf[i]!=0)   continue;
+        spf[i]=i;
+        for(int p=i*i;p<=limit;p+=i)
+        {
+            if(spf[p]==0)
+                spf[p]=i;
+        }
+    }
+    return spf;
+}
+void printPrimeFactorization(int n) {
+    // code here
+    vector<int> spf = sieve(n);
+    while(n>1)
+    {
+        int f = spf[n];
+        cout<<f<<" ";
+        n=n/f;
+    }
+    return;
+}
+```
 
 ## Test cases
 

@@ -4,7 +4,7 @@
   "slug": "prime-factorization",
   "title": "All Prime Factors in Sorted Order",
   "url": "https://www.geeksforgeeks.org/problems/prime-factorization/1",
-  "updatedAt": "2026-12-15T10:29:00.588Z",
+  "updatedAt": "2026-12-15T10:31:09.542Z",
   "problem": {
     "difficulty": "Easy",
     "description": "Given a number n find the prime factorization of the number.\n\nNote: Print the prime factors in non-decreasing order.\n\nExamples:\n\nInput: n = 100\nOutput: 2 2 5 5\nExplanation: 100 = 2 * 2 * 5 * 5\n\nInput: n = 27\nOutput: 3 3 3\nExplanation: 27 = 3 * 3 * 3\n\nConstraint:\n2 <= n <= 200"
@@ -177,5 +177,20 @@
       "Skipping already-marked i on line 6 is a correct sieve optimization"
     ]
   },
-  "reviewFor": "vector<int> sieve(int limit)\n{\n    vector<int> spf(limit+1,0);\n    for(int i=2;i*i<=limit;i++)\n    {\n        if(spf[i]!=0)   continue;\n        for(int p=i;p<=limit;p+=i)\n        {\n            if(spf[i]==0)\n                spf[p]=i;\n        }\n    }\n    return spf;\n}\nvoid printPrimeFactorization(int n) {\n    // code here\n    vector<int> spf = sieve(n);\n    while(n>1)\n    {\n        int f = spf[n];\n        cout<<f<<\" \";\n        n=n/f;\n    }\n    return;\n}"
+  "reviewFor": "vector<int> sieve(int limit)\n{\n    vector<int> spf(limit+1,0);\n    for(int i=2;i*i<=limit;i++)\n    {\n        if(spf[i]!=0)   continue;\n        for(int p=i;p<=limit;p+=i)\n        {\n            if(spf[i]==0)\n                spf[p]=i;\n        }\n    }\n    return spf;\n}\nvoid printPrimeFactorization(int n) {\n    // code here\n    vector<int> spf = sieve(n);\n    while(n>1)\n    {\n        int f = spf[n];\n        cout<<f<<\" \";\n        n=n/f;\n    }\n    return;\n}",
+  "mySolutions": [
+    {
+      "code": "vector<int> sieve(int limit)\n{\n    vector<int> spf(limit+1,0);\n    for(int i=2;i<=limit;i++)\n    {\n        if(spf[i]!=0)   continue;\n        spf[i]=i;\n        for(int p=i*i;p<=limit;p+=i)\n        {\n            if(spf[p]==0)\n                spf[p]=i;\n        }\n    }\n    return spf;\n}\nvoid printPrimeFactorization(int n) {\n    // code here\n    vector<int> spf = sieve(n);\n    while(n>1)\n    {\n        int f = spf[n];\n        cout<<f<<\" \";\n        n=n/f;\n    }\n    return;\n}",
+      "lang": "C++",
+      "runtime": "0.01 s",
+      "memory": "",
+      "runtimePercentile": null,
+      "memoryPercentile": null,
+      "passed": "207 / 207",
+      "attempts": 1,
+      "hintsUsed": 0,
+      "acceptedAt": "2026-12-15T10:31:05.423Z",
+      "platform": "GeeksforGeeks"
+    }
+  ]
 }

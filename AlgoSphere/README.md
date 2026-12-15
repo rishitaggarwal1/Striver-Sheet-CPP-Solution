@@ -2,14 +2,14 @@
 
 Problem-by-problem notes. Each folder walks through one problem: progressive hints, the intuition behind it, every approach from brute force to optimal with a complexity breakdown and a step-by-step dry run, a commented C++ solution, and test cases.
 
-**50 problems** · 28 solved · Easy 6 · Medium 32 · Hard 12 · 24 patterns
+**50 problems** · 29 solved · Easy 6 · Medium 32 · Hard 12 · 24 patterns
 
 **How to use these notes:** try the problem first, then open the hints one at a time. Read the intuition and the approaches only after you've made an attempt.
 
 | # | Problem | Platform | Difficulty | Pattern | Optimal | Solution | Solved |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [0 - 1 Knapsack Problem](gfg/0-1-knapsack-problem0945/) | GeeksforGeeks | Medium |   |   |   | ✅ [C++](gfg/0-1-knapsack-problem0945/my-solution.cpp) |
-| 2 | [All Prime Factors in Sorted Order](gfg/prime-factorization/) | GeeksforGeeks | Easy |   |   |   |   |
+| 2 | [All Prime Factors in Sorted Order](gfg/prime-factorization/) | GeeksforGeeks | Easy |   |   |   | ✅ [C++](gfg/prime-factorization/my-solution.cpp) |
 | 3 | [Apply Discount Every n Orders](leetcode/apply-discount-every-n-orders/) | LeetCode | Medium |   |   |   | ✅ [C++](leetcode/apply-discount-every-n-orders/my-solution.cpp) |
 | 4 | [Best Time to Buy and Sell Stock](leetcode/best-time-to-buy-and-sell-stock/) | LeetCode | Easy | Running minimum (one-pass prefix DP) | `O(n)` time, `O(1)` space | [C++](leetcode/best-time-to-buy-and-sell-stock/best-time-to-buy-and-sell-stock.cpp) |   |
 | 5 | [Binary Tree Zigzag Level Order Traversal](leetcode/binary-tree-zigzag-level-order-traversal/) | LeetCode | Medium |   |   |   |   |

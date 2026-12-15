@@ -4,7 +4,7 @@
   "slug": "prime-factorization",
   "title": "All Prime Factors in Sorted Order",
   "url": "https://www.geeksforgeeks.org/problems/prime-factorization/1",
-  "updatedAt": "2026-12-15T10:26:19.048Z",
+  "updatedAt": "2026-12-15T10:29:00.588Z",
   "problem": {
     "difficulty": "Easy",
     "description": "Given a number n find the prime factorization of the number.\n\nNote: Print the prime factors in non-decreasing order.\n\nExamples:\n\nInput: n = 100\nOutput: 2 2 5 5\nExplanation: 100 = 2 * 2 * 5 * 5\n\nInput: n = 27\nOutput: 3 3 3\nExplanation: 27 = 3 * 3 * 3\n\nConstraint:\n2 <= n <= 200"
@@ -137,44 +137,44 @@
   },
   "review": {
     "verdict": "wrong_answer",
-    "summary": "The smallest-prime-factor idea is sound, but the sieve never fills `spf[n]`, so every input reads 0 and then divides by zero.",
-    "yourIdea": "You are building a smallest-prime-factor (SPF) table with a sieve. Then you repeatedly divide `n` by `spf[n]`, printing each factor. Because the smallest factor always comes first, the output is naturally in non-decreasing order.",
+    "summary": "The smallest-prime-factor sieve is a valid plan, but a typo leaves almost every entry at 0, and the `i*i` bound leaves large primes at 0 too, so the code ends up dividing by zero.",
+    "yourIdea": "You build a smallest-prime-factor (spf) table with a sieve up to n. Then you repeatedly print `spf[n]` and divide n by it until n reaches 1, which naturally gives the factors in non-decreasing order.",
     "gaps": [
       {
-        "title": "The i*i bound leaves large primes without an SPF",
-        "explanation": "Stopping the outer loop at `i*i<=limit` is the right optimization for marking composites. Every composite has a prime factor at most its square root, so it does get marked. But a prime larger than sqrt(limit) is never visited as `i`, so its entry stays 0. When your loop reaches such a prime (for example 5 after dividing 100 by 2 twice, or 7 for n=7), `spf` gives 0. With this bound you need an explicit rule: an entry still 0 means the number is prime, so its SPF is itself. The other option is to initialize `spf[i]=i`.",
-        "lines": "4, 20"
+        "title": "The `i*i <= limit` shortcut does not fit how you read the table",
+        "explanation": "Stopping the outer loop at sqrt(limit) is safe only under one convention: after the sieve, an entry still equal to 0 means that number is prime. Your factorization loop never uses that convention. It reads `spf[n]` directly and divides by it. Any prime larger than sqrt(limit) is never visited by the outer loop, so its entry stays 0. Once n shrinks to such a prime (for example 13 when n = 26, or 7 itself), `f` becomes 0 and line 22 divides by zero. This happens even after you fix the typo below. You need one consistent rule for primes the sieve never marks: treat a 0 entry as the number itself, initialise `spf[x] = x`, or run the outer loop all the way to limit.",
+        "lines": "4, 20-22"
       }
     ],
     "bugs": [
       {
         "lines": "9",
-        "issue": "You check `spf[i]==0` instead of `spf[p]==0`. After setting `spf[i]=i` on the first iteration, the condition is false for every later multiple, so no multiple of `i` is ever marked.",
-        "fix": "Test the multiple being marked: `if(spf[p]==0) spf[p]=i;`."
+        "issue": "The check uses `spf[i]` instead of `spf[p]`. When p = i, `spf[i]` is 0, so the code sets `spf[i] = i`. From then on `spf[i]` is nonzero, so no other multiple of i is ever marked. All composites keep spf = 0.",
+        "fix": "Test the entry you are about to write: `if(spf[p]==0)`."
       },
       {
         "lines": "20-22",
-        "issue": "When `spf[n]` is 0 (n is a prime above sqrt(limit), or any n because of the line 9 bug), `f` is 0. You print 0 and then evaluate `n/0`, which is undefined behaviour and a runtime crash.",
-        "fix": "Treat an unset entry as prime: `int f = spf[n] ? spf[n] : n;` (or initialize `spf[i]=i` in the sieve)."
+        "issue": "When `spf[n]` is 0 (a prime above sqrt(limit), or any composite because of the bug above), you print 0 and then compute `n/0`. That is the floating-point exception you saw.",
+        "fix": "Make sure a 0 entry can never be used as a divisor, for example by falling back to `n` itself when `spf[n]==0`."
       }
     ],
     "counterexample": {
-      "input": "n = 100",
-      "expected": "2 2 5 5",
-      "yours": "prints \"0 \" then crashes with division by zero",
-      "why": "Line 9 only lets `spf[i]=i` be set for i in 2..10, so `spf[100]` stays 0. Then `f=0` and line 22 divides by zero."
+      "input": "n = 4",
+      "expected": "2 2",
+      "yours": "prints \"0 \" and then crashes with a floating-point exception",
+      "why": "With limit 4, only i = 2 runs. It sets `spf[2] = 2`, and the check on line 9 then blocks `spf[4]`, which stays 0. So f = 0 and line 22 divides by zero."
     },
     "complexity": {
-      "time": "O(n log log n) for the sieve plus O(log n) for factorization",
+      "time": "O(n log log n) for the sieve plus O(log n) for the factorization",
       "space": "O(n)",
-      "verdict": "For n <= 200 this is only a few hundred operations, so it is easily fast enough once it is correct."
+      "verdict": "With n <= 200 this is a few hundred operations, far within limits once it is correct (plain trial division would also be enough here)."
     },
-    "nudge": "In the inner loop, which entry are you trying to fill, and which entry does your `if` actually look at? After fixing that, trace n=7: what value does `spf[7]` hold when your outer loop stops at i*i<=7?",
-    "correctIdea": "Every composite x has a prime factor at most sqrt(x). So sieving primes up to sqrt(n) marks every composite's smallest prime factor, as long as you only write into entries that are still unset. Any number left unmarked is prime and is its own smallest factor. Repeatedly dividing n by its SPF then yields the factors in non-decreasing order. For n <= 200, plain trial division (divide out 2, 3, 4, ... while i*i <= n, then print the leftover if it is > 1) works just as well with less machinery.",
+    "nudge": "After your sieve runs, what value does `spf[13]` hold when limit is 26, and what does line 22 do with it? Also look at which index line 9 checks compared with which index line 10 writes.",
+    "correctIdea": "Factorize by repeatedly dividing out the smallest prime factor. You can get it from an spf table, or just by trial division with d = 2, 3, 4, ... while d*d <= n, dividing out each d as many times as it goes. Whatever remains above 1 at the end is a single prime larger than sqrt of the original n and must be printed too. If you use a sieve with the sqrt cutoff, any number left unmarked is prime and is its own smallest factor.",
     "strengths": [
-      "Choosing an SPF table is a solid, reusable technique for factorization.",
-      "The divide-by-SPF loop on lines 18-23 is the right structure and gives sorted output automatically.",
-      "Skipping already-marked `i` on line 6 shows the right sieve instinct."
+      "Choosing the smallest-prime-factor idea, which automatically produces factors in sorted order",
+      "The factorization loop on lines 18-23 has the right structure: print spf, divide, repeat until 1",
+      "Skipping already-marked i on line 6 is a correct sieve optimization"
     ]
   },
   "reviewFor": "vector<int> sieve(int limit)\n{\n    vector<int> spf(limit+1,0);\n    for(int i=2;i*i<=limit;i++)\n    {\n        if(spf[i]!=0)   continue;\n        for(int p=i;p<=limit;p+=i)\n        {\n            if(spf[i]==0)\n                spf[p]=i;\n        }\n    }\n    return spf;\n}\nvoid printPrimeFactorization(int n) {\n    // code here\n    vector<int> spf = sieve(n);\n    while(n>1)\n    {\n        int f = spf[n];\n        cout<<f<<\" \";\n        n=n/f;\n    }\n    return;\n}"

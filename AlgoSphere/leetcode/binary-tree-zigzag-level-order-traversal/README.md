@@ -2,6 +2,8 @@
 
 **LeetCode** · **Medium** · [Open the problem](https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/)
 
+**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+
 ## Problem
 
 <details>
@@ -99,6 +101,29 @@ Return the result.
 The trickiest step is capturing the level size before popping, so that children added during the loop are not mixed into the current row. Edge cases: an empty tree returns [], a single node returns [[val]], and skewed trees produce rows of length one. Time is `O(n)` and space is `O(n)` for the queue and the output.
 
 </details>
+
+## Test cases
+
+**Normal cases**
+
+| Input | Expected | What it checks |
+| --- | --- | --- |
+| root = [1,2,3,4,5,6,7] | [[1],[3,2],[4,5,6,7]] | Complete tree of three levels alternates direction. |
+| root = [1,2,3,4,null,null,5] | [[1],[3,2],[4,5]] | Sparse third level read left to right. |
+| root = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15] | [[1],[3,2],[4,5,6,7],[15,14,13,12,11,10,9,8]] | Four levels so the fourth level is reversed. |
+| root = [5,3,8,1,4,7,9,null,2] | [[5],[8,3],[1,4,7,9],[2]] | Mixed tree with a single deep node. |
+| root = [0,-1,2,null,-3,4] | [[0],[2,-1],[-3,4]] | Negative and zero values with gaps. |
+
+**Edge cases**
+
+| Case | Input | Expected | Why it matters |
+| --- | --- | --- | --- |
+| Empty tree | root = [] | [] | Returns empty list. |
+| Single node | root = [-100] | [[-100]] | Minimum value. |
+| Left skewed | root = [1,2,null,3,null,4] | [[1],[2],[3],[4]] | One node per level. |
+| Right skewed | root = [1,null,2,null,3] | [[1],[2],[3]] | One node per level. |
+| All equal values | root = [7,7,7,7,7] | [[7],[7,7],[7,7]] | Duplicates kept. |
+| Two levels | root = [100,99,98] | [[100],[98,99]] | Second level reversed, max values. |
 
 ---
 

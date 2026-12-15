@@ -4,7 +4,7 @@
   "slug": "binary-tree-zigzag-level-order-traversal",
   "title": "Binary Tree Zigzag Level Order Traversal",
   "url": "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/",
-  "updatedAt": "2026-12-15T09:28:28.694Z",
+  "updatedAt": "2026-12-15T09:28:36.026Z",
   "problem": {
     "difficulty": "Medium",
     "description": "Given the root of a binary tree, return the zigzag level order traversal of its nodes' values. (i.e., from left to right, then right to left for the next level and alternate between).\n\nExample 1:\n\nInput: root = [3,9,20,null,null,15,7]\nOutput: [[3],[20,9],[15,7]]\n\nExample 2:\n\nInput: root = [1]\nOutput: [[1]]\n\nExample 3:\n\nInput: root = []\nOutput: []\n\nConstraints:\n\n- The number of nodes in the tree is in the range [0, 2000].\n\n- -100 <= Node.val <= 100"
@@ -18,5 +18,132 @@
     "Track a queue holding the nodes of the current level and a boolean flag for whether this row runs left to right. Also keep a result list of rows, and for each level note the queue's size at the start so you know how many nodes belong to it.",
     "If root is null, return an empty list.\nPut root in the queue and set leftToRight to true.\nWhile the queue is not empty, record its size k and make a row of length k.\nPop k nodes. Place node i at index i if leftToRight, otherwise at index k-1-i.\nPush each popped node's non-null left child, then its right child.\nAdd the row to the result and flip leftToRight.\nReturn the result.",
     "The trickiest step is capturing the level size before popping, so that children added during the loop are not mixed into the current row. Edge cases: an empty tree returns [], a single node returns [[val]], and skewed trees produce rows of length one. Time is `O(n)` and space is `O(n)` for the queue and the output."
-  ]
+  ],
+  "tests": {
+    "normal": [
+      {
+        "args": [
+          {
+            "name": "root",
+            "value": "[1,2,3,4,5,6,7]",
+            "kind": "tree"
+          }
+        ],
+        "output": "[[1],[3,2],[4,5,6,7]]",
+        "note": "Complete tree of three levels alternates direction."
+      },
+      {
+        "args": [
+          {
+            "name": "root",
+            "value": "[1,2,3,4,null,null,5]",
+            "kind": "tree"
+          }
+        ],
+        "output": "[[1],[3,2],[4,5]]",
+        "note": "Sparse third level read left to right."
+      },
+      {
+        "args": [
+          {
+            "name": "root",
+            "value": "[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]",
+            "kind": "tree"
+          }
+        ],
+        "output": "[[1],[3,2],[4,5,6,7],[15,14,13,12,11,10,9,8]]",
+        "note": "Four levels so the fourth level is reversed."
+      },
+      {
+        "args": [
+          {
+            "name": "root",
+            "value": "[5,3,8,1,4,7,9,null,2]",
+            "kind": "tree"
+          }
+        ],
+        "output": "[[5],[8,3],[1,4,7,9],[2]]",
+        "note": "Mixed tree with a single deep node."
+      },
+      {
+        "args": [
+          {
+            "name": "root",
+            "value": "[0,-1,2,null,-3,4]",
+            "kind": "tree"
+          }
+        ],
+        "output": "[[0],[2,-1],[-3,4]]",
+        "note": "Negative and zero values with gaps."
+      }
+    ],
+    "edge": [
+      {
+        "args": [
+          {
+            "name": "root",
+            "value": "[]",
+            "kind": "tree"
+          }
+        ],
+        "output": "[]",
+        "note": "Empty tree: returns empty list."
+      },
+      {
+        "args": [
+          {
+            "name": "root",
+            "value": "[-100]",
+            "kind": "tree"
+          }
+        ],
+        "output": "[[-100]]",
+        "note": "Single node: minimum value."
+      },
+      {
+        "args": [
+          {
+            "name": "root",
+            "value": "[1,2,null,3,null,4]",
+            "kind": "tree"
+          }
+        ],
+        "output": "[[1],[2],[3],[4]]",
+        "note": "Left skewed: one node per level."
+      },
+      {
+        "args": [
+          {
+            "name": "root",
+            "value": "[1,null,2,null,3]",
+            "kind": "tree"
+          }
+        ],
+        "output": "[[1],[2],[3]]",
+        "note": "Right skewed: one node per level."
+      },
+      {
+        "args": [
+          {
+            "name": "root",
+            "value": "[7,7,7,7,7]",
+            "kind": "tree"
+          }
+        ],
+        "output": "[[7],[7,7],[7,7]]",
+        "note": "All equal values: duplicates kept."
+      },
+      {
+        "args": [
+          {
+            "name": "root",
+            "value": "[100,99,98]",
+            "kind": "tree"
+          }
+        ],
+        "output": "[[100],[98,99]]",
+        "note": "Two levels: second level reversed, max values."
+      }
+    ]
+  }
 }

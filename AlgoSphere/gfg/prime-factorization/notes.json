@@ -1,0 +1,22 @@
+{
+  "format": 2,
+  "site": "gfg",
+  "slug": "prime-factorization",
+  "title": "All Prime Factors in Sorted Order",
+  "url": "https://www.geeksforgeeks.org/problems/prime-factorization/1",
+  "updatedAt": "2026-12-15T10:26:02.588Z",
+  "problem": {
+    "difficulty": "Easy",
+    "description": "Given a number n find the prime factorization of the number.\n\nNote: Print the prime factors in non-decreasing order.\n\nExamples:\n\nInput: n = 100\nOutput: 2 2 5 5\nExplanation: 100 = 2 * 2 * 5 * 5\n\nInput: n = 27\nOutput: 3 3 3\nExplanation: 27 = 3 * 3 * 3\n\nConstraint:\n2 <= n <= 200"
+  },
+  "hints": [
+    "You need to break `n` into a product of primes and list every prime as many times as it appears, smallest first. For example, 100 becomes 2, 2, 5, 5.",
+    "Look at the outputs: repeated factors show up back to back, like 3 3 3 for 27. Each time you peel off a small divisor, what remains is smaller but still made of the same primes. If you always remove the smallest divisor first, the output comes out already sorted.",
+    "With `n` at most 200, almost anything works, even testing every number up to `n`. The method that scales is to only test divisors up to `sqrt(n)`, which is `O(sqrt(n))`, and that is what interviewers expect.",
+    "This is trial division. You test candidate divisors in increasing order and keep dividing by each one while it fits, which gives the factors in sorted order naturally.",
+    "If you divide out every factor of 2 before moving on to 3, then 4, 6, 8 and other composites can never divide what is left. So any candidate that still divides the remaining number must be prime. You also only need candidates while `d * d <= remaining`. Whatever is left above 1 after that loop is itself a prime.",
+    "Track two things: the current remaining value of `n`, which shrinks with each division, and the current candidate divisor `d`, starting at 2. Keep a list of the factors found so far, in the order you find them.",
+    "Set `d` to 2.\nWhile `d * d <= n`:\n  while `n` is divisible by `d`, add `d` to the list and divide `n` by `d`.\n  increase `d` by 1.\nIf `n > 1` after the loop, add `n` to the list.\nReturn the list.",
+    "The trickiest step is the leftover prime: for a prime input like 7, or a number like 2*97=194, the loop ends with a remainder greater than 1, and you must still add it. Use an inner while, not an if, so repeated factors are all captured. Recheck the `d * d <= n` condition against the shrinking `n`. Time is `O(sqrt(n))` and extra space is `O(log n)` for the output list, since a number has at most `log2(n)` prime factors."
+  ]
+}

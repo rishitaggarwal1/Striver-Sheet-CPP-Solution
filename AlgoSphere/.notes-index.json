@@ -719,5 +719,18 @@
     "solution": "",
     "mine": null,
     "updatedAt": "2026-12-15T09:28:36.026Z"
+  },
+  "gfg/prime-factorization": {
+    "title": "All Prime Factors in Sorted Order",
+    "site": "gfg",
+    "slug": "prime-factorization",
+    "difficulty": "Easy",
+    "pattern": "",
+    "time": "",
+    "space": "",
+    "dir": "gfg/prime-factorization",
+    "solution": "",
+    "mine": null,
+    "updatedAt": "2026-12-15T10:26:02.588Z"
   }
 }

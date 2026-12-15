@@ -1,0 +1,22 @@
+{
+  "format": 2,
+  "site": "leetcode",
+  "slug": "binary-tree-zigzag-level-order-traversal",
+  "title": "Binary Tree Zigzag Level Order Traversal",
+  "url": "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/",
+  "updatedAt": "2026-12-15T09:28:28.694Z",
+  "problem": {
+    "difficulty": "Medium",
+    "description": "Given the root of a binary tree, return the zigzag level order traversal of its nodes' values. (i.e., from left to right, then right to left for the next level and alternate between).\n\nExample 1:\n\nInput: root = [3,9,20,null,null,15,7]\nOutput: [[3],[20,9],[15,7]]\n\nExample 2:\n\nInput: root = [1]\nOutput: [[1]]\n\nExample 3:\n\nInput: root = []\nOutput: []\n\nConstraints:\n\n- The number of nodes in the tree is in the range [0, 2000].\n\n- -100 <= Node.val <= 100"
+  },
+  "hints": [
+    "Group the tree's values by depth. The first row is read left to right, the next row right to left, and the direction keeps flipping on every row after that.",
+    "In Example 1, level 1 holds 9 and 20 as they sit left to right, yet the output lists them as [20,9]. Only the order inside a row changes; which nodes belong to which row stays exactly the same.",
+    "With at most 2000 nodes, any approach that visits each node a constant number of times, `O(n)`, is easily fast enough. The real challenge is organizing nodes by depth, not speed.",
+    "This is breadth-first search (level order traversal) using a queue. Processing the queue one full level at a time gives you each row's nodes together.",
+    "Always enqueue children in the normal left-then-right order, so the traversal itself never changes. Only the way you write values into the current row's list alternates: append normally on even levels, and on odd levels either fill the row from the back or reverse it once it is complete.",
+    "Track a queue holding the nodes of the current level and a boolean flag for whether this row runs left to right. Also keep a result list of rows, and for each level note the queue's size at the start so you know how many nodes belong to it.",
+    "If root is null, return an empty list.\nPut root in the queue and set leftToRight to true.\nWhile the queue is not empty, record its size k and make a row of length k.\nPop k nodes. Place node i at index i if leftToRight, otherwise at index k-1-i.\nPush each popped node's non-null left child, then its right child.\nAdd the row to the result and flip leftToRight.\nReturn the result.",
+    "The trickiest step is capturing the level size before popping, so that children added during the loop are not mixed into the current row. Edge cases: an empty tree returns [], a single node returns [[val]], and skewed trees produce rows of length one. Time is `O(n)` and space is `O(n)` for the queue and the output."
+  ]
+}

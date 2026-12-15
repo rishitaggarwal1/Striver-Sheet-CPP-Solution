@@ -706,5 +706,18 @@
     "solution": "",
     "mine": null,
     "updatedAt": "2026-12-09T09:37:37.179Z"
+  },
+  "leetcode/binary-tree-zigzag-level-order-traversal": {
+    "title": "Binary Tree Zigzag Level Order Traversal",
+    "site": "leetcode",
+    "slug": "binary-tree-zigzag-level-order-traversal",
+    "difficulty": "Medium",
+    "pattern": "",
+    "time": "",
+    "space": "",
+    "dir": "leetcode/binary-tree-zigzag-level-order-traversal",
+    "solution": "",
+    "mine": null,
+    "updatedAt": "2026-12-15T09:28:28.694Z"
   }
 }

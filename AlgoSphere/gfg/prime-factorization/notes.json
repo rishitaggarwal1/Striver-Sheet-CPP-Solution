@@ -4,7 +4,7 @@
   "slug": "prime-factorization",
   "title": "All Prime Factors in Sorted Order",
   "url": "https://www.geeksforgeeks.org/problems/prime-factorization/1",
-  "updatedAt": "2026-12-15T10:26:02.588Z",
+  "updatedAt": "2026-12-15T10:26:09.821Z",
   "problem": {
     "difficulty": "Easy",
     "description": "Given a number n find the prime factorization of the number.\n\nNote: Print the prime factors in non-decreasing order.\n\nExamples:\n\nInput: n = 100\nOutput: 2 2 5 5\nExplanation: 100 = 2 * 2 * 5 * 5\n\nInput: n = 27\nOutput: 3 3 3\nExplanation: 27 = 3 * 3 * 3\n\nConstraint:\n2 <= n <= 200"
@@ -18,5 +18,121 @@
     "Track two things: the current remaining value of `n`, which shrinks with each division, and the current candidate divisor `d`, starting at 2. Keep a list of the factors found so far, in the order you find them.",
     "Set `d` to 2.\nWhile `d * d <= n`:\n  while `n` is divisible by `d`, add `d` to the list and divide `n` by `d`.\n  increase `d` by 1.\nIf `n > 1` after the loop, add `n` to the list.\nReturn the list.",
     "The trickiest step is the leftover prime: for a prime input like 7, or a number like 2*97=194, the loop ends with a remainder greater than 1, and you must still add it. Use an inner while, not an if, so repeated factors are all captured. Recheck the `d * d <= n` condition against the shrinking `n`. Time is `O(sqrt(n))` and extra space is `O(log n)` for the output list, since a number has at most `log2(n)` prime factors."
-  ]
+  ],
+  "tests": {
+    "normal": [
+      {
+        "args": [
+          {
+            "name": "n",
+            "value": "60"
+          }
+        ],
+        "output": "2 2 3 5",
+        "note": "Mixed small primes with a repeated factor."
+      },
+      {
+        "args": [
+          {
+            "name": "n",
+            "value": "84"
+          }
+        ],
+        "output": "2 2 3 7",
+        "note": "Composite with factors 2, 3 and 7."
+      },
+      {
+        "args": [
+          {
+            "name": "n",
+            "value": "45"
+          }
+        ],
+        "output": "3 3 5",
+        "note": "Odd composite number."
+      },
+      {
+        "args": [
+          {
+            "name": "n",
+            "value": "143"
+          }
+        ],
+        "output": "11 13",
+        "note": "Product of two distinct primes."
+      },
+      {
+        "args": [
+          {
+            "name": "n",
+            "value": "98"
+          }
+        ],
+        "output": "2 7 7",
+        "note": "Repeated larger prime factor."
+      }
+    ],
+    "edge": [
+      {
+        "args": [
+          {
+            "name": "n",
+            "value": "2"
+          }
+        ],
+        "output": "2",
+        "note": "Minimum n: smallest prime."
+      },
+      {
+        "args": [
+          {
+            "name": "n",
+            "value": "200"
+          }
+        ],
+        "output": "2 2 2 5 5",
+        "note": "Maximum n: upper constraint bound."
+      },
+      {
+        "args": [
+          {
+            "name": "n",
+            "value": "199"
+          }
+        ],
+        "output": "199",
+        "note": "Large prime: the number itself is the only factor."
+      },
+      {
+        "args": [
+          {
+            "name": "n",
+            "value": "128"
+          }
+        ],
+        "output": "2 2 2 2 2 2 2",
+        "note": "Power of two: many repeated factors."
+      },
+      {
+        "args": [
+          {
+            "name": "n",
+            "value": "169"
+          }
+        ],
+        "output": "13 13",
+        "note": "Prime square: factor equals the square root."
+      },
+      {
+        "args": [
+          {
+            "name": "n",
+            "value": "194"
+          }
+        ],
+        "output": "2 97",
+        "note": "Large leftover prime: remaining factor exceeds the square root."
+      }
+    ]
+  }
 }

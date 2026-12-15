@@ -2,6 +2,8 @@
 
 **GeeksforGeeks** · **Easy** · [Open the problem](https://www.geeksforgeeks.org/problems/prime-factorization/1)
 
+**Contents:** [Problem](#problem) · [Hints](#hints) · [Test cases](#test-cases)
+
 ## Problem
 
 <details>
@@ -92,6 +94,29 @@ Return the list.
 The trickiest step is the leftover prime: for a prime input like 7, or a number like 2*97=194, the loop ends with a remainder greater than 1, and you must still add it. Use an inner while, not an if, so repeated factors are all captured. Recheck the `d * d <= n` condition against the shrinking `n`. Time is `O(sqrt(n))` and extra space is `O(log n)` for the output list, since a number has at most `log2(n)` prime factors.
 
 </details>
+
+## Test cases
+
+**Normal cases**
+
+| Input | Expected | What it checks |
+| --- | --- | --- |
+| n = 60 | 2 2 3 5 | Mixed small primes with a repeated factor. |
+| n = 84 | 2 2 3 7 | Composite with factors 2, 3 and 7. |
+| n = 45 | 3 3 5 | Odd composite number. |
+| n = 143 | 11 13 | Product of two distinct primes. |
+| n = 98 | 2 7 7 | Repeated larger prime factor. |
+
+**Edge cases**
+
+| Case | Input | Expected | Why it matters |
+| --- | --- | --- | --- |
+| Minimum n | n = 2 | 2 | Smallest prime. |
+| Maximum n | n = 200 | 2 2 2 5 5 | Upper constraint bound. |
+| Large prime | n = 199 | 199 | The number itself is the only factor. |
+| Power of two | n = 128 | 2 2 2 2 2 2 2 | Many repeated factors. |
+| Prime square | n = 169 | 13 13 | Factor equals the square root. |
+| Large leftover prime | n = 194 | 2 97 | Remaining factor exceeds the square root. |
 
 ---
 
